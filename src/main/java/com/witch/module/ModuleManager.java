@@ -270,13 +270,24 @@ public final class ModuleManager {
 		}
 	}
 
-	/** Um modulo com erro nao derruba o jogo: ele e desligado, o erro vai pro log e o resto segue. */
+	/** Falhas seguidas toleradas antes de desligar o modulo (um erro isolado, ex.: mundo nulo ao desconectar, nao o desliga). */
+	private static final int MAX_FAILS = 3;
+
+	/**
+	 * Um modulo com erro nao derruba o jogo: o erro vai pro log e o resto segue. Ele so e desligado apos
+	 * MAX_FAILS falhas seguidas, ou na hora se for um Error (mixin quebrado, LinkageError...), que nao e passageiro.
+	 */
 	public static void guarded(Module m, Runnable r) {
 		try {
 			r.run();
+			m.failStreak = 0;
 		} catch (Throwable t) {
-			System.err.println("[Witch] modulo '" + m.name + "' falhou e foi desligado: " + t);
+			m.failStreak++;
+			System.err.println("[Witch] modulo '" + m.name + "' falhou (" + m.failStreak + "/" + MAX_FAILS + "): " + t);
 			t.printStackTrace();
+			if (m.failStreak < MAX_FAILS && !(t instanceof Error)) return;
+			System.err.println("[Witch] modulo '" + m.name + "' desligado");
+			m.failStreak = 0;
 			try {
 				m.setEnabled(false);
 			} catch (Throwable ignored) {
