@@ -32,6 +32,7 @@
     "LivingEntityRenderStateMixin",
     "DissolveRendererMixin",
     "AvatarRendererMixin",
+    "PlayerInfoSkinMixin",
     "PlayerModelMixin",
     "RenderTypesMixin",
     "ChinaHatMixin",

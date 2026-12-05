@@ -103,6 +103,7 @@ public final class ModuleManager {
 		MODULES.add(new NoHurtCamModule());
 		MODULES.add(new AutoTotemModule());
 		MODULES.add(new HideNameModule());
+		MODULES.add(new ForceSkinModule());
 		MODULES.add(new WaypointsModule());
 		MODULES.add(new CoordsHudModule());
 		MODULES.add(new SpotifyModule());
