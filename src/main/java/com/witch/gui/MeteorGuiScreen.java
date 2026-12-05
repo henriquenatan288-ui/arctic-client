@@ -296,13 +296,13 @@ public class MeteorGuiScreen extends Screen {
 			}
 		}
 		if (m.hoverAnim > 0.01f) g.fill(x + 1, ry, x + W - 1, ry + ROWH, RenderUtil.alpha(0xFFFFFFFF, 0.07f * m.hoverAnim * a));
-		int col = RenderUtil.mix(com.witch.module.GuiSettingsModule.glass() ? 0xFFC4CAD6 : 0xFF8E939B, 0xFFFFFFFF, Math.max(t, m.hoverAnim * 0.6f));
+		int col = RenderUtil.mix(com.witch.module.GuiSettingsModule.glass() ? 0xFFC4CAD6 : Theme.TXT_LOW, 0xFFFFFFFF, Math.max(t, m.hoverAnim * 0.6f));
 		String nm = ModuleRow.fit(m.name, W - 26);
 		int nx = com.witch.module.GuiSettingsModule.glass() ? x + (W - FontUtil.width(nm)) / 2 : x + 7;
 		FontUtil.draw(g, nm, nx, ry + (ROWH - fh) / 2, RenderUtil.alpha(col, a));
 		boolean open = EXPANDED.contains(m);
 		String arrow = open ? "v" : ">";
-		FontUtil.draw(g, arrow, x + W - 10 - FontUtil.width(arrow) / 2, ry + (ROWH - fh) / 2, RenderUtil.alpha(0xFF6B7078, a));
+		FontUtil.draw(g, arrow, x + W - 10 - FontUtil.width(arrow) / 2, ry + (ROWH - fh) / 2, RenderUtil.alpha(Theme.TXT_MUTE, a));
 		if (hover) tipNow = m;
 
 		float e = expAnim(m);

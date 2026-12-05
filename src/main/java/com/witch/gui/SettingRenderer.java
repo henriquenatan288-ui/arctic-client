@@ -161,10 +161,10 @@ public final class SettingRenderer {
 			int tx = x + 7;
 			int tw = w - 14;
 			int ty = ry + fh + 8;
-			RenderUtil.roundRect(g, tx, ty, tw, 3, 1, RenderUtil.alpha(0xFF2A2E35, a));
+			RenderUtil.roundRect(g, tx, ty, tw, 3, 1, RenderUtil.alpha(Theme.TRACK, a));
 			int fw = Math.round(tw * is.fraction());
 			if (fw > 0) RenderUtil.roundRect(g, tx, ty, fw, 3, 1, RenderUtil.alpha(accentColor, a));
-			RenderUtil.roundRect(g, tx + fw - 4, ty - 3, 9, 9, 4, RenderUtil.alpha(0xFF3A3F47, a));
+			RenderUtil.roundRect(g, tx + fw - 4, ty - 3, 9, 9, 4, RenderUtil.alpha(Theme.BORDER_HI, a));
 			RenderUtil.roundRect(g, tx + fw - 3, ty - 2, 7, 7, 3, RenderUtil.alpha(0xFFFFFFFF, a));
 		} else if (s instanceof ColorSetting cs) {
 			FontUtil.draw(g, label(cs.name, w - 14), x + 7, ry + 3, RenderUtil.alpha(TXT_DIM, a));
@@ -178,7 +178,7 @@ public final class SettingRenderer {
 			int rows = (ColorSetting.PALETTE.length + per - 1) / per;
 			int py = ry + 13 + rows * (SW + SW_GAP) + PICK_GAP - SW_GAP + 1;
 			int px = x + 7, pw = w - 14;
-			RenderUtil.roundRect(g, px - 1, py - 1, pw + 2, SV_H + 2, 3, RenderUtil.alpha(0xFF3A3F47, a));
+			RenderUtil.roundRect(g, px - 1, py - 1, pw + 2, SV_H + 2, 3, RenderUtil.alpha(Theme.BORDER_HI, a));
 			for (int cxp = 0; cxp < pw; cxp += 2) {
 				int cw2 = Math.min(2, pw - cxp);
 				int top = ColorSetting.hsvToRgb(cs.hue, (cxp + cw2 / 2f) / pw, 1f);
@@ -200,18 +200,18 @@ public final class SettingRenderer {
 			String lab = ks.listening ? "..." : ks.label();
 			int cw = Math.max(26, FontUtil.width(lab) + 10);
 			int cx = x + w - 6 - cw;
-			if (!flat || ks.listening) RenderUtil.roundRect(g, cx, ry + 2, cw, sh - 4, 3, RenderUtil.alpha(ks.listening ? 0xFFE2E4E8 : 0xFF3A3F47, a));
-			RenderUtil.roundRect(g, cx + 1, ry + 3, cw - 2, sh - 6, 2, RenderUtil.alpha(flat ? 0xFF161416 : 0xFF0F1114, a));
-			FontUtil.draw(g, lab, cx + (cw - FontUtil.width(lab)) / 2, ry + (sh - fh) / 2, RenderUtil.alpha(0xFFB5B9C0, a));
+			if (!flat || ks.listening) RenderUtil.roundRect(g, cx, ry + 2, cw, sh - 4, 3, RenderUtil.alpha(ks.listening ? Theme.TXT_HI : Theme.BORDER_HI, a));
+			RenderUtil.roundRect(g, cx + 1, ry + 3, cw - 2, sh - 6, 2, RenderUtil.alpha(flat ? 0xFF161416 : Theme.WELL, a));
+			FontUtil.draw(g, lab, cx + (cw - FontUtil.width(lab)) / 2, ry + (sh - fh) / 2, RenderUtil.alpha(Theme.TXT_MID, a));
 		} else if (s instanceof OreSetting os) {
 			int bx = x + 7;
 			int bY = ry + (sh - 9) / 2;
-			RenderUtil.roundRect(g, bx, bY, 9, 9, 3, RenderUtil.alpha(0xFF3A3F47, a));
-			RenderUtil.roundRect(g, bx + 1, bY + 1, 7, 7, 2, RenderUtil.alpha(0xFF0F1114, a));
+			RenderUtil.roundRect(g, bx, bY, 9, 9, 3, RenderUtil.alpha(Theme.BORDER_HI, a));
+			RenderUtil.roundRect(g, bx + 1, bY + 1, 7, 7, 2, RenderUtil.alpha(Theme.WELL, a));
 			if (os.enabled()) RenderUtil.roundRect(g, bx + 2, bY + 2, 5, 5, 1, RenderUtil.alpha(TXT, a));
 			FontUtil.draw(g, label(os.name, w - 50), bx + 14, ry + (sh - fh) / 2, RenderUtil.alpha(os.enabled() ? TXT : TXT_DIM, a));
 			int cx = x + w - 6 - 12;
-			RenderUtil.roundRect(g, cx - 1, bY - 1, 14, 11, 3, RenderUtil.alpha(0xFF3A3F47, a));
+			RenderUtil.roundRect(g, cx - 1, bY - 1, 14, 11, 3, RenderUtil.alpha(Theme.BORDER_HI, a));
 			RenderUtil.roundRect(g, cx, bY, 12, 9, 2, RenderUtil.alpha(os.color(), a));
 		}
 	}

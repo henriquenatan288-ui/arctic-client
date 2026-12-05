@@ -46,7 +46,7 @@ public final class Toasts {
 			Hud.dot(g, x + 6, y + bh / 2, RenderUtil.alpha(t.on ? Theme.accent() | 0xFF000000 : 0xFF5A5A60, a));
 			int ty = y + (bh - Hud.th()) / 2;
 			Hud.text(g, t.name, x + 12, ty, RenderUtil.alpha(Hud.WHITE, a));
-			Hud.text(g, state, x + 12 + Hud.tw(t.name) + 6, ty, RenderUtil.alpha(t.on ? 0xFFB5B9C0 : 0xFF6A6A70, a));
+			Hud.text(g, state, x + 12 + Hud.tw(t.name) + 6, ty, RenderUtil.alpha(t.on ? Theme.TXT_MID : 0xFF6A6A70, a));
 			y += bh + 2;
 		}
 	}
