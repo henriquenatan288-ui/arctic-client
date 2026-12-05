@@ -42,6 +42,25 @@ public class WitchGametest implements FabricClientGameTest {
 			context.runOnClient(mc -> mc.gui.setScreen(new ClickGuiScreen()));
 			context.waitTicks(60);
 			context.takeScreenshot("05-clickgui-world");
+			// --- Slim Sky: noite, tela limpa, olhando um pouco acima do horizonte em 4 direcoes ---
+			sp.getServer().runCommand("time set midnight");
+			context.runOnClient(mc -> {
+				mc.gui.setScreen(null);
+				mc.options.hideGui = true;
+				var sky = com.witch.module.ModuleManager.byName("Sky");
+				if (sky != null) {
+					if (!sky.isEnabled()) sky.toggle();
+					for (var st : sky.settings()) if (st.name.startsWith("Mode")) st.fromNumber(3);
+				}
+			});
+			context.waitTicks(40);
+			for (int i = 0; i < 4; i++) {
+				final float yaw = i * 90f;
+				context.runOnClient(mc -> { mc.player.setYRot(yaw); mc.player.setXRot(-12f); });
+				context.waitTicks(10);
+				context.takeScreenshot("20-slimsky-" + (i * 90));
+			}
+			context.runOnClient(mc -> mc.options.hideGui = false);
 		}
 		context.runOnClient(mc -> mc.gui.setScreen(new ClickGuiScreen()));
 		context.waitTicks(60);
