@@ -34,6 +34,11 @@ jobs:
           javap -p -constants -cp "$M" net.minecraft.client.renderer.rendertype.TextureTransform > out/tt.txt 2>&1 || true
           javap -p -c -cp "$M" net.minecraft.client.renderer.rendertype.TextureTransform > out/tt_c.txt 2>&1 || true
           javap -p -constants -cp "$M" net.minecraft.client.renderer.SubmitNodeCollector > out/snc.txt 2>&1 || true
+          javap -p -c -constants -cp "$M" 'net.minecraft.client.multiplayer.PlayerInfo' > out/pi.txt 2>&1 || true
+          javap -p -c -constants -cp "$M" 'net.minecraft.world.entity.player.PlayerSkin' > out/ps.txt 2>&1 || true
+          javap -p -c -constants -cp "$M" 'net.minecraft.client.resources.SkinManager' > out/sm.txt 2>&1 || true
+          javap -p -c -constants -cp "$M" 'net.minecraft.client.player.AbstractClientPlayer' > out/acp.txt 2>&1 || true
+          javap -p -c -constants -cp "$M" 'net.minecraft.world.entity.player.PlayerSkin\$Patch' > out/psp.txt 2>&1 || true
           unzip -o -q "$M" 'assets/minecraft/shaders/core/glint*' 'assets/minecraft/shaders/core/item*' -d out/sh 2>/dev/null || true
           unzip -l "$M" | grep -E "glint" > out/glintfiles.txt || true
           for j in $(find ~/.gradle -name "*.jar" 2>/dev/null | head -400); do unzip -l "$j" 2>/dev/null | grep -E "enchanted_glint|witch_galaxy" | sed "s#^#$j #" >> out/glintfiles.txt; done
