@@ -15,10 +15,10 @@ public final class ClickGuiMetrics {
 	public static final int SB_VIS = 4;
 	public static final int SB_HIT = 12;
 
-	public static final int LINE = 0xFF3A3F47;
+	public static final int LINE = Theme.BORDER_HI;
 	public static final int SUB_BG = 0xFF0B0B0B;
 	public static final int TXT = 0xFFFFFFFF;
-	public static final int TXT_DIM = 0xFF8E939B;
+	public static final int TXT_DIM = Theme.TXT_LOW;
 
 	private ClickGuiMetrics() {}
 }
