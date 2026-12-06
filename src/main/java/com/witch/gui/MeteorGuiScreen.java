@@ -386,6 +386,8 @@ public class MeteorGuiScreen extends Screen {
 						if (my >= sy && my < sy + sh) {
 							Runnable[] pend = new Runnable[1];
 							IntSetting di = SettingRenderer.click(s, x, sy, W, sh, mx, my, FontUtil.height(), pend);
+							Runnable clr = button == 1 ? SettingRenderer.clearAction(s) : null;
+							if (clr != null) pend[0] = clr;
 							if (di != null) {
 								dragInt = di;
 								dragIx = x + 7;
@@ -474,20 +476,7 @@ public class MeteorGuiScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		int key = input.key();
-		for (Module m : ModuleManager.all()) {
-			// tecla do modulo e teclas extras do modulo (Reload chunks, Add waypoint...): qualquer uma esperando tecla
-			java.util.List<com.witch.setting.KeybindSetting> ks = new java.util.ArrayList<>();
-			ks.add(m.keybind);
-			for (var st : m.settings()) if (st instanceof com.witch.setting.KeybindSetting k && k != m.keybind) ks.add(k);
-			for (var k : ks) {
-				if (!k.listening) continue;
-				k.listening = false;
-				if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE) k.setKey(0);
-				else if (key != GLFW.GLFW_KEY_ESCAPE) k.setKey(key);
-				Config.save();
-				return true;
-			}
-		}
+		if (ModuleManager.captureKey(key)) return true;
 		if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) {
 			this.onClose();
 			return true;

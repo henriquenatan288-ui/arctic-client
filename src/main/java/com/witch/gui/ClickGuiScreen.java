@@ -394,6 +394,8 @@ public class ClickGuiScreen extends Screen {
 				deferred = () -> Minecraft.getInstance().gui.setScreen(new ModuleEditorScreen(m, this));
 			} else if (button == 0 && mx >= pillX(rx, m) && mx < pillX(rx, m) + pillW(m) && pillVisible(rx, m)) {
 				deferred = () -> m.keybind.listening = !m.keybind.listening;
+			} else if (button == 1 && m.keybind.key() != 0 && mx >= pillX(rx, m) && mx < pillX(rx, m) + pillW(m) && pillVisible(rx, m)) {
+				deferred = () -> { m.keybind.clear(); Config.save(); };
 			} else if (button == 1 && plus) {
 				deferred = () -> Minecraft.getInstance().gui.setScreen(new ModuleEditorScreen(m, this));
 			} else if (button == 0) {
@@ -457,15 +459,7 @@ public class ClickGuiScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		int key = input.key();
-		for (Module m : ModuleManager.all()) {
-			if (m.keybind.listening) {
-				m.keybind.listening = false;
-				if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE) m.keybind.setKey(0);
-				else if (key != GLFW.GLFW_KEY_ESCAPE) m.keybind.setKey(key);
-				Config.save();
-				return true;
-			}
-		}
+		if (ModuleManager.captureKey(key)) return true;
 		if (searchFocused) {
 			if (key == GLFW.GLFW_KEY_BACKSPACE) {
 				if (!search.isEmpty()) search = search.substring(0, search.length() - 1);
