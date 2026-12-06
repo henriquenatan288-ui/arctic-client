@@ -33,15 +33,7 @@ loom {
 	}
 }
 
-fabricApi {
-	configureTests {
-		createSourceSet = true
-		modId = "witch-gametest"
-		enableGameTests = false
-		enableClientGameTests = true
-		eula = true
-	}
-}
+// PORT 1.21.11: testes visuais (gametest) desligados nesta branch ate serem portados.
 
 processResources {
 	inputs.property "version", project.version
