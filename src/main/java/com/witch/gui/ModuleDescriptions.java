@@ -63,6 +63,7 @@ public final class ModuleDescriptions {
 			case "Kill Effect" -> "Som e efeito ao matar. Effect: 0 nenhum 1 cartas 2 faiscas 3 coracoes 4 totem. Sound type: 1 xp 2 level up 3 ding.";
 			case "Particles 2D" -> "Particulas ao acertar, pular ou flutuando. Shape: cartas, dinheiro, chapeu, pato, brilho, coracao, bolha, floco (as 4 ultimas aceitam cor/Rainbow). Pattern: explosao, fonte, anel ou espiral.";
 			case "Filter" -> "Filtro de cor: 1 quente 2 frio 3 neon 4 escuro 5 por do sol 6 menta.";
+			case "Force Skin" -> "Servidor pirata sem skin? Busca a skin da conta original com o mesmo nick (so no seu client).";
 			case "Witch Theme" -> "Liga de uma vez o filtro de humor e a poeira ambiente.";
 			case "Sus Chunk Finder" -> "Procura chunks suspeitas na coluna inteira (ou +/- blocos). Raio ate 64, limitado pelo alcance de chunks do servidor.";
 			case "Sus Hole Finder" -> "Procura buracos suspeitos.";
