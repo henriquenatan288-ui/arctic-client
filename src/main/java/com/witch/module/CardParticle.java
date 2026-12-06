@@ -3,7 +3,7 @@ package com.witch.module;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
-import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.client.renderer.state.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.joml.Quaternionf;
 
@@ -62,6 +62,6 @@ public class CardParticle extends SingleQuadParticle {
 
 	@Override
 	protected Layer getLayer() {
-		return Layer.bySprite(this.sprite);
+		return Layer.ITEMS;
 	}
 }

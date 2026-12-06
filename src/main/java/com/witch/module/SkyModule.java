@@ -2,7 +2,7 @@ package com.witch.module;
 
 import com.witch.setting.ColorSetting;
 import com.witch.setting.IntSetting;
-import net.minecraft.client.renderer.state.level.SkyRenderState;
+import net.minecraft.client.renderer.state.SkyRenderState;
 
 /** Ceu com cor de sua escolha e mais estrelas (usa o estado de render do ceu, sem shader). */
 public class SkyModule extends Module {

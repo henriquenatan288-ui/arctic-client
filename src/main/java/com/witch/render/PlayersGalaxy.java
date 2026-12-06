@@ -37,7 +37,7 @@ public final class PlayersGalaxy {
 					.withShaderDefine("ALPHA_CUTOUT", 0.1f)
 					.withShaderDefine("STYLE", v >> 2)
 					.withShaderDefine("RELIEF", v & 3)
-					.withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.SAMPLER1);
+					.withSampler("Sampler1");
 			if (noCull) b.withCull(false); // armadura e elytra sao dupla face
 			var pipe = b.build();
 			try {
