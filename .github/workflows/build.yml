@@ -1,6 +1,9 @@
 name: build
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,3 +34,13 @@ jobs:
         with:
           name: arctic-client
           path: build/libs/*.jar
+      - name: Publicar Release (so branch integracao)
+        if: github.ref == 'refs/heads/integracao' && success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete integracao-latest --cleanup-tag -y || true
+          gh release create integracao-latest build/libs/*.jar --target "$GITHUB_SHA" --prerelease \
+            --title "Arctic Client (integracao) ${GITHUB_SHA::7}" \
+            --notes "Build automatico da branch integracao, commit ${GITHUB_SHA}. Contem o client e o sources."
