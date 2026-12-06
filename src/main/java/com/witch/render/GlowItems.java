@@ -41,9 +41,7 @@ public final class GlowItems {
 					.withShaderDefine("GLOW_B", b)
 					.build();
 			try {
-				var reg = net.minecraft.client.renderer.RenderPipelines.class.getDeclaredMethod("register", com.mojang.blaze3d.pipeline.RenderPipeline.class);
-				reg.setAccessible(true);
-				pipe = (com.mojang.blaze3d.pipeline.RenderPipeline) reg.invoke(null, pipe);
+				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
 				System.out.println("[Witch] glow items: register falhou: " + t);
 			}
@@ -54,9 +52,7 @@ public final class GlowItems {
 					.useLightmap().useOverlay().affectsCrumbling()
 					.setOutline(net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 					.createRenderSetup();
-			var mk = RenderType.class.getDeclaredMethod("create", String.class, net.minecraft.client.renderer.rendertype.RenderSetup.class);
-			mk.setAccessible(true);
-			c = (RenderType) mk.invoke(null, "witch_glow_item_" + q, setup);
+			c = net.minecraft.client.renderer.rendertype.RenderType.create("witch_glow_item_" + q, setup);
 			CACHE.put(q, c);
 			status = "shader OK";
 			statusOk = true;

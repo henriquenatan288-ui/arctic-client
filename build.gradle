@@ -22,6 +22,7 @@ dependencies {
 }
 
 loom {
+	accessWidenerPath = file("src/main/resources/witch.accesswidener")
 	mods {
 		"witch" {
 			sourceSet sourceSets.main

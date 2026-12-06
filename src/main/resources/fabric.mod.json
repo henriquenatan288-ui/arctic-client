@@ -9,6 +9,7 @@
   "license": "All-Rights-Reserved",
   "environment": "client",
   "mixins": ["witch.mixins.json"],
+  "accessWidener": "witch.accesswidener",
   "entrypoints": {
     "client": ["com.witch.WitchClient"]
   },

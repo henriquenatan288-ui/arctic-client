@@ -59,9 +59,7 @@ public class CosmicFxModule extends Module implements EspSource {
 		var want = net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", "cosmic");
 		if (want.equals(cur) && want.equals(applied)) return;
 		try {
-			var m = net.minecraft.client.renderer.GameRenderer.class.getDeclaredMethod("setPostEffect", net.minecraft.resources.Identifier.class);
-			m.setAccessible(true);
-			m.invoke(gr, want);
+			gr.setPostEffect(want);
 			applied = want;
 		} catch (Throwable t) {
 			applied = null;

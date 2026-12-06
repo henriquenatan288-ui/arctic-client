@@ -141,9 +141,7 @@ public final class GalaxyTools {
 			if ((kind & 4) != 0) b.withShaderDefine("GUIITEM");
 			var pipe = b.build();
 			try {
-				var r = net.minecraft.client.renderer.RenderPipelines.class.getDeclaredMethod("register", com.mojang.blaze3d.pipeline.RenderPipeline.class);
-				r.setAccessible(true);
-				pipe = (com.mojang.blaze3d.pipeline.RenderPipeline) r.invoke(null, pipe);
+				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
 				System.out.println("[Witch] galaxia: register falhou: " + t);
 			}
@@ -180,9 +178,7 @@ public final class GalaxyTools {
 					.useLightmap().useOverlay().affectsCrumbling()
 					.setOutline(net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 					.createRenderSetup();
-			var m = net.minecraft.client.renderer.rendertype.RenderType.class.getDeclaredMethod("create", String.class, net.minecraft.client.renderer.rendertype.RenderSetup.class);
-			m.setAccessible(true);
-			c = (net.minecraft.client.renderer.rendertype.RenderType) m.invoke(null, "witch_galaxy", setup);
+			c = net.minecraft.client.renderer.rendertype.RenderType.create("witch_galaxy", setup);
 			types.put(key, c);
 			return c;
 		} catch (Throwable t) {

@@ -1,25 +1,20 @@
 package com.witch.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.blaze3d.platform.DepthTestFunction;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.StagedVertexBuffer;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.state.CameraEntityRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -28,37 +23,46 @@ import org.joml.Vector4f;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
- * Caixas (quads) + tracers (DEBUG_LINES).
- * Bob cancelado no padrao Meteor GameRendererMixin:
- * 1) monta bobView/bobHurt
- * 2) unproject do centro com projection*bob
- * 3) aplica inverseBob na matrix dos vertices
+ * Caixas (quads) + tracers (linhas) por cima das paredes. 1.21.11: os vertices vao para o buffer de render do proprio
+ * mundo (context.consumers()) em dois RenderTypes sem teste de profundidade; o jogo desenha com as matrizes certas.
+ * A origem dos tracers e o centro da tela a 0,3 bloco do olho (sem compensar o balanco de andar, que na 26.2 era
+ * calculado a partir de um estado de camera que a 1.21.11 nao tem).
  */
 public final class EspRenderer {
 	private static final RenderPipeline PIPELINE_FILLED = RenderPipelines.register(
 			RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
 					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/esp_filled"))
-					.withDepthStencilState(Optional.empty())
+					.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+					.withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+					.withDepthWrite(false)
+					.withCull(false)
 					.build()
 	);
 
 	private static final RenderPipeline PIPELINE_LINES = RenderPipelines.register(
 			RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
 					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/esp_lines"))
-					.withPrimitiveTopology(PrimitiveTopology.DEBUG_LINES)
-					.withDepthStencilState(Optional.empty())
+					.withVertexFormat(DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH, VertexFormat.Mode.LINES)
+					.withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+					.withDepthWrite(false)
 					.build()
 	);
 
-	private static final Vector4f COLOR_MODULATOR = new Vector4f(1f, 1f, 1f, 1f);
-	private static final Vector3f MODEL_OFFSET = new Vector3f();
-	private static final Matrix4f TEXTURE_MATRIX = new Matrix4f();
-	private static final StagedVertexBuffer STAGED =
-			new StagedVertexBuffer(() -> "Witch ESP Buffer", RenderType.SMALL_BUFFER_SIZE);
+	private static RenderType typeFilled, typeLines;
+
+	private static RenderType typeFilled() {
+		if (typeFilled == null) typeFilled = RenderType.create("witch_esp_filled",
+				RenderSetup.builder(PIPELINE_FILLED).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
+		return typeFilled;
+	}
+
+	private static RenderType typeLines() {
+		if (typeLines == null) typeLines = RenderType.create("witch_esp_lines",
+				RenderSetup.builder(PIPELINE_LINES).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
+		return typeLines;
+	}
 
 	private static final List<EspSource> SOURCES = new ArrayList<>();
 	private static boolean inited = false;
@@ -77,88 +81,63 @@ public final class EspRenderer {
 	public static void init() {
 		if (inited) return;
 		inited = true;
-		LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(EspRenderer::onRender);
+		WorldRenderEvents.AFTER_ENTITIES.register(EspRenderer::onRender);
 	}
 
-	/** Copia de GameRenderer.bobHurt (26.2). */
-	private static void bobHurt(CameraRenderState crs, PoseStack pose) {
-		CameraEntityRenderState e = crs.entityRenderState;
-		if (!e.isLiving) return;
-		float hurt = e.hurtTime;
-		if (e.isDeadOrDying) {
-			float duration = Math.min(e.deathTime, 20.0f);
-			pose.mulPose(Axis.ZP.rotationDegrees(40.0f - 8000.0f / (duration + 200.0f)));
+	private static void onRender(WorldRenderContext context) {
+		boolean any = false;
+		for (EspSource s : SOURCES) {
+			if (s.active()) {
+				any = true;
+				break;
+			}
 		}
-		if (hurt < 0.0f) return;
-		if (e.hurtDuration <= 0) return;
-		hurt /= e.hurtDuration;
-		hurt = Mth.sin(hurt * hurt * hurt * hurt * (float) Math.PI);
-		float rr = e.hurtDir;
-		pose.mulPose(Axis.YP.rotationDegrees(-rr));
-		float tilt = (float) (-hurt * 14.0);
-		pose.mulPose(Axis.ZP.rotationDegrees(tilt));
-		pose.mulPose(Axis.YP.rotationDegrees(rr));
-	}
+		if (!any) return;
 
-	/** Copia de GameRenderer.bobView (26.2). */
-	private static void bobView(CameraRenderState crs, PoseStack pose) {
-		CameraEntityRenderState e = crs.entityRenderState;
-		if (!e.isPlayer) return;
-		float walk = e.backwardsInterpolatedWalkDistance;
-		float bob = e.bob;
-		pose.translate(
-				Mth.sin(walk * (float) Math.PI) * bob * 0.5f,
-				-Math.abs(Mth.cos(walk * (float) Math.PI) * bob),
-				0.0f
-		);
-		pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(walk * (float) Math.PI) * bob * 3.0f));
-		pose.mulPose(Axis.XP.rotationDegrees(Math.abs(Mth.cos(walk * (float) Math.PI - 0.2f) * bob) * 5.0f));
-	}
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null || mc.level == null) return;
+		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
 
-	/**
-	 * Monta a matrix de bob (hurt + walk) igual o GameRenderer da 26.2.
-	 * Na 26.2 o bob e multiplicado na projection: projectionMatrix.mul(bob).
-	 */
-	private static Matrix4f buildBobMatrix(CameraRenderState crs, Minecraft mc) {
-		PoseStack bob = new PoseStack();
-		bobHurt(crs, bob);
-		if (mc.options.bobView().get()) {
-			bobView(crs, bob);
+		Camera camera = mc.gameRenderer.getMainCamera();
+		Vec3 cam = context.worldState().cameraRenderState.pos;
+		var q = camera.rotation();
+		Vector3f fwdV = q.transform(new Vector3f(0f, 0f, -1f));
+		Vector3f downV = q.transform(new Vector3f(0f, -1f, 0f));
+		Vec3 origin = new Vec3(cam.x + fwdV.x * 0.3, cam.y + fwdV.y * 0.3, cam.z + fwdV.z * 0.3);
+		Vec3 originBottom = new Vec3(origin.x + downV.x * 0.15, origin.y + downV.y * 0.15, origin.z + downV.z * 0.15);
+		hudCam = cam;
+		hudRot = new org.joml.Quaternionf(q);
+
+		PoseStack pose = context.matrices();
+		pose.pushPose();
+		pose.translate(-cam.x, -cam.y, -cam.z);
+		Esp esp = new Esp(context.consumers(), pose.last().pose(), cam, pt, origin, new Vec3(fwdV.x, fwdV.y, fwdV.z));
+		esp.startBottom = originBottom;
+		for (EspSource s : SOURCES) {
+			if (s.active()) s.collect(esp);
 		}
-		return new Matrix4f(bob.last().pose());
+		pose.popPose();
 	}
 
-	/**
-	 * Meteor RenderUtils.updateScreenCenter, mas com projection ja * bob (como a 26.2 usa no frame).
-	 * Assim o ponto bate no centro visual real da mira enquanto anda.
-	 */
-	private static Vec3 screenCenter(CameraRenderState crs, Matrix4f bobMatrix) {
-		Matrix4f projWithBob = new Matrix4f(crs.projectionMatrix).mul(bobMatrix);
-		Matrix4f invProjection = new Matrix4f(projWithBob).invert();
-		Matrix4f invView = new Matrix4f(crs.viewRotationMatrix).invert();
-
-		Vector4f center4 = new Vector4f(0f, 0f, 0f, 1f).mul(invProjection).mul(invView);
-		if (Math.abs(center4.w) > 1.0E-6f) {
-			center4.div(center4.w);
-		}
-
-		Vec3 cam = crs.pos;
-		return new Vec3(cam.x + center4.x, cam.y + center4.y, cam.z + center4.z);
-	}
-
-	private static volatile Matrix4f hudProjView;
-	private static volatile Matrix4f hudViewRot;
 	private static volatile Vec3 hudCam;
+	private static volatile org.joml.Quaternionf hudRot;
 
 	/**
 	 * Projeta um ponto do mundo para a tela (coordenadas da GUI). Retorna {x, y, estado, dirX, dirY}:
 	 * estado 0 = visivel, 1 = fora da tela (na frente), 2 = atras da camera; dir = direcao na tela a partir do centro.
-	 * Null se ainda nao houve frame com ESP.
+	 * Null se ainda nao houve frame com ESP. A projecao e reconstruida da FOV das opcoes (nao leva em conta o efeito de
+	 * FOV de correr/pocao), entao o ponto pode errar um pouco na borda.
 	 */
 	public static float[] toScreen(double x, double y, double z, int gw, int gh) {
-		Matrix4f pv = hudProjView, vr = hudViewRot;
+		org.joml.Quaternionf rot = hudRot;
 		Vec3 cam = hudCam;
-		if (pv == null || vr == null || cam == null) return null;
+		if (rot == null || cam == null) return null;
+		Minecraft mc = Minecraft.getInstance();
+		float aspect = (float) mc.getWindow().getWidth() / Math.max(1, mc.getWindow().getHeight());
+		float fov = (float) Math.toRadians(mc.options.fov().get());
+		Matrix4f proj = new Matrix4f().perspective(fov, aspect, 0.05f, 1024f);
+		Matrix4f viewRot = new Matrix4f().rotation(new org.joml.Quaternionf(rot).conjugate());
+		Matrix4f pv = new Matrix4f(proj).mul(viewRot);
 		float rx = (float) (x - cam.x), ry = (float) (y - cam.y), rz = (float) (z - cam.z);
 		Vector4f v = new Vector4f(rx, ry, rz, 1f).mul(pv);
 		if (v.w > 0.01f) {
@@ -169,92 +148,10 @@ public final class EspRenderer {
 			if (l < 1e-4f) { nx = 0f; ny = 1f; l = 1f; }
 			return new float[]{sx, sy, in ? 0f : 1f, nx / l, -ny / l};
 		}
-		Vector3f vv = vr.transformPosition(rx, ry, rz, new Vector3f());
+		Vector3f vv = viewRot.transformPosition(rx, ry, rz, new Vector3f());
 		float l = (float) Math.sqrt(vv.x * vv.x + vv.y * vv.y);
 		if (l < 1e-4f) { vv.x = 0f; vv.y = -1f; l = 1f; }
 		return new float[]{0f, 0f, 2f, vv.x / l, -vv.y / l};
-	}
-
-	private static void onRender(LevelRenderContext context) {
-		boolean any = false;
-		for (EspSource s : SOURCES) {
-			if (s.active()) {
-				any = true;
-				break;
-			}
-		}
-		if (!any) return;
-		if (PIPELINE_FILLED.getVertexFormatBinding(0) == null) return;
-		if (PIPELINE_LINES.getVertexFormatBinding(0) == null) return;
-
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || mc.level == null) return;
-		float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
-
-		PoseStack pose = context.poseStack();
-		CameraRenderState crs = context.levelState().cameraRenderState;
-		Vec3 cam = crs.pos;
-
-		// origem dos tracers = ponto do centro REAL da mira (com bob) a 0,3 bloco do olho.
-		// O frame do mundo usa clip = proj * bob * view * (p - cam); logo o ponto que cai no centro da tela
-		// e p - cam = view^-1 * bob^-1 * (0,0,-d). Conta direta, sem inverter a projecao (era impreciso).
-		// Origem sem bob (versao anterior) fazia o inicio das linhas balancar junto com os passos.
-		Matrix4f bobM = buildBobMatrix(crs, mc);
-		Vector3f vv = new Matrix4f(bobM).invert().transformPosition(0f, 0f, -0.3f, new Vector3f());
-		Vector3f dd = new Matrix4f(crs.viewRotationMatrix).invert().transformPosition(vv);
-		Vec3 origin = new Vec3(cam.x + dd.x, cam.y + dd.y, cam.z + dd.z);
-		if (!Double.isFinite(origin.x) || !Double.isFinite(origin.y) || !Double.isFinite(origin.z)) return;
-
-		// 3) camera translate + inverseBob nos vertices (Meteor mul inverseBob no modelview)
-		pose.pushPose();
-		pose.translate(-cam.x, -cam.y, -cam.z);
-		// sem inverseBob: o frame do mundo ja leva o bob na projection; cancelar aqui fazia ESP/tracers
-		// balancarem em relacao ao mundo ao andar. A origem dos tracers (screenCenter) ja considera o bob.
-		hudProjView = new Matrix4f(crs.projectionMatrix).mul(bobM).mul(crs.viewRotationMatrix);
-		hudViewRot = new Matrix4f(crs.viewRotationMatrix);
-		hudCam = cam;
-		Vector3f dn = new Matrix4f(crs.viewRotationMatrix).invert().transformDirection(0f, -1f, 0f, new Vector3f());
-		Vec3 originBottom = new Vec3(origin.x + dn.x * 0.15, origin.y + dn.y * 0.15, origin.z + dn.z * 0.15);
-		Vector3f fw = new Matrix4f(crs.viewRotationMatrix).invert().transformDirection(0f, 0f, -1f, new Vector3f());
-		Esp esp = new Esp(pose.last().pose(), cam, pt, origin, new Vec3(fw.x, fw.y, fw.z));
-		esp.startBottom = originBottom;
-		for (EspSource s : SOURCES) {
-			if (s.active()) s.collect(esp);
-		}
-		pose.popPose();
-
-		STAGED.upload();
-
-		for (StagedVertexBuffer.Draw dr : esp.draws) {
-			StagedVertexBuffer.ExecuteInfo info = STAGED.getExecuteInfo(dr);
-			if (info == null) continue;
-			execute(mc, info, esp.drawIsLines.contains(dr) ? PIPELINE_LINES : PIPELINE_FILLED);
-		}
-
-		STAGED.endFrame();
-	}
-
-	private static void execute(Minecraft client, StagedVertexBuffer.ExecuteInfo info, RenderPipeline pipeline) {
-		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(
-				RenderSystem.getModelViewMatrixCopy(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
-
-		RenderTarget mainTarget = client.gameRenderer.mainRenderTarget();
-		GpuTextureView colorTexture = mainTarget.getColorTextureView();
-		if (colorTexture == null) return;
-
-		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-				() -> "witch esp",
-				colorTexture,
-				Optional.empty(),
-				mainTarget.getDepthTextureView(),
-				OptionalDouble.empty())) {
-			renderPass.setPipeline(pipeline);
-			RenderSystem.bindDefaultUniforms(renderPass);
-			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setVertexBuffer(0, info.vertexBuffer().slice());
-			renderPass.setIndexBuffer(info.indexBuffer(), info.indexType());
-			renderPass.drawIndexed(info.indexCount(), 1, info.firstIndex(), info.baseVertex(), 0);
-		}
 	}
 
 	public static final class Esp {
@@ -295,13 +192,10 @@ public final class EspRenderer {
 			return new double[]{sx, sy, sz, tx, ty, tz};
 		}
 
-		/** Cada troca filled<->lines abre uma draw nova: o builder anterior e fechado pelo appendDraw. */
-		private final java.util.List<StagedVertexBuffer.Draw> draws = new java.util.ArrayList<>();
-		private final java.util.Set<StagedVertexBuffer.Draw> drawIsLines = new java.util.HashSet<>();
-		private VertexConsumer cur;
-		private boolean curLines;
+		private final MultiBufferSource consumers;
 
-		private Esp(Matrix4fc m, Vec3 cam, float partial, Vec3 origin, Vec3 fwd) {
+		private Esp(MultiBufferSource consumers, Matrix4fc m, Vec3 cam, float partial, Vec3 origin, Vec3 fwd) {
+			this.consumers = consumers;
 			this.fwd = fwd;
 			this.m = m;
 			this.cam = cam;
@@ -314,31 +208,11 @@ public final class EspRenderer {
 		}
 
 		private VertexConsumer filled() {
-			if (cur == null || curLines) {
-				var binding = PIPELINE_FILLED.getVertexFormatBinding(0);
-				var primitive = PIPELINE_FILLED.getPrimitiveTopology();
-				var sorting = primitive == PrimitiveTopology.QUADS
-						? RenderSystem.getProjectionType().vertexSorting()
-						: null;
-				StagedVertexBuffer.Draw dr = STAGED.appendDraw(binding, primitive, sorting);
-				draws.add(dr);
-				cur = STAGED.getVertexBuilder(dr);
-				curLines = false;
-			}
-			return cur;
+			return consumers.getBuffer(typeFilled());
 		}
 
 		private VertexConsumer lines() {
-			if (cur == null || !curLines) {
-				var binding = PIPELINE_LINES.getVertexFormatBinding(0);
-				var primitive = PIPELINE_LINES.getPrimitiveTopology();
-				StagedVertexBuffer.Draw dr = STAGED.appendDraw(binding, primitive, null);
-				draws.add(dr);
-				drawIsLines.add(dr);
-				cur = STAGED.getVertexBuilder(dr);
-				curLines = true;
-			}
-			return cur;
+			return consumers.getBuffer(typeLines());
 		}
 
 		private float dist(double x, double y, double z) {

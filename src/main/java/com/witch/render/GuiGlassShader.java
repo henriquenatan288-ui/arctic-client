@@ -21,17 +21,13 @@ public final class GuiGlassShader {
 	private static RenderPipeline pipeline() {
 		if (pipe != null || failed) return pipe;
 		try {
-			var f = RenderPipelines.class.getDeclaredField("GUI_TEXTURED_SNIPPET");
-			f.setAccessible(true);
-			var snippet = (RenderPipeline.Snippet) f.get(null);
+			var snippet = net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED_SNIPPET;
 			var p = RenderPipeline.builder(snippet)
 					.withLocation("pipeline/witch_gui_glass")
 					.withFragmentShader(Identifier.fromNamespaceAndPath("witch", "core/witch_gui_glass"))
 					.build();
 			try {
-				var r = RenderPipelines.class.getDeclaredMethod("register", RenderPipeline.class);
-				r.setAccessible(true);
-				p = (RenderPipeline) r.invoke(null, p);
+				p = net.minecraft.client.renderer.RenderPipelines.register(p);
 			} catch (Throwable t) {
 				System.out.println("[Witch] gui glass: register falhou: " + t);
 			}

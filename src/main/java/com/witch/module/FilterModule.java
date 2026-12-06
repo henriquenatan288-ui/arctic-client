@@ -29,9 +29,7 @@ public class FilterModule extends Module {
 	}
 
 	private static void apply(Identifier id) throws ReflectiveOperationException {
-		var m = net.minecraft.client.renderer.GameRenderer.class.getDeclaredMethod("setPostEffect", Identifier.class);
-		m.setAccessible(true);
-		m.invoke(Minecraft.getInstance().gameRenderer, id);
+		Minecraft.getInstance().gameRenderer.setPostEffect(id);
 	}
 
 	@Override

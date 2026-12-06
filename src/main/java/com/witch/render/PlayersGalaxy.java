@@ -41,9 +41,7 @@ public final class PlayersGalaxy {
 			if (noCull) b.withCull(false); // armadura e elytra sao dupla face
 			var pipe = b.build();
 			try {
-				var r = net.minecraft.client.renderer.RenderPipelines.class.getDeclaredMethod("register", com.mojang.blaze3d.pipeline.RenderPipeline.class);
-				r.setAccessible(true);
-				pipe = (com.mojang.blaze3d.pipeline.RenderPipeline) r.invoke(null, pipe);
+				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
 				System.out.println("[Witch] players galaxy: register falhou: " + t);
 			}
@@ -87,9 +85,7 @@ public final class PlayersGalaxy {
 					.useLightmap().useOverlay().affectsCrumbling()
 					.setOutline(net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 					.createRenderSetup();
-			var m = RenderType.class.getDeclaredMethod("create", String.class, net.minecraft.client.renderer.rendertype.RenderSetup.class);
-			m.setAccessible(true);
-			c = (RenderType) m.invoke(null, "witch_galaxy_entity", setup);
+			c = net.minecraft.client.renderer.rendertype.RenderType.create("witch_galaxy_entity", setup);
 			cache.put(tex, c);
 			return c;
 		} catch (Throwable t) {

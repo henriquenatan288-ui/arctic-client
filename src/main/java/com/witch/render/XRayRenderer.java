@@ -1,78 +1,69 @@
 package com.witch.render;
 
 import com.witch.module.XRayModule;
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.blaze3d.platform.DepthTestFunction;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.StagedVertexBuffer;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
-import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
+/**
+ * Caixas por cima das paredes (blocos do XRay). 1.21.11: os vertices vao para o buffer de render do proprio mundo
+ * (context.consumers()) com um RenderType sem teste de profundidade; o jogo desenha com as matrizes certas.
+ */
 public final class XRayRenderer {
 	private static final RenderPipeline PIPELINE = RenderPipelines.register(
 			RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
 					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/xray_through_walls"))
-					.withDepthStencilState(Optional.empty())
+					.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+					.withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+					.withDepthWrite(false)
+					.withCull(false)
 					.build()
 	);
-
-	private static final Vector4f COLOR_MODULATOR = new Vector4f(1f, 1f, 1f, 1f);
-	private static final Vector3f MODEL_OFFSET = new Vector3f();
-	private static final Matrix4f TEXTURE_MATRIX = new Matrix4f();
-	private static final StagedVertexBuffer STAGED =
-			new StagedVertexBuffer(() -> "Witch XRay Buffer", RenderType.SMALL_BUFFER_SIZE);
+	private static RenderType type;
 
 	private static final float HALF = 0.025f;
 
 	private XRayRenderer() {}
 
+	private static RenderType type() {
+		if (type == null) {
+			type = RenderType.create("witch_xray", RenderSetup.builder(PIPELINE).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
+		}
+		return type;
+	}
+
 	public static void init() {
-		LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register(XRayRenderer::onRender);
+		WorldRenderEvents.AFTER_ENTITIES.register(XRayRenderer::onRender);
 	}
 
 	public static void close() {
-		STAGED.close();
+		// nada a liberar: o buffer pertence ao jogo
 	}
 
-	private static void onRender(LevelRenderContext context) {
+	private static void onRender(WorldRenderContext context) {
 		if (!XRayModule.active()) return;
 		List<int[]> blocks = XRayModule.blocks();
 		if (blocks.isEmpty()) return;
-
-		var formatBinding = PIPELINE.getVertexFormatBinding(0);
-		if (formatBinding == null) return;
-		var primitive = PIPELINE.getPrimitiveTopology();
-		var sorting = primitive == PrimitiveTopology.QUADS
-				? RenderSystem.getProjectionType().vertexSorting()
-				: null;
-		StagedVertexBuffer.Draw draw = STAGED.appendDraw(formatBinding, primitive, sorting);
-
 		float fillA = XRayModule.fillAlpha();
 
-		PoseStack pose = context.poseStack();
-		Vec3 cam = context.levelState().cameraRenderState.pos;
+		PoseStack pose = context.matrices();
+		Vec3 cam = context.worldState().cameraRenderState.pos;
+		VertexConsumer builder = context.consumers().getBuffer(type());
 		pose.pushPose();
 		pose.translate(-cam.x, -cam.y, -cam.z);
-		VertexConsumer builder = STAGED.getVertexBuilder(draw);
 		Matrix4fc matrix = pose.last().pose();
 		for (int[] b : blocks) {
 			int argb = b.length > 3 ? b[3] : 0xFF8A2BE2;
@@ -89,36 +80,6 @@ public final class XRayRenderer {
 			outline(builder, matrix, b[0], b[1], b[2], line);
 		}
 		pose.popPose();
-
-		STAGED.upload();
-		StagedVertexBuffer.ExecuteInfo info = STAGED.getExecuteInfo(draw);
-		if (info != null) {
-			execute(Minecraft.getInstance(), info);
-		}
-		STAGED.endFrame();
-	}
-
-	private static void execute(Minecraft client, StagedVertexBuffer.ExecuteInfo info) {
-		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(
-				RenderSystem.getModelViewMatrixCopy(), COLOR_MODULATOR, MODEL_OFFSET, TEXTURE_MATRIX);
-
-		RenderTarget mainTarget = client.gameRenderer.mainRenderTarget();
-		GpuTextureView colorTexture = mainTarget.getColorTextureView();
-		if (colorTexture == null) return;
-
-		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-				() -> "witch xray",
-				colorTexture,
-				Optional.empty(),
-				mainTarget.getDepthTextureView(),
-				OptionalDouble.empty())) {
-			renderPass.setPipeline(PIPELINE);
-			RenderSystem.bindDefaultUniforms(renderPass);
-			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setVertexBuffer(0, info.vertexBuffer().slice());
-			renderPass.setIndexBuffer(info.indexBuffer(), info.indexType());
-			renderPass.drawIndexed(info.indexCount(), 1, info.firstIndex(), info.baseVertex(), 0);
-		}
 	}
 
 	private static void fillBox(VertexConsumer buf, Matrix4fc m, int bx, int by, int bz, float[] c) {

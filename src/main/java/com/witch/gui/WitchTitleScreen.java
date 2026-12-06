@@ -108,10 +108,7 @@ public class WitchTitleScreen extends Screen {
 	private static java.lang.reflect.Field rotY;
 
 	private void setYaw(float deg) {
-		try {
-			if (rotY == null) { rotY = PlayerSkinWidget.class.getDeclaredField("rotationY"); rotY.setAccessible(true); }
-			rotY.setFloat(skinWidget, deg);
-		} catch (Throwable ignored) { }
+		try { skinWidget.rotationY = deg; } catch (Throwable ignored) { }
 	}
 
 	private void wave(double ph0, double amp, boolean arrived) {
