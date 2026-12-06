@@ -37,7 +37,7 @@ public abstract class DissolveRendererMixin {
 			CallbackInfoReturnable<RenderType> cir) {
 		try {
 			if (((DissolveHolder) state).witch$getDissolve() < 1f) {
-				cir.setReturnValue(RenderTypes.entityTranslucentCullItemTarget(((LivingEntityRenderer) (Object) this).getTextureLocation(state)));
+				cir.setReturnValue(RenderTypes.entityTranslucent(((LivingEntityRenderer) (Object) this).getTextureLocation(state)));
 			}
 		} catch (Throwable ignored) {
 		}

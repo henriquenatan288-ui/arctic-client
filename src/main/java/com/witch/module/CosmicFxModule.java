@@ -96,7 +96,7 @@ public class CosmicFxModule extends Module implements EspSource {
 			double z = dx * f.x() + dy * f.y() + dz * f.z();
 			if (z > 1.0) {
 				double xr = -(dx * l.x() + dy * l.y() + dz * l.z()), yu = dx * u.x() + dy * u.y() + dz * u.z();
-				double th = Math.tan(Math.toRadians(cam.getFov()) * 0.5);
+				double th = Math.tan(Math.toRadians(mc.options.fov().get()) * 0.5);
 				double aspect = (double) mc.getWindow().getWidth() / Math.max(1, mc.getWindow().getHeight());
 				double nx = xr / z / (th * aspect), ny = yu / z / th;
 				d[0] = (float) (nx * 0.5 + 0.5);

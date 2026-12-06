@@ -17,7 +17,6 @@
     "ListStyleMixin",
     "ChatComponentMixin",
     "LivingEntityMixin",
-    "SkyRendererMixin",
     "FogRendererMixin",
     "MinecraftGlowMixin",
     "EntityGlowColorMixin",
@@ -27,8 +26,6 @@
     "EntityRendererNametagMixin",
     "ItemModelResolverMixin",
     "ItemStackRenderStateMixin",
-    "LayerRenderStateMixin",
-    "ItemFeatureRendererMixin",
     "LivingEntityRendererMixin",
     "LivingEntityRenderStateMixin",
     "DissolveRendererMixin",
@@ -43,8 +40,7 @@
     "ServerBoatNoclipMixin",
     "BoatNoclipOverlayMixin",
     "SliderStyleMixin",
-    "WingsMixin",
-    "TridentSpecialRendererMixin"
+    "WingsMixin"
   ],
   "injectors": {
     "defaultRequire": 0

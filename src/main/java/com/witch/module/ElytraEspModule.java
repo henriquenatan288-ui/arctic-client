@@ -89,7 +89,7 @@ public class ElytraEspModule extends Module implements EspSource {
 				var c = newest.getCenter();
 				me.displayClientMessage(Component.literal("§c[Elytra ESP] §fElytra em moldura! §7x " + Math.round(c.x)
 						+ " y " + Math.round(c.y) + " z " + Math.round(c.z) + " (" + Math.round(Math.sqrt(newestD)) + " blocos)"
-						+ (fresh > 1 ? " +" + (fresh - 1) + " outras" : "")));
+						+ (fresh > 1 ? " +" + (fresh - 1) + " outras" : "")), false);
 			}
 		}
 	}

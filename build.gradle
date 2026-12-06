@@ -66,3 +66,12 @@ java {
 	}
 	withSourcesJar()
 }
+
+// PORT 1.21.11: recursos ainda nao portados (dependem do pipeline/estado de render da 26.x). Ficam no repositorio, fora da compilacao.
+sourceSets.main.java.exclude(
+		'com/witch/mixin/TridentSpecialRendererMixin.java',
+		'com/witch/mixin/LayerRenderStateMixin.java',
+		'com/witch/mixin/ItemFeatureRendererMixin.java',
+		'com/witch/mixin/SkyRendererMixin.java',
+		'com/witch/render/PlasmaSky.java',
+		'com/witch/render/FireItems.java')
