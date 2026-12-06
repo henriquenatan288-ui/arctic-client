@@ -39,10 +39,18 @@ jobs:
             javap -p -cp "$M" $(cat "$f") >> out/sigs.txt 2>/dev/null
             rm -f "$f"
           done
-          for j in $(grep -E "fabric-(rendering|key-binding|client)" out/fabricjars.txt | head -12); do
-            unzip -l "$j" | awk '{print $4}' | grep -E 'client/(rendering|keymapping|event)' | grep '\.class$' | sed 's/\.class$//' | tr / . | head -300 > out/fc.txt
-            javap -p -cp "$j:$M" $(cat out/fc.txt) >> out/fabricsigs.txt 2>/dev/null
+          FA=$(find ~/.gradle/caches/modules-2 -name "fabric-api-0.141.3+1.21.11.jar" | head -1)
+          mkdir -p nested && cd nested && unzip -q -o "$FA" 'META-INF/jars/*.jar' && cd ..
+          CP="$M"
+          for j in nested/META-INF/jars/*.jar; do CP="$CP:$j"; done
+          for j in nested/META-INF/jars/*.jar; do
+            unzip -l "$j" | awk '{print $4}' | grep -E '^net/fabricmc/fabric/api/.*\.class$' | grep -E 'client|rendering|screen|keybinding|keymapping|item' | sed 's/\.class$//' | tr / . > out/fc.txt
+            [ -s out/fc.txt ] && javap -p -cp "$CP" $(cat out/fc.txt) >> out/fabricsigs.txt 2>/dev/null
           done
+          rm -f out/fc.txt
+          ls nested/META-INF/jars > out/nestedjars.txt
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.fog.FogRenderer > out/FogRenderer_c.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.LevelRenderer > out/LevelRenderer_c.txt 2>&1
           # um exemplo com bytecode das classes que mais importam
           javap -p -c -constants -cp "$M" net.minecraft.client.gui.GuiGraphics > out/GuiGraphics_c.txt 2>&1
           ls -la out
