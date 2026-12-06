@@ -2,7 +2,7 @@ package com.witch.mixin;
 
 import com.witch.gui.RenderUtil;
 import com.witch.gui.WidgetStyle;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Botoes das telas de pausa/opcoes no estilo do client: vidro escuro, contorno azul-bebe que acende ao passar o mouse. */
 @Mixin(AbstractButton.class)
 public abstract class ButtonStyleMixin {
-	@Inject(method = "extractDefaultSprite", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$style(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderDefaultSprite", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$style(GuiGraphics g, CallbackInfo ci) {
 		if (!WidgetStyle.applies()) return;
 		AbstractButton b = (AbstractButton) (Object) this;
 		int x = b.getX(), y = b.getY(), w = b.getWidth(), h = b.getHeight();

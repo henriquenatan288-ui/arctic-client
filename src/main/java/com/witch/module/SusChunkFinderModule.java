@@ -9,7 +9,7 @@ import com.witch.setting.ColorSetting;
 import com.witch.setting.IntSetting;
 import com.witch.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
@@ -500,7 +500,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 	}
 
 	/** Mensagem pequena no centro da tela (chamado pelo HudRenderer). */
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		instance.drawList(g);
 		String text = instance.alertText;
@@ -512,7 +512,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 	}
 
 	/** Lista das bases (chunks coladas somadas), a mais proxima primeiro. */
-	private void drawList(GuiGraphicsExtractor g) {
+	private void drawList(GuiGraphics g) {
 		if (showList.get() == 0) return;
 		List<Group> gs = groups;
 		if (gs.isEmpty()) return;

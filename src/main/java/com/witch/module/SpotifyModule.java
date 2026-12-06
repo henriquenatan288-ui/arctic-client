@@ -7,7 +7,7 @@ import com.witch.music.CoverArt;
 import com.witch.music.MusicPlayer;
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
@@ -139,7 +139,7 @@ public class SpotifyModule extends Module {
 		return (s / 60) + ":" + String.format("%02d", s % 60);
 	}
 
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
@@ -227,7 +227,7 @@ public class SpotifyModule extends Module {
 	}
 
 	/** Vidro liquido: base escura leve (legibilidade), tinta verde em degrade, brilho de cima, borda de luz e um reflexo que passa. */
-	private static void drawLiquidGlass(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+	private static void drawLiquidGlass(GuiGraphics g, int x, int y, int w, int h) {
 		int r = Math.min(10, h / 2);
 		RenderUtil.softShadow(g, x, y, w, h, 4, 0x55000000);
 		RenderUtil.roundRect(g, x, y, w, h, r, 0x8A07140C);                 // base: escurece o fundo

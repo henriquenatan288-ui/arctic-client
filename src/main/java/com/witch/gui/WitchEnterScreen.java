@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -66,7 +66,7 @@ public class WitchEnterScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		long now = System.currentTimeMillis();
 		int w = this.width, h = this.height;
 		double sec = now / 1000.0;

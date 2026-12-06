@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerSkinWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
@@ -29,7 +29,7 @@ public class WitchTitleScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		long nowNs = System.nanoTime();
 		float speed = last == 0 ? 1f : Math.min(3f, (nowNs - last) / 16_666_667f);
 		last = nowNs;
@@ -176,7 +176,7 @@ public class WitchTitleScreen extends Screen {
 	private int skinWidgetH = -1;
 
 	/** Modelo 3D de verdade (o mesmo do jogo): desliza da esquerda, para na direita e mostra o nick. */
-	private boolean model3d(GuiGraphicsExtractor g, int w, int h, double sec, int mx, int my) {
+	private boolean model3d(GuiGraphics g, int w, int h, double sec, int mx, int my) {
 		if (skinWidgetFailed) return false;
 		try {
 			int mh = Math.max(90, Math.min(h - 70, (int) (h * 0.62)));
@@ -210,7 +210,7 @@ public class WitchTitleScreen extends Screen {
 				// durante a caminhada o script controla o giro; depois que chega, o jogador gira livremente (arrastando)
 				if (k < 1.0) setYaw(WALK_YAW + (FRONT_YAW - WALK_YAW) * turn);
 				else { yawReleased = true; setYaw(FRONT_YAW + userYaw); }
-			skinWidget.extractRenderState(g, mx, my, 0f);
+			skinWidget.render(g, mx, my, 0f);
 			MenuEffects.orbit(g, cx, y + mh / 2, mw, mh, sec, true, fx);
 			MenuEffects.floaters(g, cx, groundY, mw, mh, sec, fx);
 			if (k >= 1.0) {

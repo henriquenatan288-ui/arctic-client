@@ -4,7 +4,7 @@ import com.witch.module.CardParticlesModule;
 import com.witch.module.Module;
 import com.witch.module.ModuleManager;
 import com.witch.module.ParticlesModule;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
@@ -22,7 +22,7 @@ public final class MenuEffects {
 	}
 
 	/** Particles 3D: pontos orbitando o personagem (front=false: parte de tras, antes do modelo; front=true: a da frente). */
-	public static void orbit(GuiGraphicsExtractor g, int cx, int cy, int mw, int mh, double sec, boolean front, float alpha) {
+	public static void orbit(GuiGraphics g, int cx, int cy, int mw, int mh, double sec, boolean front, float alpha) {
 		ParticlesModule pm = on("Particles 3D", ParticlesModule.class);
 		if (pm == null) return;
 		int n = 6 + pm.menuAmount() * 3;
@@ -48,7 +48,7 @@ public final class MenuEffects {
 	}
 
 	/** Particles 2D: formas (cartas, coracoes, flocos...) subindo e sumindo em volta do personagem. */
-	public static void floaters(GuiGraphicsExtractor g, int cx, int groundY, int mw, int mh, double sec, float alpha) {
+	public static void floaters(GuiGraphics g, int cx, int groundY, int mw, int mh, double sec, float alpha) {
 		CardParticlesModule cm = on("Particles 2D", CardParticlesModule.class);
 		if (cm == null) return;
 		int n = Math.max(4, Math.min(14, cm.menuAmount() + 3));

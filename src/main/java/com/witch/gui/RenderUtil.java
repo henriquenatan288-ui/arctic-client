@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public final class RenderUtil {
@@ -21,7 +21,7 @@ public final class RenderUtil {
 	}
 
 	/** Painel padrao do Witch: pilula fina, fundo escuro translucido e contorno claro de 1px. */
-	public static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h, float a) {
+	public static void panel(GuiGraphics g, int x, int y, int w, int h, float a) {
 		int r = Math.min(h / 2, 6);
 		roundRect(g, x, y, w, h, r, alpha(0xFFFFFFFF, 0.14f * a));
 		roundRect(g, x + 1, y + 1, w - 2, h - 2, Math.max(0, r - 1), alpha(0xFF050505, 0.62f * a));
@@ -40,7 +40,7 @@ public final class RenderUtil {
 	private static final int GT = 96, GC = 40, GM = GT - 2 * GC;
 
 	/** Contorno fino arredondado e suavizado (textura com blur: sem degraus nos cantos). O miolo fica transparente. */
-	public static void roundRing(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int color) {
+	public static void roundRing(GuiGraphics g, int x, int y, int w, int h, int r, int color) {
 		if (w <= 0 || h <= 0 || ((color >>> 24) & 0xFF) == 0) return;
 		r = Math.min(r, Math.min(w, h) / 2);
 		if (r <= 0) {
@@ -67,7 +67,7 @@ public final class RenderUtil {
 		}
 	}
 
-	public static void roundRect(GuiGraphicsExtractor g, int x, int y, int w, int h, int radius, int color) {
+	public static void roundRect(GuiGraphics g, int x, int y, int w, int h, int radius, int color) {
 		if (w <= 0 || h <= 0 || ((color >>> 24) & 0xFF) == 0) return;
 		int r = Math.min(radius, Math.min(w, h) / 2);
 		if (r <= 0) {
@@ -93,7 +93,7 @@ public final class RenderUtil {
 	}
 
 	/** Nove blits (9-slice) de uma textura propria: b = borda na tela, tb = borda na textura. */
-	public static void nine(GuiGraphicsExtractor g, net.minecraft.resources.Identifier id, int x, int y, int w, int h,
+	public static void nine(GuiGraphics g, net.minecraft.resources.Identifier id, int x, int y, int w, int h,
 			int b, int tw, int th, int tb, int color) {
 		if (w <= 0 || h <= 0 || ((color >>> 24) & 0xFF) == 0) return;
 		b = Math.min(b, Math.min(w, h) / 2);
@@ -119,13 +119,13 @@ public final class RenderUtil {
 			net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", "textures/gui/glow.png");
 
 	/** Brilho suave (PNG radial pre-suavizado, tintado pela cor) centrado em cx,cy com raio r. */
-	public static void glow(GuiGraphicsExtractor g, int cx, int cy, int r, int color) {
+	public static void glow(GuiGraphics g, int cx, int cy, int r, int color) {
 		if (r <= 0 || ((color >>> 24) & 0xFF) == 0) return;
 		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GLOW, cx - r, cy - r, 0f, 0f, r * 2, r * 2, 96, 96, 96, 96, color);
 	}
 
 	/** Sombra suave retangular: o brilho radial esticado por tras (tinge pela cor). */
-	public static void softShadow(GuiGraphicsExtractor g, int x, int y, int w, int h, int pad, int color) {
+	public static void softShadow(GuiGraphics g, int x, int y, int w, int h, int pad, int color) {
 		if (((color >>> 24) & 0xFF) == 0) return;
 		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GLOW, x - pad, y - pad, 0f, 0f, w + 2 * pad, h + 2 * pad, 96, 96, 96, 96, color);
 	}

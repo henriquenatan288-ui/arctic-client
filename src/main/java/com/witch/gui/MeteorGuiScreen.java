@@ -7,7 +7,7 @@ import com.witch.module.ModuleManager;
 import com.witch.setting.IntSetting;
 import com.witch.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -165,7 +165,7 @@ public class MeteorGuiScreen extends Screen {
 	// ---------- desenho ----------
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		long now = System.nanoTime();
 		float speed = lastNanos == 0 ? 1f : Math.min(3f, (now - lastNanos) / 16_666_667f);
 		lastNanos = now;
@@ -254,7 +254,7 @@ public class MeteorGuiScreen extends Screen {
 	}
 
 	/** Janela em vidro liquido, sem borda: base translucida, degrade, gloss, cabecalho mais claro e um reflexo que passa. */
-	private static void glassWindow(GuiGraphicsExtractor g, int x, int y, int w, int h, float a) {
+	private static void glassWindow(GuiGraphics g, int x, int y, int w, int h, float a) {
 		int r = 2;
 		RenderUtil.roundRect(g, x, y, w, h, r, RenderUtil.alpha(0xFF070B16, 0.66f * a)); // base: escurece o fundo borrado
 		for (int yy = y; yy < y + h; yy++) { // degrade vertical sem escapar dos cantos
@@ -280,7 +280,7 @@ public class MeteorGuiScreen extends Screen {
 		}
 	}
 
-	private void row(GuiGraphicsExtractor g, Module m, int x, int ry, int mx, int my, float a, float speed, int clipY, int clipH, int ci) {
+	private void row(GuiGraphics g, Module m, int x, int ry, int mx, int my, float a, float speed, int clipY, int clipH, int ci) {
 		int fh = FontUtil.height();
 		boolean hover = RenderUtil.inside(mx, my, x, ry, W, ROWH) && my >= clipY && my < clipY + clipH && dragWin < 0 && moveWin < 0;
 		m.toggleAnim = Mth.lerp(Math.min(1f, speed * 0.3f), m.toggleAnim, m.isEnabled() ? 1f : 0f);

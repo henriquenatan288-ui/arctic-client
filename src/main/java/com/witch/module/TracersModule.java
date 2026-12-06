@@ -140,7 +140,7 @@ public class TracersModule extends Module implements EspSource {
 	}
 
 	/** Distancia ao lado de cada alvo e setinha na borda da tela para os que estao fora da vista ou atras de voce. */
-	public static void drawHud(net.minecraft.client.gui.GuiGraphicsExtractor g) {
+	public static void drawHud(net.minecraft.client.gui.GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		var list = instance.shown;
 		if (list.isEmpty()) return;

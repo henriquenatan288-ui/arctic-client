@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 /**
@@ -26,7 +26,7 @@ public final class LoadingAnim {
 	private static float ease3(float t) { t = Mth.clamp(t, 0f, 1f); return 1f - (1f - t) * (1f - t) * (1f - t); }
 
 	/** ti = segundos desde o inicio; progress 0..1 (do jogo); a = opacidade geral; exit = 0..1 durante a saida; sec = relogio continuo. */
-	public static void draw(GuiGraphicsExtractor g, int w, int h, float ti, float progress, float a, float exit, double sec) {
+	public static void draw(GuiGraphics g, int w, int h, float ti, float progress, float a, float exit, double sec) {
 		if (a <= 0.01f) return;
 		// progresso suavizado (o do jogo anda aos saltos)
 		double dt = lastSec < 0 ? 0.016 : Math.min(0.1, Math.max(0, sec - lastSec));
@@ -150,7 +150,7 @@ public final class LoadingAnim {
 	}
 
 	/** Anel fino (circulo) centrado, diametro d: segmentos de 1px girados (nitido em qualquer tamanho) + halo suave. */
-	private static void ring(GuiGraphicsExtractor g, float cx, float cy, float d, float alpha, int rgb) {
+	private static void ring(GuiGraphics g, float cx, float cy, float d, float alpha, int rgb) {
 		int ai = Mth.clamp((int) (alpha * 255f), 0, 255);
 		if (ai <= 0) return;
 		float R = Math.max(2f, d / 2f);

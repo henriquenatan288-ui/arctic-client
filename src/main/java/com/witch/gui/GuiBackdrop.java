@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** Fundo do ClickGUI: preto com listras diagonais suaves e finas linhas vermelhas (estilo "maca da bruxa"). */
 public final class GuiBackdrop {
@@ -9,7 +9,7 @@ public final class GuiBackdrop {
 	public static final int RED = 0xFF8EC5FF;
 	public static final int RED_DEEP = 0xFF3F6FB5;
 
-	private static void band(GuiGraphicsExtractor g, int w, int h, float off, float bw, int a1, int a2) {
+	private static void band(GuiGraphics g, int w, int h, float off, float bw, int a1, int a2) {
 		float cx = w / 2f, cy = h / 2f, len = w + h;
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy);
@@ -20,7 +20,7 @@ public final class GuiBackdrop {
 		g.pose().popMatrix();
 	}
 
-	private static void line(GuiGraphicsExtractor g, int w, int h, float off, float x0, float x1, int color) {
+	private static void line(GuiGraphics g, int w, int h, float off, float x0, float x1, int color) {
 		float cx = w / 2f, cy = h / 2f;
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy);
@@ -36,7 +36,7 @@ public final class GuiBackdrop {
 		g.pose().popMatrix();
 	}
 
-	public static void draw(GuiGraphicsExtractor g, int w, int h, float a) {
+	public static void draw(GuiGraphics g, int w, int h, float a) {
 		g.fill(0, 0, w, h, RenderUtil.alpha(0x38040406, a));
 		float s = Math.max(w, h) / 600f;
 		band(g, w, h, -170 * s, 60 * s, RenderUtil.alpha(0x06FFFFFF, a), RenderUtil.alpha(0x0AFFFFFF, a));
@@ -49,7 +49,7 @@ public final class GuiBackdrop {
 	}
 
 	/** Linha horizontal vermelha que some nas pontas. */
-	public static void redRule(GuiGraphicsExtractor g, int x, int y, int w, float a) {
+	public static void redRule(GuiGraphics g, int x, int y, int w, float a) {
 		int steps = 16;
 		for (int i = 0; i < steps; i++) {
 			float f = (float) Math.sin(Math.PI * (i + 0.5f) / steps);

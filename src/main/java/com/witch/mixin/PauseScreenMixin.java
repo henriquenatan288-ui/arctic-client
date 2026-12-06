@@ -1,7 +1,7 @@
 package com.witch.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,8 +16,8 @@ public abstract class PauseScreenMixin extends Screen {
 	}
 
 	/** Menu de pausa (dentro do mundo): fundo desfocado do jogo + veu azul, marca e titulo, sem esconder o mundo. */
-	@Inject(method = "extractBackground", at = @At("TAIL"), require = 0)
-	private void witch$pause(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "renderBackground", at = @At("TAIL"), require = 0)
+	private void witch$pause(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		if (Minecraft.getInstance().level == null) return;
 		int n = 24;

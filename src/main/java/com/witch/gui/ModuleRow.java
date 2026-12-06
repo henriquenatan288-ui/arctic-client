@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import com.witch.module.Module;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 import static com.witch.gui.ClickGuiMetrics.*;
@@ -24,7 +24,7 @@ public final class ModuleRow {
 	 * Desenha a linha do módulo. Atualiza hoverAnim/toggleAnim no próprio Module.
 	 * @return true se o mouse está sobre a linha (para tooltip)
 	 */
-	public static boolean draw(GuiGraphicsExtractor g, Module m, int x, int ry, int w,
+	public static boolean draw(GuiGraphics g, Module m, int x, int ry, int w,
 							   boolean hover, boolean open, boolean dragging, float speed, float a) {
 		int fh = FontUtil.height();
 		m.toggleAnim = Mth.lerp(Math.min(1f, speed * 0.3f), m.toggleAnim, m.isEnabled() ? 1f : 0f);

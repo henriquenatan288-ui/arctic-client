@@ -1,7 +1,7 @@
 package com.witch.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
@@ -28,31 +28,31 @@ public abstract class LoadingOverlayMixin {
 
 	private long witch$t0 = 0L;
 
-	@Redirect(method = "extractRenderState",
+	@Redirect(method = "render",
 			at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"), require = 0)
 	private int witch$bg(IntSupplier original) {
 		return com.witch.Edition.visuals() ? 0xFF0A0A0C : original.getAsInt();
 	}
 
 	/** Some a logo da Mojang (as duas metades): no lugar dela o Witch escreve o proprio nome. */
-	@Redirect(method = "extractRenderState",
+	@Redirect(method = "render",
 			at = @At(value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"),
+					target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"),
 			require = 0)
-	private void witch$noMojang(GuiGraphicsExtractor g, com.mojang.blaze3d.pipeline.RenderPipeline pipe,
+	private void witch$noMojang(GuiGraphics g, com.mojang.blaze3d.pipeline.RenderPipeline pipe,
 			net.minecraft.resources.Identifier tex, int x, int y, float u, float v, int w, int h, int rw, int rh, int tw, int th, int color) {
 		if (com.witch.Edition.visuals()) return;
 		g.blit(pipe, tex, x, y, u, v, w, h, rw, rh, tw, th, color);
 	}
 
 	@Inject(method = "extractProgressBar", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bar(GuiGraphicsExtractor g, int minX, int minY, int maxX, int maxY, float alpha, CallbackInfo ci) {
+	private void witch$bar(GuiGraphics g, int minX, int minY, int maxX, int maxY, float alpha, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		ci.cancel();
 	}
 
-	@Inject(method = "extractRenderState", at = @At("TAIL"), require = 0)
-	private void witch$brand(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("TAIL"), require = 0)
+	private void witch$brand(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		float fo = fadeOutStart > -1L ? (Util.getMillis() - fadeOutStart) / 1000.0f : -1.0f;
 		float a = fo >= 1.0f ? 1.0f - Mth.clamp(fo - 1.0f, 0.0f, 1.0f) : 1.0f;

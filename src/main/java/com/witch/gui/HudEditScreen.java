@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -42,7 +42,7 @@ public class HudEditScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		g.fill(0, 0, this.width, this.height, 0x66000000);
 		int accent = Theme.accent();
 		for (int x = 0; x <= this.width; x += GRID) {

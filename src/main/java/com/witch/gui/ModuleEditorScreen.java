@@ -5,7 +5,7 @@ import com.witch.module.Module;
 import com.witch.setting.IntSetting;
 import com.witch.setting.Setting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -53,7 +53,7 @@ public class ModuleEditorScreen extends Screen {
 		scroll = Mth.clamp(scroll, 0f, Math.max(0, contentH() - (bottom() - top())));
 	}
 
-	private void trapezoid(GuiGraphicsExtractor g, int cx, int y, int topW, int h, int color) {
+	private void trapezoid(GuiGraphics g, int cx, int y, int topW, int h, int color) {
 		for (int i = 0; i < h; i++) {
 			int hw = topW / 2 - Math.round(i * 0.9f);
 			g.fill(cx - hw, y + i, cx + hw, y + i + 1, color);
@@ -61,7 +61,7 @@ public class ModuleEditorScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		long now = System.nanoTime();
 		float speed = lastNanos == 0 ? 1f : Math.min(3f, (now - lastNanos) / 16_666_667f);
 		lastNanos = now;

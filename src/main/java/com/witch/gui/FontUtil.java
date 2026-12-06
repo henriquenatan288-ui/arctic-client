@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
@@ -28,7 +28,7 @@ public final class FontUtil {
 		return Component.literal(s).setStyle(custom ? CUSTOM_STYLE : Style.EMPTY);
 	}
 
-	public static void draw(GuiGraphicsExtractor g, String s, int x, int y, int color) {
+	public static void draw(GuiGraphics g, String s, int x, int y, int color) {
 		g.text(Minecraft.getInstance().font, text(s), x, y, color, false);
 	}
 

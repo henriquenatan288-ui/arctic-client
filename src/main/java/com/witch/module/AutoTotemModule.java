@@ -3,7 +3,7 @@ package com.witch.module;
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Items;
 
 /** Auto Totem estilo Meteor: mantem um Totem of Undying na mao secundaria. */
@@ -55,7 +55,7 @@ public class AutoTotemModule extends Module {
 			if (wait-- > 0) return;
 			int i = findTotem(p);
 			if (i >= 0 && !p.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
-				mc.gameMode.handleContainerInput(p.inventoryMenu.containerId, i, 40, ContainerInput.SWAP, p);
+				mc.gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, i, 40, ClickType.SWAP, p);
 			}
 			phase = 2;
 			wait = 1;
@@ -89,7 +89,7 @@ public class AutoTotemModule extends Module {
 			return;
 		}
 		// ja tem uma tela aberta (ou modo direto): troca sem abrir nada
-		mc.gameMode.handleContainerInput(p.inventoryMenu.containerId, i, 40, ContainerInput.SWAP, p);
+		mc.gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, i, 40, ClickType.SWAP, p);
 		wait = delay.get();
 	}
 }

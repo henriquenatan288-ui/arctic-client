@@ -2,14 +2,14 @@ package com.witch.gui;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 
 /** HUD enxuto: marca d'agua discreta e lista de modulos ativos (mais larga em cima), com entrada/saida animada. */
 public final class HudRenderer {
 	private HudRenderer() {}
 
-	public static void extract(GuiGraphicsExtractor g, DeltaTracker deltaTracker) {
+	public static void extract(GuiGraphics g, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
 		if (ClickGui.isClickGui(mc.gui.screen()) || mc.gui.screen() instanceof ModuleEditorScreen) return;
 		Hud.begin();

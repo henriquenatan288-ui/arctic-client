@@ -1,7 +1,7 @@
 package com.witch.mixin;
 
 import com.witch.gui.WitchLoading;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,8 +23,8 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 		super(null);
 	}
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$render(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$render(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		String title = switch (reason) {
 			case NETHER_PORTAL -> "Atravessando o portal";
@@ -37,8 +37,8 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 		ci.cancel();
 	}
 
-	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bg(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$bg(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		ci.cancel();
 	}

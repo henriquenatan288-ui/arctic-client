@@ -1,7 +1,7 @@
 package com.witch.mixin;
 
 import com.witch.gui.WitchLoading;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -21,8 +21,8 @@ public abstract class ConnectScreenMixin extends Screen {
 		super(null);
 	}
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$render(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$render(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		String sub = status == null ? "" : status.getString();
 		WitchLoading.draw(g, this.width, this.height, "Entrando no servidor", sub, -1f, "Esc para cancelar");

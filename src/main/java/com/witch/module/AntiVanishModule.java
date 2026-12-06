@@ -5,8 +5,8 @@ import com.witch.gui.RenderUtil;
 import com.witch.gui.Theme;
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -177,13 +177,13 @@ public class AntiVanishModule extends Module {
 	}
 
 	/** Painel de cargos + overlay estilo guardian. */
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		drawRankPanel(g);
 		drawGuardianAlert(g);
 	}
 
-	private static void drawRankPanel(GuiGraphicsExtractor g) {
+	private static void drawRankPanel(GuiGraphics g) {
 		if (ranks.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
 		int focus = 0;
@@ -232,7 +232,7 @@ public class AntiVanishModule extends Module {
 	 * Overlay estilo elder guardian / mining fatigue:
 	 * cabeca grande no centro com fade + nick pequeno de quem observa.
 	 */
-	private static void drawGuardianAlert(GuiGraphicsExtractor g) {
+	private static void drawGuardianAlert(GuiGraphics g) {
 		String name = instance.alertName;
 		AbstractClientPlayer player = instance.alertPlayer;
 		long until = instance.alertUntil;
@@ -268,12 +268,12 @@ public class AntiVanishModule extends Module {
 		if (player != null) {
 			try {
 				var skin = player.getSkin();
-				PlayerFaceExtractor.extractRenderState(g, skin, hx, hy, size, faceColor);
+				PlayerFaceRenderer.draw(g, skin, hx, hy, size, faceColor);
 			} catch (Throwable t) {
 				// fallback: tenta pela textura do body
 				try {
 					var tex = player.getSkin().body().texturePath();
-					PlayerFaceExtractor.extractRenderState(g, tex, hx, hy, size, true, false, faceColor);
+					PlayerFaceRenderer.draw(g, tex, hx, hy, size, true, false, faceColor);
 				} catch (Throwable ignored) {
 					RenderUtil.roundRect(g, hx, hy, size, size, 8, RenderUtil.alpha(0xFF4A2060, alpha));
 				}

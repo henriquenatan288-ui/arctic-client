@@ -42,7 +42,7 @@ public abstract class SkyRendererMixin {
 		if (SkyModule.customSky()) ci.cancel();
 	}
 
-	@Inject(method = "extractRenderState", at = @At("RETURN"), require = 0)
+	@Inject(method = "render", at = @At("RETURN"), require = 0)
 	private void witch$sky(ClientLevel level, float partial, Camera camera, SkyRenderState state, CallbackInfo ci) {
 		SkyModule.apply(state);
 	}

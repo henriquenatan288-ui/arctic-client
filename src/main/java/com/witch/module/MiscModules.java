@@ -8,7 +8,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -243,7 +243,7 @@ public final class MiscModules {
 			for (int i = 9; i < 36; i++) {
 				var s = p.getInventory().getItem(i);
 				if (!s.isEmpty() && s.getItem() == cur.getItem()) {
-					mc().gameMode.handleContainerInput(p.inventoryMenu.containerId, i, sel, ContainerInput.SWAP, p);
+					mc().gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, i, sel, ClickType.SWAP, p);
 					return;
 				}
 			}
@@ -319,7 +319,7 @@ public final class MiscModules {
 			var p = me(); if (p == null || !every(tk.get())) return;
 			int sel = p.getInventory().getSelectedSlot();
 			if (p.getInventory().getItem(sel).isEmpty()) return;
-			mc().gameMode.handleContainerInput(p.inventoryMenu.containerId, 36 + sel, 1, ContainerInput.THROW, p);
+			mc().gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, 36 + sel, 1, ClickType.THROW, p);
 		}
 	}
 

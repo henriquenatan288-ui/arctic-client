@@ -6,7 +6,7 @@ import com.witch.render.EspRenderer.Esp;
 import com.witch.render.EspSource;
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -111,7 +111,7 @@ public class EntityAlertModule extends Module implements EspSource {
 		marks = out;
 	}
 
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		String text = instance.alertText;
 		if (text == null || System.currentTimeMillis() > instance.alertUntil) return;

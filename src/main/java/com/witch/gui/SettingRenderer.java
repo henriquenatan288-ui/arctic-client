@@ -6,7 +6,7 @@ import com.witch.setting.IntSetting;
 import com.witch.setting.KeybindSetting;
 import com.witch.setting.OreSetting;
 import com.witch.setting.Setting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import static com.witch.gui.ClickGuiMetrics.*;
 
@@ -127,7 +127,7 @@ public final class SettingRenderer {
 		return ORE_H;
 	}
 
-	public static void draw(GuiGraphicsExtractor g, Setting s, int x, int ry, int w, int sh, float a, float glAdd) {
+	public static void draw(GuiGraphics g, Setting s, int x, int ry, int w, int sh, float a, float glAdd) {
 		int fh = FontUtil.height();
 		if (isToggle(s)) {
 			IntSetting t = (IntSetting) s;

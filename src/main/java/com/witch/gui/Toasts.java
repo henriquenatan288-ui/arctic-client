@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +25,7 @@ public final class Toasts {
 		while (LIST.size() > 4) LIST.remove(0);
 	}
 
-	public static void draw(GuiGraphicsExtractor g) {
+	public static void draw(GuiGraphics g) {
 		if (LIST.isEmpty()) return;
 		long now = System.currentTimeMillis();
 		LIST.removeIf(t -> now - t.at > LIFE);

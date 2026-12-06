@@ -2,8 +2,8 @@ package com.witch.gui;
 
 import com.witch.module.AntiVanishModule;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -124,7 +124,7 @@ public class AntiVanishScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		List<Row> rows = rows();
 		scroll = Mth.clamp(scroll, 0f, maxScroll(rows.size()));
 		int fh = FontUtil.height();
@@ -154,7 +154,7 @@ public class AntiVanishScreen extends Screen {
 						r.danger() ? 0x50FF4040 : (hov ? Theme.BORDER : Theme.SURFACE_HI));
 				if (r.info() != null) {
 					try {
-						PlayerFaceExtractor.extractRenderState(g, r.info().getSkin(), bx() + 8, y + 2, ROW - 6, 0xFFFFFFFF);
+						PlayerFaceRenderer.draw(g, r.info().getSkin(), bx() + 8, y + 2, ROW - 6, 0xFFFFFFFF);
 					} catch (Throwable ignored) { }
 				} else {
 					RenderUtil.roundRect(g, bx() + 8, y + 2, ROW - 6, ROW - 6, 3, Theme.TRACK);

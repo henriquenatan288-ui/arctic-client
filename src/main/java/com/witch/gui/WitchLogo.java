@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -20,11 +20,11 @@ public final class WitchLogo {
 		return Math.max(2, w);
 	}
 
-	public static void draw(GuiGraphicsExtractor g, int x, int y, int w, float alpha) {
+	public static void draw(GuiGraphics g, int x, int y, int w, float alpha) {
 		draw(g, x, y, w, alpha, 0xFFFFFFFF);
 	}
 
-	public static void draw(GuiGraphicsExtractor g, int x, int y, int w, float alpha, int rgb) {
+	public static void draw(GuiGraphics g, int x, int y, int w, float alpha, int rgb) {
 		int a = Mth.clamp((int) (alpha * 255f), 0, 255);
 		if (a <= 0 || w < 4) return;
 		// o GUI amostra sem filtro e 1 px de GUI = guiScale px reais: escolhe a textura mais proxima do tamanho REAL na tela

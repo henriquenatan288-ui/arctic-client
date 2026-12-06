@@ -2,7 +2,7 @@ package com.witch.mixin;
 
 import com.witch.gui.WitchLoading;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Fundo do Witch (grafite, linhas brilhantes, logo) nas telas de menu: seletor de mundo, criar mundo, multiplayer e opcoes.
- * extractBackground e declarado na Screen (as subclasses nao o redefinem), por isso o mixin fica nela e filtra pela tela.
+ * renderBackground e declarado na Screen (as subclasses nao o redefinem), por isso o mixin fica nela e filtra pela tela.
  * So fora de um mundo: no menu de pausa continua o fundo desfocado do jogo.
  */
 @Mixin(Screen.class)
@@ -26,8 +26,8 @@ public abstract class ScreenBackgroundMixin {
 	@Shadow
 	public int height;
 
-	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bg(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
+	@Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$bg(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		Object self = this;
 		if (!(self instanceof SelectWorldScreen || self instanceof CreateWorldScreen

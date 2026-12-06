@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
@@ -60,7 +60,7 @@ public final class ListStyle {
 	}
 
 	/** Desenha o cartao de uma linha. p = progresso da entrada (0..1). */
-	public static void card(GuiGraphicsExtractor g, Object entry, int x, int y, int w, int h, boolean hovered, boolean selected, float p) {
+	public static void card(GuiGraphics g, Object entry, int x, int y, int w, int h, boolean hovered, boolean selected, float p) {
 		float hv = hover(entry, hovered);
 		float a = Mth.clamp(p * 1.4f, 0f, 1f);
 		int cx = x - 4, cy = y - 2, cw = w + 8, ch = h;
@@ -77,7 +77,7 @@ public final class ListStyle {
 	}
 
 	/** Painel translucido atras da lista, com as bordas de cima e baixo esmaecendo. */
-	public static void backdrop(GuiGraphicsExtractor g, AbstractSelectionList<?> l) {
+	public static void backdrop(GuiGraphics g, AbstractSelectionList<?> l) {
 		int x = l.getX(), y = l.getY(), r = l.getRight(), b = l.getBottom();
 		g.fill(x, y, r, b, 0x38000000);
 		g.fillGradient(x, y, r, y + 10, 0x50000000, 0x00000000);
@@ -85,7 +85,7 @@ public final class ListStyle {
 	}
 
 	/** Linhas finas azuis no topo e no pe da lista, no lugar das imagens de separador do jogo. */
-	public static void separators(GuiGraphicsExtractor g, AbstractSelectionList<?> l) {
+	public static void separators(GuiGraphics g, AbstractSelectionList<?> l) {
 		g.fill(l.getX(), l.getY() - 1, l.getRight(), l.getY(), RenderUtil.alpha(RING_HOT, 0.35f));
 		g.fill(l.getX(), l.getBottom(), l.getRight(), l.getBottom() + 1, RenderUtil.alpha(RING_HOT, 0.35f));
 	}

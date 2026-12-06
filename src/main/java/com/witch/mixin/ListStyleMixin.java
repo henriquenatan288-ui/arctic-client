@@ -1,7 +1,7 @@
 package com.witch.mixin;
 
 import com.witch.gui.ListStyle;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,32 +15,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(AbstractSelectionList.class)
 public abstract class ListStyleMixin {
-	/** Quantos pushMatrix o extractItem desta chamada abriu (o RETURN fecha). */
+	/** Quantos pushMatrix o renderItem desta chamada abriu (o RETURN fecha). */
 	@org.spongepowered.asm.mixin.Unique
 	private boolean witch$pushed;
 
-	@Inject(method = "extractListBackground", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bg(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderListBackground", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$bg(GuiGraphics g, CallbackInfo ci) {
 		if (!ListStyle.applies(this)) return;
 		ListStyle.backdrop(g, (AbstractSelectionList<?>) (Object) this);
 		ci.cancel();
 	}
 
-	@Inject(method = "extractListSeparators", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$sep(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderListSeparators", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$sep(GuiGraphics g, CallbackInfo ci) {
 		if (!ListStyle.applies(this)) return;
 		ListStyle.separators(g, (AbstractSelectionList<?>) (Object) this);
 		ci.cancel();
 	}
 
-	/** O destaque do selecionado e o proprio cartao (desenhado em extractItem). */
-	@Inject(method = "extractSelection", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$sel(GuiGraphicsExtractor g, @Coerce Object e, int color, CallbackInfo ci) {
+	/** O destaque do selecionado e o proprio cartao (desenhado em renderItem). */
+	@Inject(method = "renderSelection", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$sel(GuiGraphics g, @Coerce Object e, int color, CallbackInfo ci) {
 		if (ListStyle.applies(this)) ci.cancel();
 	}
 
-	@Inject(method = "extractItem", at = @At("HEAD"), require = 0)
-	private void witch$itemHead(GuiGraphicsExtractor g, int mx, int my, float delta, @Coerce Object e, CallbackInfo ci) {
+	@Inject(method = "renderItem", at = @At("HEAD"), require = 0)
+	private void witch$itemHead(GuiGraphics g, int mx, int my, float delta, @Coerce Object e, CallbackInfo ci) {
 		witch$pushed = false;
 		if (!ListStyle.applies(this)) return;
 		AbstractSelectionList<?> l = (AbstractSelectionList<?>) (Object) this;
@@ -56,8 +56,8 @@ public abstract class ListStyleMixin {
 		ListStyle.card(g, e, ex, ey, ew, eh, hov, l.getSelected() == e, p);
 	}
 
-	@Inject(method = "extractItem", at = @At("RETURN"), require = 0)
-	private void witch$itemTail(GuiGraphicsExtractor g, int mx, int my, float delta, @Coerce Object e, CallbackInfo ci) {
+	@Inject(method = "renderItem", at = @At("RETURN"), require = 0)
+	private void witch$itemTail(GuiGraphics g, int mx, int my, float delta, @Coerce Object e, CallbackInfo ci) {
 		if (!witch$pushed) return;
 		witch$pushed = false;
 		g.pose().popMatrix();

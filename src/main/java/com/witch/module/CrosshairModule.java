@@ -5,7 +5,7 @@ import com.witch.setting.IntSetting;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** Mira customizada no lugar da vanilla (4 estilos, cor, tamanho, espaco e espessura). */
 public class CrosshairModule extends Module {
@@ -35,7 +35,7 @@ public class CrosshairModule extends Module {
 		hooked = true;
 		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, original -> (graphics, delta) -> {
 			if (!active()) {
-				original.extractRenderState(graphics, delta);
+				original.render(graphics, delta);
 				return;
 			}
 			instance.draw(graphics);
@@ -43,12 +43,12 @@ public class CrosshairModule extends Module {
 	}
 
 	/** Barra com contorno escuro pra ler em qualquer fundo. */
-	private void bar(GuiGraphicsExtractor g, int x, int y, int w, int h, int col) {
+	private void bar(GuiGraphics g, int x, int y, int w, int h, int col) {
 		if (outline.get() == 1) g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0x40000000);
 		g.fill(x, y, x + w, y + h, col);
 	}
 
-	private void draw(GuiGraphicsExtractor g) {
+	private void draw(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!mc.options.getCameraType().isFirstPerson()) return;
 		int cx = mc.getWindow().getGuiScaledWidth() / 2;

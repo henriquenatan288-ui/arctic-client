@@ -6,7 +6,7 @@ import com.witch.gui.HudLayout;
 import com.witch.gui.RenderUtil;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -45,7 +45,7 @@ public final class InfoModules {
 	}
 
 	/** Painel unico com as linhas de todos os modulos de informacao ligados. */
-	public static void drawAll(GuiGraphicsExtractor g) {
+	public static void drawAll(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer p = mc.player;
 		if (p == null || mc.level == null) return;
@@ -255,7 +255,7 @@ public final class InfoModules {
 	public static class HitMarker extends Module {
 		private static HitMarker instance;
 		public HitMarker() { super("Hit Marker", Category.COMBAT); instance = this; DESC.put(name, "Um X rapido na mira quando voce acerta."); hook(); }
-		public static void drawHud(GuiGraphicsExtractor g) {
+		public static void drawHud(GuiGraphics g) {
 			if (instance == null || !instance.isEnabled()) return;
 			long dt = System.currentTimeMillis() - lastHit;
 			if (dt > 220) return;
@@ -274,7 +274,7 @@ public final class InfoModules {
 	public static class LowHealthAlert extends Module {
 		private static LowHealthAlert instance;
 		public LowHealthAlert() { super("Low Health Alert", Category.COMBAT); instance = this; DESC.put(name, "Borda vermelha pulsando quando a vida esta baixa."); }
-		public static void drawHud(GuiGraphicsExtractor g) {
+		public static void drawHud(GuiGraphics g) {
 			if (instance == null || !instance.isEnabled()) return;
 			Minecraft mc = Minecraft.getInstance();
 			LocalPlayer p = mc.player;
@@ -385,7 +385,7 @@ public final class InfoModules {
 	public static class Keystrokes extends Module {
 		private static Keystrokes instance;
 		public Keystrokes() { super("Keystrokes", Category.HUD); instance = this; DESC.put(name, "Mostra W A S D e os botoes do mouse na tela."); }
-		public static void drawHud(GuiGraphicsExtractor g) {
+		public static void drawHud(GuiGraphics g) {
 			if (instance == null || !instance.isEnabled()) return;
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.player == null) return;
@@ -403,7 +403,7 @@ public final class InfoModules {
 			HudLayout.report("keys", x0, y0, w, h);
 		}
 
-		private static void key(GuiGraphicsExtractor g, int x, int y, int w, int h, String t, boolean down) {
+		private static void key(GuiGraphics g, int x, int y, int w, int h, String t, boolean down) {
 			RenderUtil.roundRect(g, x, y, w, h, 3, down ? RenderUtil.alpha(0xFFF2F2F4, 0.88f) : RenderUtil.alpha(0xFF08080A, 0.58f));
 			Hud.text(g, t, x + (w - Hud.tw(t)) / 2, y + (h - Hud.th()) / 2, down ? 0xFF111114 : Hud.DIM);
 		}

@@ -80,7 +80,7 @@ public abstract class CameraMixin {
 
 	/** Smart-culling: trata como spectator pra nao ficar preto dentro de bloco. */
 	@Redirect(
-			method = "extractRenderState",
+			method = "render",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSpectator()Z"),
 			require = 0
 	)

@@ -2,7 +2,7 @@ package com.witch.render;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
@@ -48,7 +48,7 @@ public final class GuiGlassShader {
 	}
 
 	/** phase 0..1 (loop), intensity 0..1, hue 0..1 (negativo = branco). Retorna false se o shader nao esta disponivel. */
-	public static boolean draw(GuiGraphicsExtractor g, int x, int y, int w, int h, float phase, float intensity, float hue) {
+	public static boolean draw(GuiGraphics g, int x, int y, int w, int h, float phase, float intensity, float hue) {
 		RenderPipeline p = pipeline();
 		if (p == null || w <= 0 || h <= 0) return false;
 		try {

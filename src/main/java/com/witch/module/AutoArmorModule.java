@@ -4,7 +4,7 @@ import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 
 /** Equipa sozinho a melhor armadura do inventario (por material). Nao troca elytra. */
@@ -58,9 +58,9 @@ public class AutoArmorModule extends Module {
 			}
 			if (best < 0) continue;
 			int id = menu.containerId;
-			mc.gameMode.handleContainerInput(id, best, 0, ContainerInput.PICKUP, p);
-			mc.gameMode.handleContainerInput(id, 5 + a, 0, ContainerInput.PICKUP, p);
-			if (!cur.isEmpty()) mc.gameMode.handleContainerInput(id, best, 0, ContainerInput.PICKUP, p);
+			mc.gameMode.handleInventoryMouseClick(id, best, 0, ClickType.PICKUP, p);
+			mc.gameMode.handleInventoryMouseClick(id, 5 + a, 0, ClickType.PICKUP, p);
+			if (!cur.isEmpty()) mc.gameMode.handleInventoryMouseClick(id, best, 0, ClickType.PICKUP, p);
 			wait = delay.get();
 			return;
 		}

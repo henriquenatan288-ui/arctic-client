@@ -6,7 +6,7 @@ import com.witch.module.Module;
 import com.witch.module.ModuleManager;
 import com.witch.setting.IntSetting;
 import com.witch.setting.Setting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -149,7 +149,7 @@ public class ArcticGuiScreen extends Screen {
 	// ---------- desenho ----------
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		syncTint();
 		long now = System.nanoTime();
 		float speed = lastNanos == 0 ? 1f : Math.min(3f, (now - lastNanos) / 16_666_667f);
@@ -284,7 +284,7 @@ public class ArcticGuiScreen extends Screen {
 	private static final int WX0 = 62, WY0 = 99, WX1 = 1170, WY1 = 711;    // retangulo da janela dentro da textura
 	private static final float SC = 0.5f;                                   // px da tela por px da textura
 
-	private static void frame(GuiGraphicsExtractor g, int wx, int wy, int ww, int wh, float alpha) {
+	private static void frame(GuiGraphics g, int wx, int wy, int ww, int wh, float alpha) {
 		int col = RenderUtil.alpha(com.witch.setting.ColorSetting.hsvToRgb(tintHue, 0.30f * tintSat, 1f), alpha);
 		int xA = Math.round(wx - WX0 * SC), xB = Math.round(xA + SL * SC);
 		int xD = Math.round(wx + ww + (TW - WX1) * SC), xC = Math.round(xD - (TW - SR) * SC);
@@ -304,7 +304,7 @@ public class ArcticGuiScreen extends Screen {
 		}
 	}
 
-	private void row(GuiGraphicsExtractor g, Module m, int x, int ry, int w, int mx, int my, float a, float speed, int clipY, int clipH) {
+	private void row(GuiGraphics g, Module m, int x, int ry, int w, int mx, int my, float a, float speed, int clipY, int clipH) {
 		int fh = FontUtil.height();
 		boolean hover = RenderUtil.inside(mx, my, x, ry, w, ROW_H) && my >= clipY && my < clipY + clipH;
 		m.toggleAnim = Mth.lerp(Math.min(1f, speed * 0.3f), m.toggleAnim, m.isEnabled() ? 1f : 0f);

@@ -9,7 +9,7 @@ import com.witch.setting.ColorSetting;
 import com.witch.setting.IntSetting;
 import com.witch.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -80,7 +80,7 @@ public class WaypointsModule extends Module implements EspSource {
 		view = Waypoints.here();
 	}
 
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		var p = Minecraft.getInstance().player;
 		int n = instance.listed.get();

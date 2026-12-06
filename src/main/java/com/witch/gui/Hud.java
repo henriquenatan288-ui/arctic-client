@@ -1,7 +1,7 @@
 package com.witch.gui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * Estilo unico e minimalista dos widgets da tela: texto pequeno, pilula escura sem contorno,
@@ -39,7 +39,7 @@ public final class Hud {
 		return th() + 5;
 	}
 
-	public static void text(GuiGraphicsExtractor g, String s, int x, int y, int color) {
+	public static void text(GuiGraphics g, String s, int x, int y, int color) {
 		g.pose().pushMatrix();
 		g.pose().translate((float) x, (float) y);
 		g.pose().scale(S, S);
@@ -48,16 +48,16 @@ public final class Hud {
 	}
 
 	/** Fundo padrao: escuro translucido, sem contorno, cantos suaves. */
-	public static void pill(GuiGraphicsExtractor g, int x, int y, int w, int h, float a) {
+	public static void pill(GuiGraphics g, int x, int y, int w, int h, float a) {
 		RenderUtil.roundRect(g, x, y, w, h, Math.min(h / 2, 4), RenderUtil.alpha(0xFF08080A, 0.58f * a));
 	}
 
-	public static void dot(GuiGraphicsExtractor g, int x, int cy, int color) {
+	public static void dot(GuiGraphics g, int x, int cy, int color) {
 		RenderUtil.roundRect(g, x, cy - 1, 3, 3, 1, color);
 	}
 
 	/** Pilula de uma linha com ponto de cor, centralizada no topo do bloco de alertas (empilha para baixo). */
-	public static void alert(GuiGraphicsExtractor g, String text, int accent, float a) {
+	public static void alert(GuiGraphics g, String text, int accent, float a) {
 		int sw = Minecraft.getInstance().getWindow().getGuiScaledWidth();
 		int h = rowH();
 		int w = tw(text) + 17;

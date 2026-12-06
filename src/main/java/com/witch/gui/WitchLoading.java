@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** Tela de carregamento do Witch Client (mundo / entrando em servidor): minimalista, linha de progresso de 1px. */
 public final class WitchLoading {
@@ -20,17 +20,17 @@ public final class WitchLoading {
 	private static long lastMs = 0L;
 
 	/** Luz suave centrada em (cx, cy) (usada pelas telas de menu). */
-	public static void glow(GuiGraphicsExtractor g, int cx, int cy, int r, float alpha) {
+	public static void glow(GuiGraphics g, int cx, int cy, int r, float alpha) {
 		RenderUtil.glow(g, cx, cy, r, RenderUtil.alpha(Minimal.light() ? 0xFFFFFFFF : 0xFF2A4C8C, Math.min(1f, alpha * 0.12f)));
 	}
 
 	/** Fundo das telas de menu (selecao de mundo, multiplayer, opcoes...). */
-	public static void backdrop(GuiGraphicsExtractor g, int w, int h, double t) {
+	public static void backdrop(GuiGraphics g, int w, int h, double t) {
 		Minimal.background(g, w, h, System.currentTimeMillis() / 1000.0, false);
 	}
 
 	/** progress 0..1, ou negativo = indeterminado (trecho que desliza). */
-	public static void draw(GuiGraphicsExtractor g, int w, int h, String title, String sub, float progress, String hint) {
+	public static void draw(GuiGraphics g, int w, int h, String title, String sub, float progress, String hint) {
 		long nowMs = System.currentTimeMillis();
 		double sec = nowMs / 1000.0;
 		if (nowMs - lastMs > 1500L) startMs = nowMs;

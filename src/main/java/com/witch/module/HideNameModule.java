@@ -28,7 +28,7 @@ public class HideNameModule extends Module {
 		hooked = true;
 		HudElementRegistry.replaceElement(VanillaHudElements.SCOREBOARD, original -> (graphics, delta) -> {
 			if (!active()) {
-				original.extractRenderState(graphics, delta);
+				original.render(graphics, delta);
 			}
 		});
 	}

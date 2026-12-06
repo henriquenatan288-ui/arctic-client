@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -27,7 +27,7 @@ public final class Minimal {
 
 	// ---------- fundo ----------
 
-	public static void background(GuiGraphicsExtractor g, int w, int h, double sec, boolean petals) {
+	public static void background(GuiGraphics g, int w, int h, double sec, boolean petals) {
 		int n = 48;
 		int a = top(), b = bottom();
 		for (int i = 0; i < n; i++) {
@@ -62,7 +62,7 @@ public final class Minimal {
 	}
 
 	/** Petalas pequenas caindo devagar (as mais proximas maiores e mais claras, as mais longe sumindo). */
-	public static void petals(GuiGraphicsExtractor g, int w, int h, double sec, float alpha) {
+	public static void petals(GuiGraphics g, int w, int h, double sec, float alpha) {
 		boolean lt = light();
 		int col = lt ? 0xFF9A9AA0 : 0xFFDCEBFF;
 		for (int i = 0; i < PETALS; i++) {
@@ -98,7 +98,7 @@ public final class Minimal {
 	 * Texto de letras finas espacadas. cx = centro (center=true) ou borda esquerda. reveal: quantas letras ja
 	 * apareceram (1 letra por unidade, com fade); passe um valor grande para tudo visivel.
 	 */
-	public static void spaced(GuiGraphicsExtractor g, String s, float cx, float y, float scale, float spacing, int color,
+	public static void spaced(GuiGraphics g, String s, float cx, float y, float scale, float spacing, int color,
 			float alpha, boolean center, float reveal) {
 		float x = center ? cx - spacedWidth(s, scale, spacing) / 2f : cx;
 		for (int i = 0; i < s.length(); i++) {
@@ -116,19 +116,19 @@ public final class Minimal {
 		}
 	}
 
-	public static void spaced(GuiGraphicsExtractor g, String s, float cx, float y, float scale, float spacing, int color,
+	public static void spaced(GuiGraphics g, String s, float cx, float y, float scale, float spacing, int color,
 			float alpha, boolean center) {
 		spaced(g, s, cx, y, scale, spacing, color, alpha, center, 999f);
 	}
 
 	/** Marca "A R C T I C" centrada em (cx, cy). */
-	public static void wordmark(GuiGraphicsExtractor g, float cx, float cy, float scale, float spacing, float alpha, float reveal) {
+	public static void wordmark(GuiGraphics g, float cx, float cy, float scale, float spacing, float alpha, float reveal) {
 		float y = cy - FontUtil.height() * scale / 2f;
 		spaced(g, "ARCTIC", cx, y, scale, spacing, fg(), alpha, true, reveal);
 	}
 
 	/** Linha de 1px centrada, com as pontas esmaecendo. */
-	public static void hairline(GuiGraphicsExtractor g, int cx, int y, int w, float alpha) {
+	public static void hairline(GuiGraphics g, int cx, int y, int w, float alpha) {
 		if (w < 2 || alpha <= 0.01f) return;
 		int seg = Math.max(1, w / 10);
 		for (int i = 0; i < 10; i++) {

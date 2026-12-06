@@ -6,8 +6,8 @@ import com.witch.module.Module;
 import com.witch.module.ModuleManager;
 import com.witch.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -174,7 +174,7 @@ public class ClickGuiScreen extends Screen {
 
 	// ---------- desenho ----------
 
-	private static void small(GuiGraphicsExtractor g, String t, int x, float cy, int color) {
+	private static void small(GuiGraphics g, String t, int x, float cy, int color) {
 		g.pose().pushMatrix();
 		g.pose().translate(x, cy - FontUtil.height() * SMALL / 2f);
 		g.pose().scale(SMALL, SMALL);
@@ -183,7 +183,7 @@ public class ClickGuiScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+	public void render(GuiGraphics g, int mx, int my, float delta) {
 		if (autoEditor != null) {
 			Module m = autoEditor;
 			autoEditor = null;
@@ -251,7 +251,7 @@ public class ClickGuiScreen extends Screen {
 		g.pose().popMatrix();
 	}
 
-	private void nav(GuiGraphicsExtractor g, int mx, int my, float a) {
+	private void nav(GuiGraphics g, int mx, int my, float a) {
 		int fh = FontUtil.height();
 		// caixa do usuario: cabeca da skin + nome
 		String nick = TitleSkin.nick();
@@ -260,7 +260,7 @@ public class ClickGuiScreen extends Screen {
 		RenderUtil.roundRing(g, ux, uy, uw, uh, 8, RenderUtil.alpha(0x50FFFFFF, a));
 		int hs = uh - 8;
 		try {
-			PlayerFaceExtractor.extractRenderState(g, TitleSkin.skin(), ux + 4, uy + 4, hs, RenderUtil.alpha(0xFFFFFFFF, a));
+			PlayerFaceRenderer.draw(g, TitleSkin.skin(), ux + 4, uy + 4, hs, RenderUtil.alpha(0xFFFFFFFF, a));
 		} catch (Throwable ignored) {
 			// sem cabeca
 		}
@@ -314,7 +314,7 @@ public class ClickGuiScreen extends Screen {
 		GuiBackdrop.redRule(g, 12, NAV_Y + NAV_H + 4, vw() - 24, a * 0.6f);
 	}
 
-	private void row(GuiGraphicsExtractor g, Module m, int rx, int ry, int rw, int mx, int my, float a, float speed, int clipY, int clipH) {
+	private void row(GuiGraphics g, Module m, int rx, int ry, int rw, int mx, int my, float a, float speed, int clipY, int clipH) {
 		int fh = FontUtil.height();
 		boolean hover = RenderUtil.inside(mx, my, rx, ry, rw, ROW_H) && my >= clipY && my < clipY + clipH && !dragging;
 		m.toggleAnim = Mth.lerp(Math.min(1f, speed * 0.3f), m.toggleAnim, m.isEnabled() ? 1f : 0f);

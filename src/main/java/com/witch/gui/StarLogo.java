@@ -1,6 +1,6 @@
 package com.witch.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -22,7 +22,7 @@ public final class StarLogo {
 	}
 
 	/** Estrela centrada em (cx, cy), lado = size (em pixels de GUI). */
-	public static void draw(GuiGraphicsExtractor g, float cx, float cy, float size, float alpha, int rgb) {
+	public static void draw(GuiGraphics g, float cx, float cy, float size, float alpha, int rgb) {
 		int a = Mth.clamp((int) (alpha * 255f), 0, 255);
 		if (a <= 0 || size < 4f) return;
 		double scale = 1.0;
@@ -37,11 +37,11 @@ public final class StarLogo {
 	}
 
 	/** Halo suave (gradiente radial) atras da estrela. */
-	public static void glow(GuiGraphicsExtractor g, float cx, float cy, float size, float alpha) {
+	public static void glow(GuiGraphics g, float cx, float cy, float size, float alpha) {
 		glow(g, cx, cy, size, alpha, 0xFFFFFF);
 	}
 
-	public static void glow(GuiGraphicsExtractor g, float cx, float cy, float size, float alpha, int rgb) {
+	public static void glow(GuiGraphics g, float cx, float cy, float size, float alpha, int rgb) {
 		int a = Mth.clamp((int) (alpha * 255f), 0, 255);
 		if (a <= 0) return;
 		int s = Math.max(2, Math.round(size));

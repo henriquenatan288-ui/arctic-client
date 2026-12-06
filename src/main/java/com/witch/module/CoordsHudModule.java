@@ -3,7 +3,7 @@ package com.witch.module;
 import com.witch.gui.FontUtil;
 import com.witch.gui.RenderUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** Coordenadas, direcao e velocidade no canto inferior esquerdo. */
 public class CoordsHudModule extends Module {
@@ -15,7 +15,7 @@ public class CoordsHudModule extends Module {
 		instance = this;
 	}
 
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;

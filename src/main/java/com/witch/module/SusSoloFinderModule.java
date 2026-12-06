@@ -8,7 +8,7 @@ import com.witch.render.EspSource;
 import com.witch.setting.IntSetting;
 import com.witch.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
@@ -376,7 +376,7 @@ public class SusSoloFinderModule extends Module implements EspSource {
 		if (GuiSettingsModule.sounds()) Sfx.alert(chance >= 75 ? 1.3f : 1.0f); else player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8f, chance >= 75 ? 2.0f : 1.4f);
 	}
 
-	public static void drawHud(GuiGraphicsExtractor g) {
+	public static void drawHud(GuiGraphics g) {
 		if (instance == null || !instance.isEnabled()) return;
 		String text = instance.alertText;
 		long until = instance.alertUntil;
