@@ -14,6 +14,7 @@
     "LoadingOverlayMixin",
     "ScreenBackgroundMixin",
     "PauseScreenMixin",
+    "ListStyleMixin",
     "ChatComponentMixin",
     "LivingEntityMixin",
     "SkyRendererMixin",
