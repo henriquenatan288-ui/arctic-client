@@ -3,7 +3,6 @@ package com.witch.gui;
 import com.witch.config.Config;
 import com.witch.module.Module;
 import com.witch.setting.IntSetting;
-import com.witch.setting.KeybindSetting;
 import com.witch.setting.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -152,6 +151,8 @@ public class ModuleEditorScreen extends Screen {
 			if (my >= ry && my < ry + sh) {
 				Runnable[] out = new Runnable[1];
 				IntSetting slid = SettingRenderer.click(s, x, ry, w, sh, mx, my, fh, out);
+				Runnable clr = click.button() == 1 ? SettingRenderer.clearAction(s) : null;
+				if (clr != null) out[0] = clr;
 				if (slid != null) {
 					slider = slid;
 					sliderX = x + 7;
@@ -220,15 +221,7 @@ public class ModuleEditorScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		int key = input.key();
-		for (Setting st : m.settings()) {
-			if (st instanceof KeybindSetting ks && ks.listening) {
-				ks.listening = false;
-				if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE) ks.setKey(0);
-				else if (key != GLFW.GLFW_KEY_ESCAPE) ks.setKey(key);
-				Config.save();
-				return true;
-			}
-		}
+		if (com.witch.module.ModuleManager.captureKey(key)) return true;
 		if (key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_RIGHT_SHIFT) {
 			this.onClose();
 			return true;

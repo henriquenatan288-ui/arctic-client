@@ -197,7 +197,7 @@ public final class SettingRenderer {
 			RenderUtil.roundRect(g, hx - 2, hy - 2, 5, HUE_H + 4, 2, RenderUtil.alpha(0xFFFFFFFF, a));
 		} else if (s instanceof KeybindSetting ks) {
 			FontUtil.draw(g, label(ks.name, w - 60), x + 7, ry + (sh - fh) / 2, RenderUtil.alpha(TXT_DIM, a));
-			String lab = ks.listening ? "..." : ks.label();
+			String lab = ks.listening ? "Del limpa" : ks.label();
 			int cw = Math.max(26, FontUtil.width(lab) + 10);
 			int cx = x + w - 6 - cw;
 			if (!flat || ks.listening) RenderUtil.roundRect(g, cx, ry + 2, cw, sh - 4, 3, RenderUtil.alpha(ks.listening ? 0xFFE2E4E8 : 0xFF3A3F47, a));
@@ -220,6 +220,12 @@ public final class SettingRenderer {
 	 * Trata clique em setting. Retorna o IntSetting se o usuário começou a arrastar um slider;
 	 * caso contrário null. Ações adiantadas vão em {@code pendingOut[0]}.
 	 */
+	/** Clique direito num keybind remove a tecla (None); null se a linha nao e um keybind. */
+	public static Runnable clearAction(Setting s) {
+		if (!(s instanceof KeybindSetting ks)) return null;
+		return () -> { ks.clear(); Config.save(); };
+	}
+
 	public static IntSetting click(Setting s, int x, int ry, int w, int sh, double mx, double my, int fh,
 								   Runnable[] pendingOut) {
 		if (isToggle(s)) {
