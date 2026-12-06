@@ -31,7 +31,7 @@ public class AutoTotemModule extends Module {
 	@Override
 	protected void onDisable() {
 		Minecraft mc = Minecraft.getInstance();
-		if (weOpened && mc.player != null && mc.gui.screen() instanceof InventoryScreen) mc.player.closeContainer();
+		if (weOpened && mc.player != null && mc.screen instanceof InventoryScreen) mc.player.closeContainer();
 		weOpened = false;
 		phase = 0;
 	}
@@ -51,7 +51,7 @@ public class AutoTotemModule extends Module {
 		if (p == null || mc.gameMode == null || mc.level == null) return;
 
 		if (phase == 1) { // inventario aberto por nos: espera 'delay' ticks e pega o totem
-			if (!(mc.gui.screen() instanceof InventoryScreen)) { phase = 0; weOpened = false; return; }
+			if (!(mc.screen instanceof InventoryScreen)) { phase = 0; weOpened = false; return; }
 			if (wait-- > 0) return;
 			int i = findTotem(p);
 			if (i >= 0 && !p.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
@@ -63,7 +63,7 @@ public class AutoTotemModule extends Module {
 		}
 		if (phase == 2) {
 			if (wait-- > 0) return;
-			if (weOpened && mc.gui.screen() instanceof InventoryScreen) p.closeContainer();
+			if (weOpened && mc.screen instanceof InventoryScreen) p.closeContainer();
 			weOpened = false;
 			phase = 0;
 			wait = 2;
@@ -80,7 +80,7 @@ public class AutoTotemModule extends Module {
 		int i = findTotem(p);
 		if (i < 0) return;
 
-		var cur = mc.gui.screen();
+		var cur = mc.screen;
 		if (openInv.get() == 1 && cur == null) {
 			mc.setScreenAndShow(new InventoryScreen(p));
 			weOpened = true;

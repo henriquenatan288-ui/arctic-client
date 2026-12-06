@@ -50,7 +50,7 @@ public class AutoToolModule extends Module {
 			return;
 		}
 
-		boolean attacking = mc.options.keyAttack.isDown() && mc.gui.screen() == null;
+		boolean attacking = mc.options.keyAttack.isDown() && mc.screen == null;
 		if (!attacking) {
 			restore();
 			return;

@@ -105,7 +105,7 @@ public class WitchEnterScreen extends Screen {
 		if (!done && startMs != 0L && now - startMs > MOVE_DELAY + MOVE + HOLD) {
 			done = true;
 			handoffMs = now;
-			Minecraft.getInstance().gui.setScreen(new WitchTitleScreen());
+			Minecraft.getInstance().setScreen(new WitchTitleScreen());
 		}
 	}
 }

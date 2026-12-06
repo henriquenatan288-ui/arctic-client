@@ -175,7 +175,7 @@ public class MeteorGuiScreen extends Screen {
 		boolean glass = com.witch.module.GuiSettingsModule.glass();
 		if (glass) {
 			try {
-				this.extractBlurredBackground(g); // desfoque nativo do jogo atras das janelas
+				this.renderBlurredBackground(g); // desfoque nativo do jogo atras das janelas
 			} catch (Throwable ignored) {
 			}
 			g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF0A0F1A, 0.22f * a));

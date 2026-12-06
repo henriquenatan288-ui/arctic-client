@@ -68,7 +68,7 @@ public class ModuleEditorScreen extends Screen {
 		anim = Mth.lerp(Math.min(1f, speed * 0.18f), anim, 1f);
 		float a = anim;
 		try {
-			this.extractBlurredBackground(g);
+			this.renderBlurredBackground(g);
 		} catch (Throwable ignored) {
 			// sem desfoque
 		}
@@ -231,6 +231,6 @@ public class ModuleEditorScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		Minecraft.getInstance().gui.setScreen(parent);
+		Minecraft.getInstance().setScreen(parent);
 	}
 }

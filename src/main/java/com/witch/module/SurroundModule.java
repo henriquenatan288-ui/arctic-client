@@ -31,7 +31,7 @@ public class SurroundModule extends Module {
 	public void onTick() {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
-		if (p == null || mc.level == null || mc.gameMode == null || mc.gui.screen() != null) return;
+		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
 		if (!p.isAlive() || p.isSpectator() || !p.onGround()) { restore(); return; }
 
 		BlockPos feet = p.blockPosition();

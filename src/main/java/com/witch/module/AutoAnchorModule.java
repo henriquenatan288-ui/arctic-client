@@ -31,7 +31,7 @@ public class AutoAnchorModule extends Module {
 	public void onTick() {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
-		if (p == null || mc.level == null || mc.gameMode == null || mc.gui.screen() != null) return;
+		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
 		if (!p.isAlive() || p.isSpectator() || p.isUsingItem()) return;
 		if (mc.level.dimension() == Level.NETHER) return; // la a ancora nao explode
 		if (wait > 0) { wait--; return; }

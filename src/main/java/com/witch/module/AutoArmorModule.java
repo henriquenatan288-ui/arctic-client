@@ -39,7 +39,7 @@ public class AutoArmorModule extends Module {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
 		if (p == null || mc.gameMode == null || mc.level == null) return;
-		if (mc.gui.screen() != null && !(mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) return;
+		if (mc.screen != null && !(mc.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) return;
 		if (wait > 0) { wait--; return; }
 		var menu = p.inventoryMenu;
 		// slots de armadura do menu do jogador: 5 cabeca, 6 peito, 7 calca, 8 bota

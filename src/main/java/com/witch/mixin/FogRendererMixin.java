@@ -1,22 +1,24 @@
 package com.witch.mixin;
 
 import com.witch.module.FogModule;
-import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
+import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.nio.ByteBuffer;
+
+/**
+ * 1.21.11: a nevoa e montada dentro de FogRenderer e enviada ao shader por updateBuffer, que recebe a cor (Vector4f) e
+ * os seis raios. Aqui so a cor e alterada (in-place, antes de ir para o buffer); a densidade (raios) ainda nao e portada.
+ */
 @Mixin(FogRenderer.class)
 public abstract class FogRendererMixin {
-	@Inject(method = "setupFog", at = @At("RETURN"), require = 0)
-	private void witch$fog(Camera camera, int renderDistance, DeltaTracker delta, float partial, ClientLevel level,
-			CallbackInfoReturnable<FogData> cir) {
-		FogModule.apply(cir.getReturnValue());
-		com.witch.module.SkyModule.applyFog(cir.getReturnValue());
+	@Inject(method = "updateBuffer", at = @At("HEAD"), require = 0)
+	private void witch$fogColor(ByteBuffer buf, int offset, Vector4f color, float a, float b, float c, float d, float e, float f, CallbackInfo ci) {
+		FogModule.tint(color);
+		com.witch.module.SkyModule.applyFog(color);
 	}
 }

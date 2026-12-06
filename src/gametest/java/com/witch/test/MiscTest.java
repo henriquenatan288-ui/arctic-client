@@ -98,7 +98,7 @@ public class MiscTest implements FabricClientGameTest {
 			c.waitTicks(30);
 			mod(c, "Auto Respawn", true);
 			c.waitTicks(40);
-			c.runOnClient(mc -> log("AutoRespawn vivo=" + (mc.player != null && !mc.player.isDeadOrDying()) + " tela=" + mc.gui.screen()));
+			c.runOnClient(mc -> log("AutoRespawn vivo=" + (mc.player != null && !mc.player.isDeadOrDying()) + " tela=" + mc.screen));
 			mod(c, "Auto Respawn", false);
 			c.takeScreenshot("misc-end");
 			log("FIM");

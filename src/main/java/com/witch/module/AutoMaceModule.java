@@ -60,7 +60,7 @@ public class AutoMaceModule extends Module {
 	public void onTick() {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
-		if (p == null || mc.level == null || mc.gameMode == null || mc.gui.screen() != null) return;
+		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
 		if (back >= 0 && !p.getMainHandItem().is(Items.MACE)) back = -1;
 		if (!p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying) {
 			restore(p);

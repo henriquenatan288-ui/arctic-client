@@ -24,7 +24,7 @@ public final class MiscModules {
 		static LocalPlayer me() {
 			var m = mc();
 			var p = m.player;
-			if (p == null || m.level == null || p.isSpectator() || p.isDeadOrDying() || m.gui.screen() != null) return null;
+			if (p == null || m.level == null || p.isSpectator() || p.isDeadOrDying() || m.screen != null) return null;
 			return p;
 		}
 		static boolean moving() {
@@ -228,7 +228,7 @@ public final class MiscModules {
 		public AutoRespawn() { super("Auto Respawn", Category.UTILITY); }
 		@Override public void onTick() {
 			var m = mc();
-			if (m.player != null && m.gui.screen() instanceof DeathScreen && every(10)) m.player.respawn();
+			if (m.player != null && m.screen instanceof DeathScreen && every(10)) m.player.respawn();
 		}
 	}
 

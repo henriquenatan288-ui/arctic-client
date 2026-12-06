@@ -66,7 +66,7 @@ public class AntiVanishModule extends Module {
 
 		if (pick.get() == 1) {
 			pick.set(0);
-			if (mc.player != null) mc.gui.setScreen(new com.witch.gui.AntiVanishScreen(mc.gui.screen()));
+			if (mc.player != null) mc.setScreen(new com.witch.gui.AntiVanishScreen(mc.screen));
 		}
 
 		if (--cooldown <= 0) {

@@ -32,7 +32,7 @@ public class AutoReconnectModule extends Module {
 			attempts = 0;
 			return;
 		}
-		if (last == null || !(mc.gui.screen() instanceof DisconnectedScreen)) return;
+		if (last == null || !(mc.screen instanceof DisconnectedScreen)) return;
 		if (attempts >= tries.get()) return;
 		if (++ticks < delay.get() * 20) return;
 		ticks = 0;

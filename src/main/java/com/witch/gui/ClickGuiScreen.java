@@ -187,7 +187,7 @@ public class ClickGuiScreen extends Screen {
 		if (autoEditor != null) {
 			Module m = autoEditor;
 			autoEditor = null;
-			Minecraft.getInstance().gui.setScreen(new ModuleEditorScreen(m, this));
+			Minecraft.getInstance().setScreen(new ModuleEditorScreen(m, this));
 			return;
 		}
 		long now = System.nanoTime();
@@ -196,7 +196,7 @@ public class ClickGuiScreen extends Screen {
 		openAnim = Mth.lerp(Math.min(1f, speed * com.witch.module.GuiAnimationModule.rate()), openAnim, 1f);
 		float a = openAnim;
 		try {
-			this.extractBlurredBackground(g);
+			this.renderBlurredBackground(g);
 		} catch (Throwable ignored) {
 			// sem desfoque
 		}
@@ -391,13 +391,13 @@ public class ClickGuiScreen extends Screen {
 			if (!RenderUtil.inside(mx, my, rx, ry, rw, ROW_H)) continue;
 			boolean plus = hasPlus(m);
 			if (plus && mx >= plusX(rx)) {
-				deferred = () -> Minecraft.getInstance().gui.setScreen(new ModuleEditorScreen(m, this));
+				deferred = () -> Minecraft.getInstance().setScreen(new ModuleEditorScreen(m, this));
 			} else if (button == 0 && mx >= pillX(rx, m) && mx < pillX(rx, m) + pillW(m) && pillVisible(rx, m)) {
 				deferred = () -> m.keybind.listening = !m.keybind.listening;
 			} else if (button == 1 && m.keybind.key() != 0 && mx >= pillX(rx, m) && mx < pillX(rx, m) + pillW(m) && pillVisible(rx, m)) {
 				deferred = () -> { m.keybind.clear(); Config.save(); };
 			} else if (button == 1 && plus) {
-				deferred = () -> Minecraft.getInstance().gui.setScreen(new ModuleEditorScreen(m, this));
+				deferred = () -> Minecraft.getInstance().setScreen(new ModuleEditorScreen(m, this));
 			} else if (button == 0) {
 				deferred = () -> { m.toggle(); Config.save(); };
 			}

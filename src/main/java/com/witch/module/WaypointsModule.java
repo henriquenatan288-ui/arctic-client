@@ -53,7 +53,7 @@ public class WaypointsModule extends Module implements EspSource {
 			return false;
 		}
 		boolean down = InputConstants.isKeyDown(mc.getWindow(), key);
-		boolean edge = down && !k.wasDown && mc.gui.screen() == null;
+		boolean edge = down && !k.wasDown && mc.screen == null;
 		k.wasDown = down;
 		return edge;
 	}
@@ -69,11 +69,11 @@ public class WaypointsModule extends Module implements EspSource {
 		if (pressed(addKey, mc)) {
 			String n = "WP " + (Waypoints.count() + 1);
 			Waypoints.add(n, p.getBlockX(), p.getBlockY(), p.getBlockZ());
-			p.sendOverlayMessage(Component.literal("Waypoint salvo: " + n));
+			p.displayClientMessage(Component.literal("Waypoint salvo: " + n), true);
 		}
 		if (pressed(removeKey, mc)) {
 			String n = Waypoints.removeNearest(p.getX(), p.getZ());
-			p.sendOverlayMessage(Component.literal(n == null ? "Nenhum waypoint por perto" : "Removido: " + n));
+			p.displayClientMessage(Component.literal(n == null ? "Nenhum waypoint por perto" : "Removido: " + n), true);
 		}
 		if (--cooldown > 0) return;
 		cooldown = 10;

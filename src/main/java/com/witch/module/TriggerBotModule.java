@@ -22,7 +22,7 @@ public class TriggerBotModule extends Module {
 	public void onTick() {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
-		if (p == null || mc.level == null || mc.gameMode == null || mc.gui.screen() != null) return;
+		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
 		if (p.isSpectator() || !p.isAlive() || p.isUsingItem()) return;
 		if (!(mc.hitResult instanceof EntityHitResult ehr)) return;
 

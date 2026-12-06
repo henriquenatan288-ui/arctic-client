@@ -245,10 +245,10 @@ public class WitchTitleScreen extends Screen {
 				if (RenderUtil.inside(click.x(), click.y(), menuX - 8, y, itemW + 16, itemH - 4)) {
 					Minecraft mc = Minecraft.getInstance();
 					switch (i) {
-						case 0 -> mc.gui.setScreen(new SelectWorldScreen(this));
-						case 1 -> mc.gui.setScreen(new JoinMultiplayerScreen(this));
-						case 2 -> mc.gui.setScreen(new OptionsScreen(this, mc.options, false));
-						case 3 -> mc.gui.setScreen(ClickGui.create());
+						case 0 -> mc.setScreen(new SelectWorldScreen(this));
+						case 1 -> mc.setScreen(new JoinMultiplayerScreen(this));
+						case 2 -> mc.setScreen(new OptionsScreen(this, mc.options));
+						case 3 -> mc.setScreen(ClickGui.create());
 						default -> mc.stop();
 					}
 					return true;

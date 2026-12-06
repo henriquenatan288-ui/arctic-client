@@ -265,7 +265,7 @@ public final class ModuleManager {
 	/** Liga/desliga modulos pela tecla configurada (so fora de telas). */
 	public static void pollKeys(net.minecraft.client.Minecraft mc) {
 		var window = mc.getWindow();
-		boolean free = mc.gui.screen() == null;
+		boolean free = mc.screen == null;
 		for (Module m : MODULES) {
 			var kb = m.keybind;
 			if (kb.key() == 0) {

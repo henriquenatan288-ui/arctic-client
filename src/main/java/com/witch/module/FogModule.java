@@ -2,7 +2,6 @@ package com.witch.module;
 
 import com.witch.setting.ColorSetting;
 import com.witch.setting.IntSetting;
-import net.minecraft.client.renderer.fog.FogData;
 
 /** Neblina: aproxima o fim da visao e puxa a cor da nevoa. So a nevoa de distancia (agua e lava ficam como estao). */
 public class FogModule extends Module {
@@ -17,19 +16,14 @@ public class FogModule extends Module {
 		instance = this;
 	}
 
-	public static void apply(FogData d) {
-		if (instance == null || !instance.isEnabled() || d == null) return;
-		float k = instance.density.get() / 100f;
-		if (k > 0f && d.renderDistanceEnd > 0f) {
-			d.renderDistanceEnd = Math.max(12f, d.renderDistanceEnd * (1f - 0.75f * k));
-			d.renderDistanceStart = Math.max(0f, d.renderDistanceStart * (1f - 0.9f * k));
-		}
+	/** Mistura a cor da nevoa com a cor escolhida (in-place). A densidade ainda nao foi portada para a 1.21.11. */
+	public static void tint(org.joml.Vector4f col) {
+		if (instance == null || !instance.isEnabled() || col == null) return;
 		float t = instance.tint.get() / 100f;
-		if (t > 0f && d.color != null) {
-			int c = instance.color.get();
-			d.color.x = d.color.x * (1f - t) + ((c >> 16) & 0xFF) / 255f * t;
-			d.color.y = d.color.y * (1f - t) + ((c >> 8) & 0xFF) / 255f * t;
-			d.color.z = d.color.z * (1f - t) + (c & 0xFF) / 255f * t;
-		}
+		if (t <= 0f) return;
+		int c = instance.color.get();
+		col.x = col.x * (1f - t) + ((c >> 16) & 0xFF) / 255f * t;
+		col.y = col.y * (1f - t) + ((c >> 8) & 0xFF) / 255f * t;
+		col.z = col.z * (1f - t) + (c & 0xFF) / 255f * t;
 	}
 }

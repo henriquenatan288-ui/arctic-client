@@ -2,7 +2,6 @@ package com.witch.module;
 
 import com.witch.setting.ColorSetting;
 import com.witch.setting.IntSetting;
-import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 
 /** Ceu com cor de sua escolha e mais estrelas (usa o estado de render do ceu, sem shader). */
@@ -74,15 +73,15 @@ public class SkyModule extends Module {
 	}
 
 	/** Tinge tambem a cor da nevoa (o horizonte e quase todo o ceu visivel): sem isso so o topo mudava de cor. */
-	public static void applyFog(FogData d) {
-		if (instance == null || !instance.isEnabled() || d == null || d.color == null) return;
+	public static void applyFog(org.joml.Vector4f col) {
+		if (instance == null || !instance.isEnabled() || col == null) return;
 		int m = instance.mode.get();
 		boolean pl = m == 2;
 		float t = m == 3 ? 0.92f : pl ? 0.95f : instance.tint.get() / 100f;
 		if (t <= 0f) return;
 		int c = m == 3 ? SLIM_FOG : pl ? plasmaBase() : instance.color.get();
-		d.color.x = d.color.x * (1f - t) + ((c >> 16) & 0xFF) / 255f * t;
-		d.color.y = d.color.y * (1f - t) + ((c >> 8) & 0xFF) / 255f * t;
-		d.color.z = d.color.z * (1f - t) + (c & 0xFF) / 255f * t;
+		col.x = col.x * (1f - t) + ((c >> 16) & 0xFF) / 255f * t;
+		col.y = col.y * (1f - t) + ((c >> 8) & 0xFF) / 255f * t;
+		col.z = col.z * (1f - t) + (c & 0xFF) / 255f * t;
 	}
 }

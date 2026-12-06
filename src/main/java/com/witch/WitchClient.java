@@ -10,7 +10,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
@@ -31,10 +31,10 @@ public class WitchClient implements ClientModInitializer {
 		// botao "Editar HUD (grade)" no menu de pausa
 		net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (screen instanceof net.minecraft.client.gui.screens.PauseScreen) {
-				net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen).add(
+				net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen).add(
 						net.minecraft.client.gui.components.Button.builder(
 								net.minecraft.network.chat.Component.literal("Editar HUD (grade)"),
-								btn -> client.gui.setScreen(new com.witch.gui.HudEditScreen(screen)))
+								btn -> client.setScreen(new com.witch.gui.HudEditScreen(screen)))
 							.bounds(w - 128, 6, 122, 20).build());
 			}
 		});
@@ -42,7 +42,7 @@ public class WitchClient implements ClientModInitializer {
 		KeyMapping.Category category = KeyMapping.Category.register(
 				Identifier.fromNamespaceAndPath("witch", "main"));
 
-		openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		openGui = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.witch.gui",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_RIGHT_SHIFT,
@@ -50,7 +50,7 @@ public class WitchClient implements ClientModInitializer {
 		));
 
 		// Sem tecla por padrao: voce escolhe em Controles > Witch.
-		openXraySettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		openXraySettings = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.witch.xray_settings",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_UNKNOWN,
@@ -64,18 +64,18 @@ public class WitchClient implements ClientModInitializer {
 				com.witch.config.Config.save();
 			}
 			f9Down = f9;
-			if (com.witch.Edition.visuals() && System.getProperty("witch.noTitleSwap") == null && client.gui.screen() != null && client.gui.screen().getClass() == net.minecraft.client.gui.screens.TitleScreen.class) {
-				client.gui.setScreen(new com.witch.gui.WitchTitleScreen());
+			if (com.witch.Edition.visuals() && System.getProperty("witch.noTitleSwap") == null && client.screen != null && client.screen.getClass() == net.minecraft.client.gui.screens.TitleScreen.class) {
+				client.setScreen(new com.witch.gui.WitchTitleScreen());
 			}
 			while (openGui.consumeClick()) {
-				if (client.gui.screen() == null) {
-					client.gui.setScreen(com.witch.gui.ClickGui.create());
+				if (client.screen == null) {
+					client.setScreen(com.witch.gui.ClickGui.create());
 				}
 			}
 			while (openXraySettings.consumeClick()) {
-				if (client.gui.screen() == null) {
+				if (client.screen == null) {
 					Module xray = ModuleManager.byName("X-Ray Hologram");
-					client.gui.setScreen(com.witch.gui.ClickGui.create(xray));
+					client.setScreen(com.witch.gui.ClickGui.create(xray));
 				}
 			}
 			if (client.player != null) {

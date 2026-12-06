@@ -11,7 +11,7 @@ public final class WidgetStyle {
 	public static boolean applies() {
 		try {
 			if (!com.witch.Edition.visuals()) return false;
-			Screen s = Minecraft.getInstance().gui.screen();
+			Screen s = Minecraft.getInstance().screen;
 			if (s == null) return false;
 			String n = s.getClass().getName();
 			return s instanceof PauseScreen || n.startsWith("net.minecraft.client.gui.screens.options")

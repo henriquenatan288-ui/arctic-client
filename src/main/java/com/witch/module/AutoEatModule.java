@@ -41,7 +41,7 @@ public class AutoEatModule extends Module {
 		var inv = p.getInventory();
 
 		if (!eating) {
-			if (!low || mc.gui.screen() != null) return;
+			if (!low || mc.screen != null) return;
 			int slot = -1;
 			for (int i = 0; i < 9; i++) {
 				if (isGoodFood(inv.getItem(i))) {

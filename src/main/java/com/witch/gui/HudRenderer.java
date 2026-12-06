@@ -11,7 +11,7 @@ public final class HudRenderer {
 
 	public static void extract(GuiGraphics g, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
-		if (ClickGui.isClickGui(mc.gui.screen()) || mc.gui.screen() instanceof ModuleEditorScreen) return;
+		if (ClickGui.isClickGui(mc.screen) || mc.screen instanceof ModuleEditorScreen) return;
 		Hud.begin();
 		com.witch.module.AntiVanishModule.drawHud(g);
 		com.witch.module.SusChunkFinderModule.drawHud(g);

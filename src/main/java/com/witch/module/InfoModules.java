@@ -367,7 +367,7 @@ public final class InfoModules {
 		public AutoWalk() { super("Auto Walk", Category.MOVEMENT); DESC.put(name, "Anda pra frente sozinho."); }
 		@Override public void onTick() {
 			Minecraft mc = Minecraft.getInstance();
-			if (mc.player != null && mc.gui.screen() == null) mc.options.keyUp.setDown(true);
+			if (mc.player != null && mc.screen == null) mc.options.keyUp.setDown(true);
 		}
 		@Override protected void onDisable() { Minecraft.getInstance().options.keyUp.setDown(false); }
 	}
@@ -376,7 +376,7 @@ public final class InfoModules {
 		public ToggleSneak() { super("Toggle Sneak", Category.MOVEMENT); DESC.put(name, "Fica agachado sem precisar segurar a tecla."); }
 		@Override public void onTick() {
 			Minecraft mc = Minecraft.getInstance();
-			if (mc.player != null && mc.gui.screen() == null) mc.options.keyShift.setDown(true);
+			if (mc.player != null && mc.screen == null) mc.options.keyShift.setDown(true);
 		}
 		@Override protected void onDisable() { Minecraft.getInstance().options.keyShift.setDown(false); }
 	}

@@ -38,7 +38,7 @@ public final class CombatExtras {
 		@Override public void onTick() {
 			Minecraft mc = Minecraft.getInstance();
 			var p = mc.player;
-			if (p == null || mc.level == null || mc.gameMode == null || mc.gui.screen() != null || !p.isAlive() || p.isSpectator() || p.isUsingItem()) return;
+			if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null || !p.isAlive() || p.isSpectator() || p.isUsingItem()) return;
 			if (p.getAttackStrengthScale(0f) < 0.95f) return;
 			LivingEntity t = nearest(mc, range.get(), players.get() == 1, mobs.get() == 1);
 			if (t == null) return;
@@ -55,7 +55,7 @@ public final class CombatExtras {
 		@Override public void onTick() {
 			Minecraft mc = Minecraft.getInstance();
 			LocalPlayer p = mc.player;
-			if (p == null || mc.level == null || mc.gui.screen() != null || !p.isAlive() || p.isSpectator()) return;
+			if (p == null || mc.level == null || mc.screen != null || !p.isAlive() || p.isSpectator()) return;
 			if (!mc.options.keyAttack.isDown()) return; // so ajuda enquanto voce ataca
 			LivingEntity t = nearest(mc, range.get(), true, false);
 			if (t == null) return;
@@ -85,7 +85,7 @@ public final class CombatExtras {
 		@Override public void onTick() {
 			Minecraft mc = Minecraft.getInstance();
 			var p = mc.player;
-			if (p == null || mc.gui.screen() != null) return;
+			if (p == null || mc.screen != null) return;
 			if (!mc.options.keyAttack.isDown() || !(mc.hitResult instanceof EntityHitResult)) return;
 			if (weapon(p.getMainHandItem())) return;
 			int bestSlot = -1, bs = 0;

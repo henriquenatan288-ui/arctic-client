@@ -87,7 +87,7 @@ public class CosmicFxModule extends Module implements EspSource {
 		float[] d = {0.5f, 0.5f, 0f, 0f, 5.5f * pw, 0.35f + 0.9f * pw, 6f * pw, 0.18f + 0.25f * pw};
 		var mc = Minecraft.getInstance();
 		if (m.style.get() == 2 && System.nanoTime() - holeNanos < 300_000_000L && mc.gameRenderer != null && mc.getWindow() != null) {
-			var cam = mc.gameRenderer.mainCamera();
+			var cam = mc.gameRenderer.getMainCamera();
 			var pos = cam.position();
 			double dx = hx - pos.x, dy = hy - pos.y, dz = hz - pos.z;
 			var f = cam.forwardVector();
@@ -127,7 +127,7 @@ public class CosmicFxModule extends Module implements EspSource {
 		var mc = Minecraft.getInstance();
 		var me = mc.player;
 		if (me == null) return;
-		var cam = mc.gameRenderer.mainCamera();
+		var cam = mc.gameRenderer.getMainCamera();
 		var l = cam.leftVector();
 		var u = cam.upVector();
 		rx = -l.x(); ry = -l.y(); rz = -l.z();

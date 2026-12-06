@@ -73,7 +73,7 @@ public class FreecamModule extends Module {
 		var p = mc.player;
 		if (p == null) return;
 		prev = pos;
-		if (mc.gui.screen() != null) return;
+		if (mc.screen != null) return;
 
 		var o = mc.options;
 		double fwd = (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0);

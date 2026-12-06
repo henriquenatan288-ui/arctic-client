@@ -30,24 +30,24 @@ public class WitchGametest implements FabricClientGameTest {
 			context.waitTicks(10);
 			context.takeScreenshot("14-glowitem");
 			context.runOnClient(mc -> { var gm = com.witch.module.ModuleManager.byName("Glow Items"); if (gm != null && gm.isEnabled()) gm.toggle(); });
-			context.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+			context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
 			context.waitTicks(30);
 			context.takeScreenshot("07-inventory");
-			context.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options, false)));
+			context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options, false)));
 			context.waitTicks(30);
 			context.takeScreenshot("08-options");
-			context.runOnClient(mc -> mc.gui.setScreen(new com.witch.gui.HudEditScreen()));
+			context.runOnClient(mc -> mc.setScreen(new com.witch.gui.HudEditScreen()));
 			context.waitTicks(20);
 			context.takeScreenshot("12-hudedit");
-			context.runOnClient(mc -> mc.gui.setScreen(new ClickGuiScreen()));
+			context.runOnClient(mc -> mc.setScreen(new ClickGuiScreen()));
 			context.waitTicks(60);
 			context.takeScreenshot("05-clickgui-world");
 		}
-		context.runOnClient(mc -> mc.gui.setScreen(new ClickGuiScreen()));
+		context.runOnClient(mc -> mc.setScreen(new ClickGuiScreen()));
 		context.waitTicks(60);
 		context.takeScreenshot("02-clickgui");
 		System.setProperty("witch.noTitleSwap", "true");
-		context.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.TitleScreen()));
+		context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen()));
 		context.waitTicks(5);
 	}
 }

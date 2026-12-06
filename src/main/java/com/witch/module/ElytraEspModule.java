@@ -87,7 +87,7 @@ public class ElytraEspModule extends Module implements EspSource {
 			if (alarm.get() == 1) Sfx.play("elytra_alarm", 1.0f, alarmVol.get() / 100f);
 			if (chat.get() == 1 && newest != null) {
 				var c = newest.getCenter();
-				me.sendSystemMessage(Component.literal("§c[Elytra ESP] §fElytra em moldura! §7x " + Math.round(c.x)
+				me.displayClientMessage(Component.literal("§c[Elytra ESP] §fElytra em moldura! §7x " + Math.round(c.x)
 						+ " y " + Math.round(c.y) + " z " + Math.round(c.z) + " (" + Math.round(Math.sqrt(newestD)) + " blocos)"
 						+ (fresh > 1 ? " +" + (fresh - 1) + " outras" : "")));
 			}

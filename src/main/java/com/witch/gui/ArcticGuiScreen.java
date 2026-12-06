@@ -157,7 +157,7 @@ public class ArcticGuiScreen extends Screen {
 		openAnim = Mth.lerp(Math.min(1f, speed * com.witch.module.GuiAnimationModule.rate()), openAnim, 1f);
 		float a = openAnim;
 		try {
-			this.extractBlurredBackground(g);
+			this.renderBlurredBackground(g);
 		} catch (Throwable ignored) {
 		}
 		g.fill(0, 0, this.width, this.height, RenderUtil.alpha(t(0xFF1A3570), 0.38f * a));

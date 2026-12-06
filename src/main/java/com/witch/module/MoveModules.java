@@ -25,7 +25,7 @@ public final class MoveModules {
 		static LocalPlayer me() {
 			var m = mc();
 			var p = m.player;
-			if (p == null || m.level == null || p.isSpectator() || p.isDeadOrDying() || m.gui.screen() != null) return null;
+			if (p == null || m.level == null || p.isSpectator() || p.isDeadOrDying() || m.screen != null) return null;
 			return p;
 		}
 

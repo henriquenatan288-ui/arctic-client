@@ -29,7 +29,7 @@ public final class FontUtil {
 	}
 
 	public static void draw(GuiGraphics g, String s, int x, int y, int color) {
-		g.text(Minecraft.getInstance().font, text(s), x, y, color, false);
+		g.drawString(Minecraft.getInstance().font, text(s), x, y, color, false);
 	}
 
 	public static int width(String s) {

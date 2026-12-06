@@ -58,7 +58,7 @@ public class AntiVanishScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		Minecraft.getInstance().gui.setScreen(parent);
+		Minecraft.getInstance().setScreen(parent);
 	}
 
 	/** info e null para marcado que nao esta online. */
