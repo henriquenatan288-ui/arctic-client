@@ -296,13 +296,13 @@ public class MeteorGuiScreen extends Screen {
 			}
 		}
 		if (m.hoverAnim > 0.01f) g.fill(x + 1, ry, x + W - 1, ry + ROWH, RenderUtil.alpha(0xFFFFFFFF, 0.07f * m.hoverAnim * a));
-		int col = RenderUtil.mix(com.witch.module.GuiSettingsModule.glass() ? 0xFFC4CAD6 : 0xFF8E939B, 0xFFFFFFFF, Math.max(t, m.hoverAnim * 0.6f));
+		int col = RenderUtil.mix(com.witch.module.GuiSettingsModule.glass() ? 0xFFC4CAD6 : Theme.TXT_LOW, 0xFFFFFFFF, Math.max(t, m.hoverAnim * 0.6f));
 		String nm = ModuleRow.fit(m.name, W - 26);
 		int nx = com.witch.module.GuiSettingsModule.glass() ? x + (W - FontUtil.width(nm)) / 2 : x + 7;
 		FontUtil.draw(g, nm, nx, ry + (ROWH - fh) / 2, RenderUtil.alpha(col, a));
 		boolean open = EXPANDED.contains(m);
 		String arrow = open ? "v" : ">";
-		FontUtil.draw(g, arrow, x + W - 10 - FontUtil.width(arrow) / 2, ry + (ROWH - fh) / 2, RenderUtil.alpha(0xFF6B7078, a));
+		FontUtil.draw(g, arrow, x + W - 10 - FontUtil.width(arrow) / 2, ry + (ROWH - fh) / 2, RenderUtil.alpha(Theme.TXT_MUTE, a));
 		if (hover) tipNow = m;
 
 		float e = expAnim(m);
@@ -386,6 +386,8 @@ public class MeteorGuiScreen extends Screen {
 						if (my >= sy && my < sy + sh) {
 							Runnable[] pend = new Runnable[1];
 							IntSetting di = SettingRenderer.click(s, x, sy, W, sh, mx, my, FontUtil.height(), pend);
+							Runnable clr = button == 1 ? SettingRenderer.clearAction(s) : null;
+							if (clr != null) pend[0] = clr;
 							if (di != null) {
 								dragInt = di;
 								dragIx = x + 7;
@@ -474,20 +476,7 @@ public class MeteorGuiScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		int key = input.key();
-		for (Module m : ModuleManager.all()) {
-			// tecla do modulo e teclas extras do modulo (Reload chunks, Add waypoint...): qualquer uma esperando tecla
-			java.util.List<com.witch.setting.KeybindSetting> ks = new java.util.ArrayList<>();
-			ks.add(m.keybind);
-			for (var st : m.settings()) if (st instanceof com.witch.setting.KeybindSetting k && k != m.keybind) ks.add(k);
-			for (var k : ks) {
-				if (!k.listening) continue;
-				k.listening = false;
-				if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE) k.setKey(0);
-				else if (key != GLFW.GLFW_KEY_ESCAPE) k.setKey(key);
-				Config.save();
-				return true;
-			}
-		}
+		if (ModuleManager.captureKey(key)) return true;
 		if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) {
 			this.onClose();
 			return true;

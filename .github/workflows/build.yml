@@ -1,6 +1,9 @@
 name: build
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle build -Pedition=${{ matrix.edition }} --stacktrace 2>&1 | tee build.log
+          gradle build -Pedition=${{ matrix.edition }} -Pmod_version=0.9.0-b${GITHUB_SHA::7} --stacktrace 2>&1 | tee build.log
       - name: Report compile errors
         if: failure()
         shell: bash
@@ -31,3 +34,14 @@ jobs:
         with:
           name: arctic-client
           path: build/libs/*.jar
+      - name: Publicar Release (so branch integracao)
+        if: github.ref == 'refs/heads/integracao' && success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete integracao-latest --cleanup-tag -y || true
+          (cd build/libs && zip -q "../../arctic-client-${GITHUB_SHA::7}.zip" *.jar)
+          gh release create integracao-latest "arctic-client-${GITHUB_SHA::7}.zip" --target "$GITHUB_SHA" --prerelease \
+            --title "Arctic Client (integracao) ${GITHUB_SHA::7}" \
+            --notes "Build automatico da branch integracao, commit ${GITHUB_SHA}. Contem o client e o sources."

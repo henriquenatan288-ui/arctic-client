@@ -10,6 +10,8 @@ public abstract class Module {
 	public final String name;
 	public Category category;
 	private boolean enabled;
+	/** Falhas seguidas no onTick; usado por ModuleManager.guarded. */
+	int failStreak;
 	private final List<Setting> settings = new ArrayList<>();
 	public final KeybindSetting keybind = new KeybindSetting();
 

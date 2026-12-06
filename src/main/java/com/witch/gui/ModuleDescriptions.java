@@ -21,7 +21,7 @@ public final class ModuleDescriptions {
 			case "Fullbright" -> "Clareia o mundo (visao noturna no seu cliente).";
 			case "Galaxy" -> "Galaxia nas ferramentas e, se quiser, em totem, maca dourada, elytra, armadura ou todos os itens. 7 estilos.";
 			case "Frame Fix" -> "Para quando o FPS 'engasga' e parece cair para 20. Desliga o VSync e trava um limite de FPS estavel. Devolve tudo ao desligar. (Hipotese: nao confirmei a causa.)";
-			case "Optimization" -> "Baixa opcoes de video pesadas (particulas, mistura de bioma, sombras, nuvens, entidades) para rodar melhor com muitas chunks. Devolve tudo ao desligar.";
+			case "Optimization" -> "Baixa opcoes de video pesadas (particulas, mistura de bioma, sombras, nuvens, entidades, folhas) para rodar melhor com muitas chunks. Devolve tudo ao desligar.";
 			case "China Hat" -> "Chapeu em cone na cabeca, em galaxia (shader) ou spectral (translucido e brilhante). So quem usa o Arctic Client ve.";
 			case "Elytra Shader" -> "Galaxia so na elytra: nas costas (voce, outros, armor stand) e o item. Funciona sozinho, com estilo proprio.";
 			case "Players Galaxy" -> "Jogadores cobertos pela galaxia, com armadura no corpo (a elytra e do modulo Elytra Shader). 7 estilos e relevo ajustavel.";
@@ -56,13 +56,14 @@ public final class ModuleDescriptions {
 			case "Step" -> "Sobe blocos sem pular. Anticheat detecta.";
 			case "Spider" -> "Sobe paredes andando contra elas. Anticheat detecta.";
 			case "Crosshair" -> "Mira nova: 4 estilos, cor, tamanho e espaco.";
-			case "Sky" -> "Ceu de plasma azul gelo (shader proprio) ou so cor + mais estrelas. Mode 2 = plasma; a cor e a intensidade sao ajustaveis.";
+			case "Sky" -> "Ceu de plasma azul gelo (shader proprio), Slim (ceu quase preto com faixa suave de brilho no horizonte) ou so cor + mais estrelas. Mode 2 = plasma, 3 = slim; a cor e a intensidade sao ajustaveis.";
 			case "Fog" -> "Neblina: visao mais curta e nevoa colorida.";
 			case "Glow Players" -> "Contorno brilhante nos outros jogadores.";
 			case "Jump Circles" -> "Anel de luz no chao ao pular.";
 			case "Kill Effect" -> "Som e efeito ao matar. Effect: 0 nenhum 1 cartas 2 faiscas 3 coracoes 4 totem. Sound type: 1 xp 2 level up 3 ding.";
 			case "Particles 2D" -> "Particulas ao acertar, pular ou flutuando. Shape: cartas, dinheiro, chapeu, pato, brilho, coracao, bolha, floco (as 4 ultimas aceitam cor/Rainbow). Pattern: explosao, fonte, anel ou espiral.";
 			case "Filter" -> "Filtro de cor: 1 quente 2 frio 3 neon 4 escuro 5 por do sol 6 menta.";
+			case "Force Skin" -> "Servidor pirata sem skin? Busca a skin da conta original com o mesmo nick (so no seu client).";
 			case "Witch Theme" -> "Liga de uma vez o filtro de humor e a poeira ambiente.";
 			case "Sus Chunk Finder" -> "Procura chunks suspeitas na coluna inteira (ou +/- blocos). Raio ate 64, limitado pelo alcance de chunks do servidor.";
 			case "Sus Hole Finder" -> "Procura buracos suspeitos.";

@@ -13,7 +13,10 @@ public final class WidgetStyle {
 			if (!com.witch.Edition.visuals()) return false;
 			Screen s = Minecraft.getInstance().gui.screen();
 			if (s == null) return false;
-			return s instanceof PauseScreen || s.getClass().getName().startsWith("net.minecraft.client.gui.screens.options");
+			String n = s.getClass().getName();
+			return s instanceof PauseScreen || n.startsWith("net.minecraft.client.gui.screens.options")
+					|| n.startsWith("net.minecraft.client.gui.screens.worldselection")
+					|| n.startsWith("net.minecraft.client.gui.screens.multiplayer");
 		} catch (Throwable t) {
 			return false;
 		}
