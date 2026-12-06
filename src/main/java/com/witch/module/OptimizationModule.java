@@ -15,9 +15,11 @@ import java.util.Properties;
 
 /**
  * Otimizacao: baixa as opcoes de video que mais pesam com muitas chunks (particulas, mistura de bioma,
- * sombras, nuvens, distancia de entidades...). Guarda os valores originais num arquivo de backup e devolve
- * tudo ao desligar (ou ao abrir o jogo de novo, se ele fechou com o modulo ligado).
+ * sombras, nuvens, distancia de entidades, folhas rapidas...). Guarda os valores originais num arquivo de backup e
+ * devolve tudo ao desligar (ou ao abrir o jogo de novo, se ele fechou com o modulo ligado).
  * Nao mexe na distancia de renderizacao.
+ * Nivel 1: sombras/nuvens/fade/particulas. Nivel 2: + mistura de bioma, clima, distancia de entidades, folhas rapidas.
+ * Nivel 3: mais agressivo e sem oclusao ambiente nem transparencia melhorada.
  */
 public class OptimizationModule extends Module {
 	public final IntSetting level = add(new IntSetting("Nivel (1 leve, 2 medio, 3 maximo)", 1, 3, 2, ""));
@@ -46,6 +48,19 @@ public class OptimizationModule extends Module {
 		applied = false;
 	}
 
+	/** Roda a troca de UMA opcao: um erro nela (valor ausente/invalido no backup) nao impede as demais. */
+	private static void guard(String what, Runnable r) {
+		try {
+			r.run();
+		} catch (Throwable t) {
+			System.out.println("[Witch] optimization: " + what + ": " + t);
+		}
+	}
+
+	private int origInt(String k) { return Integer.parseInt(orig.getProperty(k)); }
+	private double origDouble(String k) { return Double.parseDouble(orig.getProperty(k)); }
+	private boolean origBool(String k) { return Boolean.parseBoolean(orig.getProperty(k)); }
+
 	private void capture(Options o) {
 		orig.setProperty("particles", o.particles().get().name());
 		orig.setProperty("clouds", o.cloudStatus().get().name());
@@ -55,9 +70,17 @@ public class OptimizationModule extends Module {
 		orig.setProperty("weather", String.valueOf(o.weatherRadius().get()));
 		orig.setProperty("entdist", String.valueOf(o.entityDistanceScaling().get()));
 		orig.setProperty("ao", String.valueOf(o.ambientOcclusion().get()));
+		orig.setProperty("leaves", String.valueOf(o.cutoutLeaves().get()));
+		orig.setProperty("transp", String.valueOf(o.improvedTransparency().get()));
+		store();
+	}
+
+	private void store() {
 		try (OutputStream out = Files.newOutputStream(backupFile())) {
 			orig.store(out, "Valores originais (Witch Optimization)");
-		} catch (Throwable ignored) {
+		} catch (Throwable t) {
+			// sem backup em disco os originais so sobrevivem enquanto o jogo estiver aberto
+			System.out.println("[Witch] optimization: nao consegui salvar o backup: " + t);
 		}
 	}
 
@@ -66,6 +89,7 @@ public class OptimizationModule extends Module {
 		try (InputStream in = Files.newInputStream(backupFile())) {
 			orig.load(in);
 		} catch (Throwable ignored) {
+			// normal na primeira vez: ainda nao existe backup
 		}
 	}
 
@@ -75,18 +99,16 @@ public class OptimizationModule extends Module {
 		if (o == null) return;
 		if (orig.isEmpty()) loadBackup();
 		if (orig.isEmpty()) return;
-		try {
-			o.particles().set(ParticleStatus.valueOf(orig.getProperty("particles")));
-			o.cloudStatus().set(CloudStatus.valueOf(orig.getProperty("clouds")));
-			o.entityShadows().set(Boolean.parseBoolean(orig.getProperty("shadows")));
-			o.chunkSectionFadeInTime().set(Double.parseDouble(orig.getProperty("fade")));
-			o.biomeBlendRadius().set(Integer.parseInt(orig.getProperty("blend")));
-			o.weatherRadius().set(Integer.parseInt(orig.getProperty("weather")));
-			o.entityDistanceScaling().set(Double.parseDouble(orig.getProperty("entdist")));
-			o.ambientOcclusion().set(Boolean.parseBoolean(orig.getProperty("ao")));
-		} catch (Throwable t) {
-			System.out.println("[Witch] optimization: nao consegui restaurar: " + t);
-		}
+		guard("particles", () -> o.particles().set(ParticleStatus.valueOf(orig.getProperty("particles"))));
+		guard("clouds", () -> o.cloudStatus().set(CloudStatus.valueOf(orig.getProperty("clouds"))));
+		guard("shadows", () -> o.entityShadows().set(origBool("shadows")));
+		guard("fade", () -> o.chunkSectionFadeInTime().set(origDouble("fade")));
+		guard("blend", () -> o.biomeBlendRadius().set(origInt("blend")));
+		guard("weather", () -> o.weatherRadius().set(origInt("weather")));
+		guard("entdist", () -> o.entityDistanceScaling().set(origDouble("entdist")));
+		guard("ao", () -> o.ambientOcclusion().set(origBool("ao")));
+		if (orig.containsKey("leaves")) guard("leaves", () -> o.cutoutLeaves().set(origBool("leaves")));
+		if (orig.containsKey("transp")) guard("transp", () -> o.improvedTransparency().set(origBool("transp")));
 		if (deleteBackup) {
 			orig.clear();
 			try {
@@ -101,25 +123,31 @@ public class OptimizationModule extends Module {
 		if (o == null) return;
 		if (!applied) {
 			loadBackup(); // se o jogo fechou ligado, os originais estao no backup (nao nas opcoes atuais)
-			if (orig.isEmpty()) capture(o);
-		} else {
-			restore(false); // troca de nivel: volta ao original antes de aplicar o novo
-		}
-		int lv = level.get();
-		try {
-			o.entityShadows().set(false);
-			o.cloudStatus().set(CloudStatus.OFF);
-			o.chunkSectionFadeInTime().set(0.0);
-			o.particles().set(lv >= 3 ? ParticleStatus.MINIMAL : ParticleStatus.DECREASED);
-			if (lv >= 2) {
-				o.biomeBlendRadius().set(lv >= 3 ? 0 : 1);
-				o.weatherRadius().set(lv >= 3 ? 3 : 5);
-				o.entityDistanceScaling().set(lv >= 3 ? 0.5 : 0.75);
+			if (orig.isEmpty()) {
+				capture(o);
+			} else {
+				// Backup de uma versao anterior nao tem as chaves novas. Aquela versao nunca mexeu nessas duas opcoes,
+				// entao o valor atual delas e o original: completa o backup para o restore poder devolve-las.
+				boolean added = false;
+				if (!orig.containsKey("leaves")) { orig.setProperty("leaves", String.valueOf(o.cutoutLeaves().get())); added = true; }
+				if (!orig.containsKey("transp")) { orig.setProperty("transp", String.valueOf(o.improvedTransparency().get())); added = true; }
+				if (added) store();
 			}
-			if (lv >= 3) o.ambientOcclusion().set(false);
-		} catch (Throwable t) {
-			System.out.println("[Witch] optimization: " + t);
 		}
+		final int lv = level.get();
+		// Cada opcao recebe o valor FINAL de uma vez: o do nivel, ou o original se esse nivel nao mexe nela. Antes, cada
+		// troca de nivel devolvia tudo ao original e aplicava de novo, e opcoes como a mistura de bioma recarregam as
+		// chunks a cada mudanca de valor (duas recargas por troca).
+		guard("shadows", () -> o.entityShadows().set(false));
+		guard("clouds", () -> o.cloudStatus().set(CloudStatus.OFF));
+		guard("fade", () -> o.chunkSectionFadeInTime().set(0.0));
+		guard("particles", () -> o.particles().set(lv >= 3 ? ParticleStatus.MINIMAL : ParticleStatus.DECREASED));
+		guard("blend", () -> o.biomeBlendRadius().set(lv >= 3 ? 0 : lv >= 2 ? 1 : origInt("blend")));
+		guard("weather", () -> o.weatherRadius().set(lv >= 3 ? 3 : lv >= 2 ? 5 : origInt("weather")));
+		guard("entdist", () -> o.entityDistanceScaling().set(lv >= 3 ? 0.5 : lv >= 2 ? 0.75 : origDouble("entdist")));
+		guard("ao", () -> o.ambientOcclusion().set(lv >= 3 ? false : origBool("ao")));
+		guard("leaves", () -> o.cutoutLeaves().set(lv >= 2 ? false : origBool("leaves")));
+		guard("transp", () -> o.improvedTransparency().set(lv >= 3 ? false : origBool("transp")));
 		applied = true;
 		appliedLevel = lv;
 	}
