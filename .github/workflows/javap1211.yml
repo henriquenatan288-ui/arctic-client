@@ -1,0 +1,56 @@
+name: javap1211
+on:
+  push:
+    branches: [javap-1211]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.1
+      - name: Baixa o Minecraft (a compilacao do client pode falhar)
+        run: gradle compileJava --no-daemon 2>&1 | tail -3
+      - name: javap
+        shell: bash
+        run: |
+          set +e +o pipefail
+          mkdir -p out
+          M=""
+          for j in $(find ~/.gradle .gradle -name "*.jar" -size +5M 2>/dev/null); do
+            if unzip -l "$j" 2>/dev/null | grep -q "net/minecraft/client/gui/GuiGraphics.class"; then M="$j"; break; fi
+          done
+          echo "$M" > out/jar.txt
+          find ~/.gradle .gradle -name "*.jar" -size +1M 2>/dev/null | grep -iE "fabric-(rendering|key|resource|client|api)|fabric-api" | head -40 > out/fabricjars.txt
+          # assinaturas (sem bytecode) de todo o client e do blaze3d
+          unzip -l "$M" | awk '{print $4}' | grep -E '^(net/minecraft/client|com/mojang/blaze3d|net/minecraft/util|net/minecraft/world/entity/player)/.*\.class$' | sed 's/\.class$//' | tr / . > out/classes.txt
+          wc -l out/classes.txt
+          split -l 400 out/classes.txt out/chunk_
+          for f in out/chunk_*; do
+            javap -p -cp "$M" $(cat "$f") >> out/sigs.txt 2>/dev/null
+            rm -f "$f"
+          done
+          for j in $(grep -E "fabric-(rendering|key-binding|client)" out/fabricjars.txt | head -12); do
+            unzip -l "$j" | awk '{print $4}' | grep -E 'client/(rendering|keymapping|event)' | grep '\.class$' | sed 's/\.class$//' | tr / . | head -300 > out/fc.txt
+            javap -p -cp "$j:$M" $(cat out/fc.txt) >> out/fabricsigs.txt 2>/dev/null
+          done
+          # um exemplo com bytecode das classes que mais importam
+          javap -p -c -constants -cp "$M" net.minecraft.client.gui.GuiGraphics > out/GuiGraphics_c.txt 2>&1
+          ls -la out
+      - name: Publish
+        run: |
+          cd out
+          git init -q -b javap-out-1211
+          git config user.name ci; git config user.email ci@example.com
+          git add -A
+          git commit -qm dump
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" javap-out-1211
