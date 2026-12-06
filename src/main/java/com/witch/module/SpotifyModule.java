@@ -9,8 +9,6 @@ import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
@@ -28,7 +26,7 @@ public class SpotifyModule extends Module {
 	private static volatile String track = null;   // "Artista - Musica" quando tocando
 	private static volatile boolean running = false; // Spotify aberto
 	private static volatile boolean playing = false;
-	private static Thread poller;
+	private static volatile Thread poller;
 	private static volatile boolean stop;
 
 	public SpotifyModule() {
@@ -40,20 +38,25 @@ public class SpotifyModule extends Module {
 	public void onEnable() {
 		stop = false;
 		if (poller != null && poller.isAlive()) return;
-		poller = new Thread(SpotifyModule::loop, "witch-spotify");
-		poller.setDaemon(true);
-		poller.start();
+		Thread t = new Thread(SpotifyModule::loop, "witch-spotify");
+		t.setDaemon(true);
+		poller = t;
+		t.start();
 	}
 
 	@Override
 	public void onDisable() {
 		stop = true;
+		// Zera o poller: a thread antiga sai sozinha mesmo se o modulo for religado antes dela terminar.
+		Thread old = poller;
+		poller = null;
+		if (old != null) old.interrupt();
 		track = null;
 		running = playing = false;
 	}
 
 	private static void loop() {
-		while (!stop) {
+		while (!stop && Thread.currentThread() == poller) {
 			try {
 				poll();
 			} catch (Throwable ignored) {
@@ -102,15 +105,27 @@ public class SpotifyModule extends Module {
 		}
 	}
 
-	private static String run(String... cmd) throws Exception {
-		Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
-		StringBuilder sb = new StringBuilder();
-		try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
-			String l;
-			while ((l = r.readLine()) != null) sb.append(l).append('\n');
+	private static java.nio.file.Path outFile;
+
+	/**
+	 * Roda o comando com limite de 4s. A saida vai para um arquivo (e nao para um pipe lido ate o EOF) para o
+	 * timeout valer mesmo se o processo travar; no estouro o processo e morto. synchronized porque duas threads do
+	 * poller podem se sobrepor por instantes ao desligar/ligar o modulo.
+	 */
+	private static synchronized String run(String... cmd) throws Exception {
+		if (outFile == null) {
+			outFile = java.nio.file.Files.createTempFile("witch-spotify", ".txt");
+			outFile.toFile().deleteOnExit();
 		}
-		p.waitFor(4, TimeUnit.SECONDS);
-		return sb.toString();
+		Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(outFile.toFile()).start();
+		try {
+			if (!p.waitFor(4, TimeUnit.SECONDS)) return "";
+			// new String (e nao Files.readString): bytes invalidos viram U+FFFD em vez de lancar excecao
+			// (tasklist no Windows pode devolver acentos fora de UTF-8).
+			return new String(java.nio.file.Files.readAllBytes(outFile), StandardCharsets.UTF_8);
+		} finally {
+			if (p.isAlive()) p.destroyForcibly();
+		}
 	}
 
 	private static String fit(String s, int maxW) {
