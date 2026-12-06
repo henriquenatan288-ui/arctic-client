@@ -46,7 +46,6 @@ public class WitchGametest implements FabricClientGameTest {
 			sp.getServer().runCommand("time set midnight");
 			context.runOnClient(mc -> {
 				mc.gui.setScreen(null);
-				mc.options.hideGui = true;
 				var sky = com.witch.module.ModuleManager.byName("Sky");
 				if (sky != null) {
 					if (!sky.isEnabled()) sky.toggle();
@@ -60,7 +59,6 @@ public class WitchGametest implements FabricClientGameTest {
 				context.waitTicks(10);
 				context.takeScreenshot("20-slimsky-" + (i * 90));
 			}
-			context.runOnClient(mc -> mc.options.hideGui = false);
 		}
 		context.runOnClient(mc -> mc.gui.setScreen(new ClickGuiScreen()));
 		context.waitTicks(60);
