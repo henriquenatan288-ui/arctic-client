@@ -25,6 +25,11 @@ jobs:
         run: |
           set -o pipefail
           gradle build -Pedition=${{ matrix.edition }} -Pmod_version=0.9.0-b${GITHUB_SHA::7} --stacktrace 2>&1 | tee build.log
+      - name: Conteudo do jar
+        if: success()
+        shell: bash
+        run: |
+          for j in build/libs/*.jar; do case "$j" in *-sources.jar) ;; *) echo "== $j"; unzip -l "$j" | grep -E 'refmap|accesswidener|mixins.json|fabric.mod.json' ;; esac; done
       - name: Report compile errors
         if: failure()
         shell: bash
@@ -35,13 +40,14 @@ jobs:
           name: arctic-client
           path: build/libs/*.jar
       - name: Publicar Release (so branch integracao)
-        if: github.ref == 'refs/heads/integracao' && success()
+        if: (github.ref == 'refs/heads/integracao' || github.ref == 'refs/heads/mc-1.21.11') && success()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete integracao-latest --cleanup-tag -y || true
+          TAG=${GITHUB_REF_NAME//\//-}-latest
+          gh release delete "$TAG" --cleanup-tag -y || true
           (cd build/libs && zip -q "../../arctic-client-${GITHUB_SHA::7}.zip" *.jar)
-          gh release create integracao-latest "arctic-client-${GITHUB_SHA::7}.zip" --target "$GITHUB_SHA" --prerelease \
-            --title "Arctic Client (integracao) ${GITHUB_SHA::7}" \
-            --notes "Build automatico da branch integracao, commit ${GITHUB_SHA}. Contem o client e o sources."
+          gh release create "$TAG" "arctic-client-${GITHUB_SHA::7}.zip" --target "$GITHUB_SHA" --prerelease \
+            --title "Arctic Client (${GITHUB_REF_NAME}) ${GITHUB_SHA::7}" \
+            --notes "Build automatico da branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}. Contem o client e o sources."
