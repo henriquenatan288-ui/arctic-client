@@ -29,18 +29,13 @@ jobs:
           M=$(find / -name "minecraft-merged*.jar" 2>/dev/null | head -1)
           [ -z "$M" ] && M=$(find ~/.gradle -name "*.jar" -size +20M 2>/dev/null | head -1)
           echo "$M" > out/jar.txt
-          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.feature.ItemFeatureRenderer > out/ifr.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.client.renderer.feature.ItemFeatureRenderer$Submit' > out/ifr_submit.txt 2>&1 || true
-          javap -p -constants -cp "$M" net.minecraft.client.renderer.rendertype.TextureTransform > out/tt.txt 2>&1 || true
-          javap -p -c -cp "$M" net.minecraft.client.renderer.rendertype.TextureTransform > out/tt_c.txt 2>&1 || true
-          javap -p -constants -cp "$M" net.minecraft.client.renderer.SubmitNodeCollector > out/snc.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.client.multiplayer.PlayerInfo' > out/pi.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.world.entity.player.PlayerSkin' > out/ps.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.client.resources.SkinManager' > out/sm.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.client.player.AbstractClientPlayer' > out/acp.txt 2>&1 || true
-          javap -p -c -constants -cp "$M" 'net.minecraft.world.entity.player.PlayerSkin\$Patch' > out/psp.txt 2>&1 || true
-          javap -p -constants -cp "$M" net.minecraft.client.Options > out/opt.txt 2>&1 || true
-          javap -p -constants -cp "$M" net.minecraft.client.OptionInstance > out/optinst.txt 2>&1 || true
+          for c in net.minecraft.client.gui.screens.worldselection.WorldSelectionList net.minecraft.client.gui.screens.worldselection.SelectWorldScreen net.minecraft.client.gui.screens.multiplayer.ServerSelectionList net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen net.minecraft.client.gui.components.AbstractSelectionList net.minecraft.client.gui.components.ObjectSelectionList net.minecraft.client.gui.components.AbstractWidget net.minecraft.client.gui.components.AbstractScrollArea net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.layouts.HeaderAndFooterLayout; do
+            f=$(echo "$c" | sed 's/.*\.//')
+            javap -p -c -constants -cp "$M" "$c" > "out/$f.txt" 2>&1 || true
+            for i in $(unzip -l "$M" | grep -oE "$(echo $c | tr . /)\$[A-Za-z0-9_$]+\.class" | sed 's/\.class$//' | tr / . ); do
+              javap -p -c -constants -cp "$M" "$i" > "out/$(echo $i | sed 's/.*\.//; s/\$/_/g').txt" 2>&1 || true
+            done
+          done
           unzip -o -q "$M" 'assets/minecraft/shaders/core/glint*' 'assets/minecraft/shaders/core/item*' -d out/sh 2>/dev/null || true
           unzip -l "$M" | grep -E "glint" > out/glintfiles.txt || true
           for j in $(find ~/.gradle -name "*.jar" 2>/dev/null | head -400); do unzip -l "$j" 2>/dev/null | grep -E "enchanted_glint|witch_galaxy" | sed "s#^#$j #" >> out/glintfiles.txt; done
