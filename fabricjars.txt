@@ -1,0 +1,3 @@
+/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.141.3+1.21.11/50de67eb221f0b38216da8668b09ca311327040e/fabric-api-0.141.3+1.21.11.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.152.2+26.2/484396ad53550c267dfe577332e6a56a9cbe9612/fabric-api-0.152.2+26.2.jar
+.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-4abd26ae/0.141.3+1.21.11/fabric-api-4abd26ae-0.141.3+1.21.11.jar
