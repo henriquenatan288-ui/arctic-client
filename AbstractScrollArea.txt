@@ -1,0 +1,424 @@
+Compiled from "AbstractScrollArea.java"
+public abstract class net.minecraft.client.gui.components.AbstractScrollArea extends net.minecraft.client.gui.components.AbstractWidget {
+  public static final int SCROLLBAR_WIDTH = 6;
+
+  private static final int SCROLLBAR_MIN_HEIGHT = 32;
+
+  private static final net.minecraft.resources.Identifier SCROLLER_SPRITE;
+
+  private static final net.minecraft.resources.Identifier SCROLLER_BACKGROUND_SPRITE;
+
+  private final net.minecraft.client.gui.components.AbstractScrollArea$ScrollbarSettings scrollbarSettings;
+
+  private double scrollAmount;
+
+  private boolean scrolling;
+
+  public net.minecraft.client.gui.components.AbstractScrollArea(int, int, int, int, net.minecraft.network.chat.Component, net.minecraft.client.gui.components.AbstractScrollArea$ScrollbarSettings);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: iload_2
+         3: iload_3
+         4: iload         4
+         6: aload         5
+         8: invokespecial #32                 // Method net/minecraft/client/gui/components/AbstractWidget."<init>":(IIIILnet/minecraft/network/chat/Component;)V
+        11: aload_0
+        12: aload         6
+        14: putfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+        17: return
+
+  public boolean mouseScrolled(double, double, double, double);
+    Code:
+         0: aload_0
+         1: getfield      #46                 // Field visible:Z
+         4: ifne          9
+         7: iconst_0
+         8: ireturn
+         9: aload_0
+        10: aload_0
+        11: invokevirtual #49                 // Method scrollAmount:()D
+        14: dload         7
+        16: aload_0
+        17: invokevirtual #52                 // Method scrollRate:()D
+        20: dmul
+        21: dsub
+        22: invokevirtual #56                 // Method setScrollAmount:(D)V
+        25: iconst_1
+        26: ireturn
+
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+    Code:
+         0: aload_0
+         1: getfield      #63                 // Field scrolling:Z
+         4: ifeq          103
+         7: aload_1
+         8: invokevirtual #67                 // Method net/minecraft/client/input/MouseButtonEvent.y:()D
+        11: aload_0
+        12: invokevirtual #71                 // Method getY:()I
+        15: i2d
+        16: dcmpg
+        17: ifge          28
+        20: aload_0
+        21: dconst_0
+        22: invokevirtual #56                 // Method setScrollAmount:(D)V
+        25: goto          101
+        28: aload_1
+        29: invokevirtual #67                 // Method net/minecraft/client/input/MouseButtonEvent.y:()D
+        32: aload_0
+        33: invokevirtual #74                 // Method getBottom:()I
+        36: i2d
+        37: dcmpl
+        38: ifle          53
+        41: aload_0
+        42: aload_0
+        43: invokevirtual #77                 // Method maxScrollAmount:()I
+        46: i2d
+        47: invokevirtual #56                 // Method setScrollAmount:(D)V
+        50: goto          101
+        53: iconst_1
+        54: aload_0
+        55: invokevirtual #77                 // Method maxScrollAmount:()I
+        58: invokestatic  #83                 // Method java/lang/Math.max:(II)I
+        61: i2d
+        62: dstore        6
+        64: aload_0
+        65: invokevirtual #86                 // Method scrollerHeight:()I
+        68: istore        8
+        70: dconst_1
+        71: dload         6
+        73: aload_0
+        74: getfield      #88                 // Field height:I
+        77: iload         8
+        79: isub
+        80: i2d
+        81: ddiv
+        82: invokestatic  #91                 // Method java/lang/Math.max:(DD)D
+        85: dstore        9
+        87: aload_0
+        88: aload_0
+        89: invokevirtual #49                 // Method scrollAmount:()D
+        92: dload         4
+        94: dload         9
+        96: dmul
+        97: dadd
+        98: invokevirtual #56                 // Method setScrollAmount:(D)V
+       101: iconst_1
+       102: ireturn
+       103: aload_0
+       104: aload_1
+       105: dload_2
+       106: dload         4
+       108: invokespecial #93                 // Method net/minecraft/client/gui/components/AbstractWidget.mouseDragged:(Lnet/minecraft/client/input/MouseButtonEvent;DD)Z
+       111: ireturn
+
+  public void onRelease(net.minecraft.client.input.MouseButtonEvent);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: putfield      #63                 // Field scrolling:Z
+         5: return
+
+  public double scrollAmount();
+    Code:
+         0: aload_0
+         1: getfield      #100                // Field scrollAmount:D
+         4: dreturn
+
+  public void setScrollAmount(double);
+    Code:
+         0: aload_0
+         1: dload_1
+         2: dconst_0
+         3: aload_0
+         4: invokevirtual #77                 // Method maxScrollAmount:()I
+         7: i2d
+         8: invokestatic  #106                // Method net/minecraft/util/Mth.clamp:(DDD)D
+        11: putfield      #100                // Field scrollAmount:D
+        14: return
+
+  public boolean updateScrolling(net.minecraft.client.input.MouseButtonEvent);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: invokevirtual #112                // Method scrollable:()Z
+         5: ifeq          38
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #116                // Method net/minecraft/client/input/MouseButtonEvent.buttonInfo:()Lnet/minecraft/client/input/MouseButtonInfo;
+        13: invokevirtual #120                // Method isValidClickButton:(Lnet/minecraft/client/input/MouseButtonInfo;)Z
+        16: ifeq          38
+        19: aload_0
+        20: aload_1
+        21: invokevirtual #122                // Method net/minecraft/client/input/MouseButtonEvent.x:()D
+        24: aload_1
+        25: invokevirtual #67                 // Method net/minecraft/client/input/MouseButtonEvent.y:()D
+        28: invokevirtual #126                // Method isOverScrollbar:(DD)Z
+        31: ifeq          38
+        34: iconst_1
+        35: goto          39
+        38: iconst_0
+        39: putfield      #63                 // Field scrolling:Z
+        42: aload_0
+        43: getfield      #63                 // Field scrolling:Z
+        46: ireturn
+
+  protected boolean isOverScrollbar(double, double);
+    Code:
+         0: dload_1
+         1: aload_0
+         2: invokevirtual #129                // Method scrollBarX:()I
+         5: i2d
+         6: dcmpl
+         7: iflt          49
+        10: dload_1
+        11: aload_0
+        12: invokevirtual #129                // Method scrollBarX:()I
+        15: aload_0
+        16: invokevirtual #132                // Method scrollbarWidth:()I
+        19: iadd
+        20: i2d
+        21: dcmpg
+        22: ifgt          49
+        25: dload_3
+        26: aload_0
+        27: invokevirtual #71                 // Method getY:()I
+        30: i2d
+        31: dcmpl
+        32: iflt          49
+        35: dload_3
+        36: aload_0
+        37: invokevirtual #74                 // Method getBottom:()I
+        40: i2d
+        41: dcmpg
+        42: ifge          49
+        45: iconst_1
+        46: goto          50
+        49: iconst_0
+        50: ireturn
+
+  public void refreshScrollAmount();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #100                // Field scrollAmount:D
+         5: invokevirtual #56                 // Method setScrollAmount:(D)V
+         8: return
+
+  public int maxScrollAmount();
+    Code:
+         0: iconst_0
+         1: aload_0
+         2: invokevirtual #137                // Method contentHeight:()I
+         5: aload_0
+         6: getfield      #88                 // Field height:I
+         9: isub
+        10: invokestatic  #83                 // Method java/lang/Math.max:(II)I
+        13: ireturn
+
+  protected boolean scrollable();
+    Code:
+         0: aload_0
+         1: invokevirtual #77                 // Method maxScrollAmount:()I
+         4: ifle          11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public int scrollbarWidth();
+    Code:
+         0: aload_0
+         1: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+         4: invokevirtual #138                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.scrollbarWidth:()I
+         7: ireturn
+
+  protected int scrollerHeight();
+    Code:
+         0: aload_0
+         1: getfield      #88                 // Field height:I
+         4: aload_0
+         5: getfield      #88                 // Field height:I
+         8: imul
+         9: i2f
+        10: aload_0
+        11: invokevirtual #137                // Method contentHeight:()I
+        14: i2f
+        15: fdiv
+        16: f2i
+        17: bipush        32
+        19: aload_0
+        20: getfield      #88                 // Field height:I
+        23: bipush        8
+        25: isub
+        26: invokestatic  #141                // Method net/minecraft/util/Mth.clamp:(III)I
+        29: ireturn
+
+  protected int scrollBarX();
+    Code:
+         0: aload_0
+         1: invokevirtual #144                // Method getRight:()I
+         4: aload_0
+         5: invokevirtual #132                // Method scrollbarWidth:()I
+         8: isub
+         9: ireturn
+
+  public int scrollBarY();
+    Code:
+         0: aload_0
+         1: invokevirtual #77                 // Method maxScrollAmount:()I
+         4: ifne          14
+         7: aload_0
+         8: invokevirtual #71                 // Method getY:()I
+        11: goto          46
+        14: aload_0
+        15: invokevirtual #71                 // Method getY:()I
+        18: aload_0
+        19: getfield      #100                // Field scrollAmount:D
+        22: d2i
+        23: aload_0
+        24: getfield      #88                 // Field height:I
+        27: aload_0
+        28: invokevirtual #86                 // Method scrollerHeight:()I
+        31: isub
+        32: imul
+        33: aload_0
+        34: invokevirtual #77                 // Method maxScrollAmount:()I
+        37: idiv
+        38: aload_0
+        39: invokevirtual #71                 // Method getY:()I
+        42: iadd
+        43: invokestatic  #83                 // Method java/lang/Math.max:(II)I
+        46: ireturn
+
+  protected void extractScrollbar(net.minecraft.client.gui.GuiGraphicsExtractor, int, int);
+    Code:
+         0: aload_0
+         1: invokevirtual #129                // Method scrollBarX:()I
+         4: istore        4
+         6: aload_0
+         7: invokevirtual #86                 // Method scrollerHeight:()I
+        10: istore        5
+        12: aload_0
+        13: invokevirtual #152                // Method scrollBarY:()I
+        16: istore        6
+        18: aload_0
+        19: invokevirtual #112                // Method scrollable:()Z
+        22: ifne          107
+        25: aload_0
+        26: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+        29: invokevirtual #156                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.disabledScrollerSprite:()Lnet/minecraft/resources/Identifier;
+        32: ifnull        107
+        35: aload_1
+        36: getstatic     #162                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        39: aload_0
+        40: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+        43: invokevirtual #165                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.backgroundSprite:()Lnet/minecraft/resources/Identifier;
+        46: iload         4
+        48: aload_0
+        49: invokevirtual #71                 // Method getY:()I
+        52: aload_0
+        53: invokevirtual #132                // Method scrollbarWidth:()I
+        56: aload_0
+        57: invokevirtual #168                // Method getHeight:()I
+        60: invokevirtual #174                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V
+        63: aload_1
+        64: getstatic     #162                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+        67: aload_0
+        68: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+        71: invokevirtual #156                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.disabledScrollerSprite:()Lnet/minecraft/resources/Identifier;
+        74: iload         4
+        76: aload_0
+        77: invokevirtual #71                 // Method getY:()I
+        80: aload_0
+        81: invokevirtual #132                // Method scrollbarWidth:()I
+        84: iload         5
+        86: invokevirtual #174                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V
+        89: aload_0
+        90: iload_2
+        91: i2d
+        92: iload_3
+        93: i2d
+        94: invokevirtual #126                // Method isOverScrollbar:(DD)Z
+        97: ifeq          107
+       100: aload_1
+       101: getstatic     #180                // Field com/mojang/blaze3d/platform/cursor/CursorTypes.NOT_ALLOWED:Lcom/mojang/blaze3d/platform/cursor/CursorType;
+       104: invokevirtual #184                // Method net/minecraft/client/gui/GuiGraphicsExtractor.requestCursor:(Lcom/mojang/blaze3d/platform/cursor/CursorType;)V
+       107: aload_0
+       108: invokevirtual #112                // Method scrollable:()Z
+       111: ifeq          197
+       114: aload_1
+       115: getstatic     #162                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+       118: aload_0
+       119: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+       122: invokevirtual #165                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.backgroundSprite:()Lnet/minecraft/resources/Identifier;
+       125: iload         4
+       127: aload_0
+       128: invokevirtual #71                 // Method getY:()I
+       131: aload_0
+       132: invokevirtual #132                // Method scrollbarWidth:()I
+       135: aload_0
+       136: invokevirtual #168                // Method getHeight:()I
+       139: invokevirtual #174                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V
+       142: aload_1
+       143: getstatic     #162                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+       146: aload_0
+       147: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+       150: invokevirtual #187                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.scrollerSprite:()Lnet/minecraft/resources/Identifier;
+       153: iload         4
+       155: iload         6
+       157: aload_0
+       158: invokevirtual #132                // Method scrollbarWidth:()I
+       161: iload         5
+       163: invokevirtual #174                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blitSprite:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V
+       166: aload_0
+       167: iload_2
+       168: i2d
+       169: iload_3
+       170: i2d
+       171: invokevirtual #126                // Method isOverScrollbar:(DD)Z
+       174: ifeq          197
+       177: aload_1
+       178: aload_0
+       179: getfield      #63                 // Field scrolling:Z
+       182: ifeq          191
+       185: getstatic     #190                // Field com/mojang/blaze3d/platform/cursor/CursorTypes.RESIZE_NS:Lcom/mojang/blaze3d/platform/cursor/CursorType;
+       188: goto          194
+       191: getstatic     #193                // Field com/mojang/blaze3d/platform/cursor/CursorTypes.POINTING_HAND:Lcom/mojang/blaze3d/platform/cursor/CursorType;
+       194: invokevirtual #184                // Method net/minecraft/client/gui/GuiGraphicsExtractor.requestCursor:(Lcom/mojang/blaze3d/platform/cursor/CursorType;)V
+       197: return
+
+  protected abstract int contentHeight();
+
+  protected double scrollRate();
+    Code:
+         0: aload_0
+         1: getfield      #34                 // Field scrollbarSettings:Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
+         4: invokevirtual #200                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings.scrollRate:()I
+         7: i2d
+         8: dreturn
+
+  public static net.minecraft.client.gui.components.AbstractScrollArea$ScrollbarSettings defaultSettings(int);
+    Code:
+         0: new           #7                  // class net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings
+         3: dup
+         4: getstatic     #204                // Field SCROLLER_SPRITE:Lnet/minecraft/resources/Identifier;
+         7: aconst_null
+         8: getstatic     #206                // Field SCROLLER_BACKGROUND_SPRITE:Lnet/minecraft/resources/Identifier;
+        11: bipush        6
+        13: bipush        32
+        15: iload_0
+        16: iconst_1
+        17: invokespecial #209                // Method net/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings."<init>":(Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;Lnet/minecraft/resources/Identifier;IIIZ)V
+        20: areturn
+
+  static {};
+    Code:
+         0: ldc           #212                // String widget/scroller
+         2: invokestatic  #218                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         5: putstatic     #204                // Field SCROLLER_SPRITE:Lnet/minecraft/resources/Identifier;
+         8: ldc           #220                // String widget/scroller_background
+        10: invokestatic  #218                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        13: putstatic     #206                // Field SCROLLER_BACKGROUND_SPRITE:Lnet/minecraft/resources/Identifier;
+        16: return
+}

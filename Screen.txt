@@ -1,0 +1,1473 @@
+Compiled from "Screen.java"
+public abstract class net.minecraft.client.gui.screens.Screen extends net.minecraft.client.gui.components.events.AbstractContainerEventHandler implements net.minecraft.client.gui.components.Renderable {
+  private static final org.slf4j.Logger LOGGER;
+
+  private static final net.minecraft.network.chat.Component SCREEN_USAGE_NARRATION;
+
+  public static final net.minecraft.resources.Identifier MENU_BACKGROUND;
+
+  public static final net.minecraft.resources.Identifier HEADER_SEPARATOR;
+
+  public static final net.minecraft.resources.Identifier FOOTER_SEPARATOR;
+
+  private static final net.minecraft.resources.Identifier INWORLD_MENU_BACKGROUND;
+
+  public static final net.minecraft.resources.Identifier INWORLD_HEADER_SEPARATOR;
+
+  public static final net.minecraft.resources.Identifier INWORLD_FOOTER_SEPARATOR;
+
+  protected static final float FADE_IN_TIME = 2000.0f;
+
+  protected final net.minecraft.network.chat.Component title;
+
+  private final java.util.List<net.minecraft.client.gui.components.events.GuiEventListener> children;
+
+  private final java.util.List<net.minecraft.client.gui.narration.NarratableEntry> narratables;
+
+  protected final net.minecraft.client.Minecraft minecraft;
+
+  private boolean initialized;
+
+  public int width;
+
+  public int height;
+
+  private final java.util.List<net.minecraft.client.gui.components.Renderable> renderables;
+
+  protected final net.minecraft.client.gui.Font font;
+
+  private static final long NARRATE_SUPPRESS_AFTER_INIT_TIME;
+
+  private static final long NARRATE_DELAY_NARRATOR_ENABLED;
+
+  private static final long NARRATE_DELAY_MOUSE_MOVE = 750l;
+
+  private static final long NARRATE_DELAY_MOUSE_ACTION = 200l;
+
+  private static final long NARRATE_DELAY_KEYBOARD_ACTION = 200l;
+
+  private final net.minecraft.client.gui.narration.ScreenNarrationCollector narrationState;
+
+  private long narrationSuppressTime;
+
+  private long nextNarrationTime;
+
+  protected net.minecraft.client.gui.components.CycleButton<net.minecraft.client.NarratorStatus> narratorButton;
+
+  private net.minecraft.client.gui.narration.NarratableEntry lastNarratable;
+
+  protected final java.util.concurrent.Executor screenExecutor;
+
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component);
+    Code:
+         0: aload_0
+         1: invokestatic  #130                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         4: invokestatic  #130                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         7: getfield      #132                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+        10: aload_1
+        11: invokespecial #135                // Method "<init>":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;)V
+        14: return
+
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.client.Minecraft, net.minecraft.client.gui.Font, net.minecraft.network.chat.Component);
+    Code:
+         0: aload_0
+         1: invokespecial #140                // Method net/minecraft/client/gui/components/events/AbstractContainerEventHandler."<init>":()V
+         4: aload_0
+         5: invokestatic  #146                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+         8: putfield      #148                // Field children:Ljava/util/List;
+        11: aload_0
+        12: invokestatic  #146                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        15: putfield      #150                // Field narratables:Ljava/util/List;
+        18: aload_0
+        19: invokestatic  #146                // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+        22: putfield      #152                // Field renderables:Ljava/util/List;
+        25: aload_0
+        26: new           #154                // class net/minecraft/client/gui/narration/ScreenNarrationCollector
+        29: dup
+        30: invokespecial #155                // Method net/minecraft/client/gui/narration/ScreenNarrationCollector."<init>":()V
+        33: putfield      #157                // Field narrationState:Lnet/minecraft/client/gui/narration/ScreenNarrationCollector;
+        36: aload_0
+        37: ldc2_w        #158                // long -9223372036854775808l
+        40: putfield      #161                // Field narrationSuppressTime:J
+        43: aload_0
+        44: ldc2_w        #162                // long 9223372036854775807l
+        47: putfield      #165                // Field nextNarrationTime:J
+        50: aload_0
+        51: aload_1
+        52: putfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        55: aload_0
+        56: aload_2
+        57: putfield      #168                // Field font:Lnet/minecraft/client/gui/Font;
+        60: aload_0
+        61: aload_3
+        62: putfield      #170                // Field title:Lnet/minecraft/network/chat/Component;
+        65: aload_0
+        66: aload_0
+        67: aload_1
+        68: invokedynamic #188,  0            // InvokeDynamic #0:execute:(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Minecraft;)Ljava/util/concurrent/Executor;
+        73: putfield      #190                // Field screenExecutor:Ljava/util/concurrent/Executor;
+        76: return
+
+  public net.minecraft.network.chat.Component getTitle();
+    Code:
+         0: aload_0
+         1: getfield      #170                // Field title:Lnet/minecraft/network/chat/Component;
+         4: areturn
+
+  public net.minecraft.network.chat.Component getNarrationMessage();
+    Code:
+         0: aload_0
+         1: invokevirtual #195                // Method getTitle:()Lnet/minecraft/network/chat/Component;
+         4: areturn
+
+  public final void extractRenderStateWithTooltipAndSubtitles(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_1
+         1: invokevirtual #206                // Method net/minecraft/client/gui/GuiGraphicsExtractor.nextStratum:()V
+         4: aload_0
+         5: aload_1
+         6: iload_2
+         7: iload_3
+         8: fload         4
+        10: invokevirtual #209                // Method extractBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+        13: aload_1
+        14: invokevirtual #206                // Method net/minecraft/client/gui/GuiGraphicsExtractor.nextStratum:()V
+        17: aload_0
+        18: aload_1
+        19: iload_2
+        20: iload_3
+        21: fload         4
+        23: invokevirtual #212                // Method extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+        26: aload_1
+        27: iload_2
+        28: iload_3
+        29: fload         4
+        31: invokevirtual #216                // Method net/minecraft/client/gui/GuiGraphicsExtractor.extractDeferredElements:(IIF)V
+        34: return
+
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field renderables:Ljava/util/List;
+         4: invokeinterface #223,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore        5
+        11: aload         5
+        13: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          48
+        21: aload         5
+        23: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #6                  // class net/minecraft/client/gui/components/Renderable
+        31: astore        6
+        33: aload         6
+        35: aload_1
+        36: iload_2
+        37: iload_3
+        38: fload         4
+        40: invokeinterface #234,  5          // InterfaceMethod net/minecraft/client/gui/components/Renderable.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+        45: goto          11
+        48: return
+
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+    Code:
+         0: aload_1
+         1: invokevirtual #244                // Method net/minecraft/client/input/KeyEvent.isEscape:()Z
+         4: ifeq          20
+         7: aload_0
+         8: invokevirtual #247                // Method shouldCloseOnEsc:()Z
+        11: ifeq          20
+        14: aload_0
+        15: invokevirtual #250                // Method onClose:()V
+        18: iconst_1
+        19: ireturn
+        20: aload_0
+        21: aload_1
+        22: invokespecial #252                // Method net/minecraft/client/gui/components/events/AbstractContainerEventHandler.keyPressed:(Lnet/minecraft/client/input/KeyEvent;)Z
+        25: ifeq          30
+        28: iconst_1
+        29: ireturn
+        30: aload_1
+        31: invokevirtual #256                // Method net/minecraft/client/input/KeyEvent.key:()I
+        34: tableswitch   { // 258 to 265
+                     258: 120
+                     259: 139
+                     260: 139
+                     261: 139
+                     262: 90
+                     263: 80
+                     264: 110
+                     265: 100
+                 default: 139
+            }
+        80: aload_0
+        81: getstatic     #262                // Field net/minecraft/client/gui/navigation/ScreenDirection.LEFT:Lnet/minecraft/client/gui/navigation/ScreenDirection;
+        84: invokevirtual #266                // Method createArrowEvent:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation;
+        87: goto          140
+        90: aload_0
+        91: getstatic     #269                // Field net/minecraft/client/gui/navigation/ScreenDirection.RIGHT:Lnet/minecraft/client/gui/navigation/ScreenDirection;
+        94: invokevirtual #266                // Method createArrowEvent:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation;
+        97: goto          140
+       100: aload_0
+       101: getstatic     #272                // Field net/minecraft/client/gui/navigation/ScreenDirection.UP:Lnet/minecraft/client/gui/navigation/ScreenDirection;
+       104: invokevirtual #266                // Method createArrowEvent:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation;
+       107: goto          140
+       110: aload_0
+       111: getstatic     #275                // Field net/minecraft/client/gui/navigation/ScreenDirection.DOWN:Lnet/minecraft/client/gui/navigation/ScreenDirection;
+       114: invokevirtual #266                // Method createArrowEvent:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation;
+       117: goto          140
+       120: aload_0
+       121: aload_1
+       122: invokevirtual #278                // Method net/minecraft/client/input/KeyEvent.hasShiftDown:()Z
+       125: ifne          132
+       128: iconst_1
+       129: goto          133
+       132: iconst_0
+       133: invokevirtual #282                // Method createTabEvent:(Z)Lnet/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation;
+       136: goto          140
+       139: aconst_null
+       140: astore_2
+       141: aload_2
+       142: ifnull        181
+       145: aload_0
+       146: aload_2
+       147: invokespecial #288                // Method net/minecraft/client/gui/components/events/AbstractContainerEventHandler.nextFocusPath:(Lnet/minecraft/client/gui/navigation/FocusNavigationEvent;)Lnet/minecraft/client/gui/ComponentPath;
+       150: astore_3
+       151: aload_3
+       152: ifnonnull     172
+       155: aload_2
+       156: instanceof    #16                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation
+       159: ifeq          172
+       162: aload_0
+       163: invokevirtual #291                // Method clearFocus:()V
+       166: aload_0
+       167: aload_2
+       168: invokespecial #288                // Method net/minecraft/client/gui/components/events/AbstractContainerEventHandler.nextFocusPath:(Lnet/minecraft/client/gui/navigation/FocusNavigationEvent;)Lnet/minecraft/client/gui/ComponentPath;
+       171: astore_3
+       172: aload_3
+       173: ifnull        181
+       176: aload_0
+       177: aload_3
+       178: invokevirtual #297                // Method changeFocus:(Lnet/minecraft/client/gui/ComponentPath;)V
+       181: iconst_0
+       182: ireturn
+
+  private net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation createTabEvent(boolean);
+    Code:
+         0: new           #16                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation
+         3: dup
+         4: iload_1
+         5: invokespecial #306                // Method net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation."<init>":(Z)V
+         8: areturn
+
+  private net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation createArrowEvent(net.minecraft.client.gui.navigation.ScreenDirection);
+    Code:
+         0: new           #11                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation
+         3: dup
+         4: aload_1
+         5: invokespecial #310                // Method net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation."<init>":(Lnet/minecraft/client/gui/navigation/ScreenDirection;)V
+         8: areturn
+
+  protected void setInitialFocus();
+    Code:
+         0: aload_0
+         1: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: invokevirtual #315                // Method net/minecraft/client/Minecraft.getLastInputType:()Lnet/minecraft/client/InputType;
+         7: invokevirtual #320                // Method net/minecraft/client/InputType.isKeyboard:()Z
+        10: ifeq          37
+        13: new           #16                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation
+        16: dup
+        17: iconst_1
+        18: invokespecial #306                // Method net/minecraft/client/gui/navigation/FocusNavigationEvent$TabNavigation."<init>":(Z)V
+        21: astore_1
+        22: aload_0
+        23: aload_1
+        24: invokespecial #288                // Method net/minecraft/client/gui/components/events/AbstractContainerEventHandler.nextFocusPath:(Lnet/minecraft/client/gui/navigation/FocusNavigationEvent;)Lnet/minecraft/client/gui/ComponentPath;
+        27: astore_2
+        28: aload_2
+        29: ifnull        37
+        32: aload_0
+        33: aload_2
+        34: invokevirtual #297                // Method changeFocus:(Lnet/minecraft/client/gui/ComponentPath;)V
+        37: return
+
+  protected void setInitialFocus(net.minecraft.client.gui.components.events.GuiEventListener);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: new           #19                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$InitialFocus
+         5: dup
+         6: invokespecial #325                // Method net/minecraft/client/gui/navigation/FocusNavigationEvent$InitialFocus."<init>":()V
+         9: invokeinterface #328,  2          // InterfaceMethod net/minecraft/client/gui/components/events/GuiEventListener.nextFocusPath:(Lnet/minecraft/client/gui/navigation/FocusNavigationEvent;)Lnet/minecraft/client/gui/ComponentPath;
+        14: invokestatic  #332                // InterfaceMethod net/minecraft/client/gui/ComponentPath.path:(Lnet/minecraft/client/gui/components/events/ContainerEventHandler;Lnet/minecraft/client/gui/ComponentPath;)Lnet/minecraft/client/gui/ComponentPath;
+        17: astore_2
+        18: aload_2
+        19: ifnull        27
+        22: aload_0
+        23: aload_2
+        24: invokevirtual #297                // Method changeFocus:(Lnet/minecraft/client/gui/ComponentPath;)V
+        27: return
+
+  public void clearFocus();
+    Code:
+         0: aload_0
+         1: invokevirtual #337                // Method getCurrentFocusPath:()Lnet/minecraft/client/gui/ComponentPath;
+         4: astore_1
+         5: aload_1
+         6: ifnull        16
+         9: aload_1
+        10: iconst_0
+        11: invokeinterface #340,  2          // InterfaceMethod net/minecraft/client/gui/ComponentPath.applyFocus:(Z)V
+        16: return
+
+  protected void changeFocus(net.minecraft.client.gui.ComponentPath);
+    Code:
+         0: aload_0
+         1: invokevirtual #291                // Method clearFocus:()V
+         4: aload_1
+         5: iconst_1
+         6: invokeinterface #340,  2          // InterfaceMethod net/minecraft/client/gui/ComponentPath.applyFocus:(Z)V
+        11: return
+
+  public boolean shouldCloseOnEsc();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void onClose();
+    Code:
+         0: aload_0
+         1: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         7: aconst_null
+         8: invokevirtual #352                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        11: return
+
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry> T addRenderableWidget(T);
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field renderables:Ljava/util/List;
+         4: aload_1
+         5: checkcast     #6                  // class net/minecraft/client/gui/components/Renderable
+         8: invokeinterface #360,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        13: pop
+        14: aload_0
+        15: aload_1
+        16: invokevirtual #363                // Method addWidget:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+        19: areturn
+
+  protected <T extends net.minecraft.client.gui.components.Renderable> T addRenderableOnly(T);
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field renderables:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #360,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: aload_1
+        12: areturn
+
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.narration.NarratableEntry> T addWidget(T);
+    Code:
+         0: aload_0
+         1: getfield      #148                // Field children:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #360,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: aload_0
+        12: getfield      #150                // Field narratables:Ljava/util/List;
+        15: aload_1
+        16: checkcast     #63                 // class net/minecraft/client/gui/narration/NarratableEntry
+        19: invokeinterface #360,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        24: pop
+        25: aload_1
+        26: areturn
+
+  protected void removeWidget(net.minecraft.client.gui.components.events.GuiEventListener);
+    Code:
+         0: aload_1
+         1: instanceof    #6                  // class net/minecraft/client/gui/components/Renderable
+         4: ifeq          23
+         7: aload_1
+         8: checkcast     #6                  // class net/minecraft/client/gui/components/Renderable
+        11: astore_2
+        12: aload_0
+        13: getfield      #152                // Field renderables:Ljava/util/List;
+        16: aload_2
+        17: invokeinterface #372,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        22: pop
+        23: aload_1
+        24: instanceof    #63                 // class net/minecraft/client/gui/narration/NarratableEntry
+        27: ifeq          46
+        30: aload_1
+        31: checkcast     #63                 // class net/minecraft/client/gui/narration/NarratableEntry
+        34: astore_2
+        35: aload_0
+        36: getfield      #150                // Field narratables:Ljava/util/List;
+        39: aload_2
+        40: invokeinterface #372,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        45: pop
+        46: aload_0
+        47: invokevirtual #376                // Method getFocused:()Lnet/minecraft/client/gui/components/events/GuiEventListener;
+        50: aload_1
+        51: if_acmpne     58
+        54: aload_0
+        55: invokevirtual #291                // Method clearFocus:()V
+        58: aload_0
+        59: getfield      #148                // Field children:Ljava/util/List;
+        62: aload_1
+        63: invokeinterface #372,  2          // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+        68: pop
+        69: return
+
+  protected void clearWidgets();
+    Code:
+         0: aload_0
+         1: getfield      #152                // Field renderables:Ljava/util/List;
+         4: invokeinterface #381,  1          // InterfaceMethod java/util/List.clear:()V
+         9: aload_0
+        10: getfield      #148                // Field children:Ljava/util/List;
+        13: invokeinterface #381,  1          // InterfaceMethod java/util/List.clear:()V
+        18: aload_0
+        19: getfield      #150                // Field narratables:Ljava/util/List;
+        22: invokeinterface #381,  1          // InterfaceMethod java/util/List.clear:()V
+        27: return
+
+  public static java.util.List<net.minecraft.network.chat.Component> getTooltipFromItem(net.minecraft.client.Minecraft, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #389                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+         5: invokestatic  #393                // InterfaceMethod net/minecraft/world/item/Item$TooltipContext.of:(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/item/Item$TooltipContext;
+         8: aload_0
+         9: getfield      #397                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        12: aload_0
+        13: getfield      #401                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        16: getfield      #406                // Field net/minecraft/client/Options.advancedItemTooltips:Z
+        19: ifeq          28
+        22: getstatic     #410                // Field net/minecraft/world/item/TooltipFlag$Default.ADVANCED:Lnet/minecraft/world/item/TooltipFlag$Default;
+        25: goto          31
+        28: getstatic     #417                // Field net/minecraft/world/item/TooltipFlag$Default.NORMAL:Lnet/minecraft/world/item/TooltipFlag$Default;
+        31: invokevirtual #421                // Method net/minecraft/world/item/ItemStack.getTooltipLines:(Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/TooltipFlag;)Ljava/util/List;
+        34: areturn
+
+  protected void insertText(java.lang.String, boolean);
+    Code:
+         0: return
+
+  protected static void defaultHandleGameClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+    Code:
+         0: aload_1
+         1: getfield      #397                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+         4: ldc_w         #434                // String Player not available
+         7: invokestatic  #440                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        10: checkcast     #414                // class net/minecraft/client/player/LocalPlayer
+        13: astore_3
+        14: aload_0
+        15: dup
+        16: invokestatic  #443                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        19: pop
+        20: astore        4
+        22: iconst_0
+        23: istore        5
+        25: aload         4
+        27: iload         5
+        29: invokedynamic #453,  0            // InvokeDynamic #1:typeSwitch:(Lnet/minecraft/network/chat/ClickEvent;I)I
+        34: tableswitch   { // 0 to 2
+                       0: 60
+                       1: 88
+                       2: 111
+                 default: 164
+            }
+        60: aload         4
+        62: checkcast     #32                 // class net/minecraft/network/chat/ClickEvent$RunCommand
+        65: astore        6
+        67: aload         6
+        69: invokevirtual #457                // Method net/minecraft/network/chat/ClickEvent$RunCommand.command:()Ljava/lang/String;
+        72: astore        8
+        74: aload         8
+        76: astore        7
+        78: aload_3
+        79: aload         7
+        81: aload_2
+        82: invokestatic  #461                // Method clickCommandAction:(Lnet/minecraft/client/player/LocalPlayer;Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;)V
+        85: goto          170
+        88: aload         4
+        90: checkcast     #37                 // class net/minecraft/network/chat/ClickEvent$ShowDialog
+        93: astore        8
+        95: aload_3
+        96: getfield      #465                // Field net/minecraft/client/player/LocalPlayer.connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+        99: aload         8
+       101: invokevirtual #469                // Method net/minecraft/network/chat/ClickEvent$ShowDialog.dialog:()Lnet/minecraft/core/Holder;
+       104: aload_2
+       105: invokevirtual #475                // Method net/minecraft/client/multiplayer/ClientPacketListener.showDialog:(Lnet/minecraft/core/Holder;Lnet/minecraft/client/gui/screens/Screen;)V
+       108: goto          170
+       111: aload         4
+       113: checkcast     #40                 // class net/minecraft/network/chat/ClickEvent$Custom
+       116: astore        9
+       118: aload_3
+       119: getfield      #465                // Field net/minecraft/client/player/LocalPlayer.connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       122: new           #477                // class net/minecraft/network/protocol/common/ServerboundCustomClickActionPacket
+       125: dup
+       126: aload         9
+       128: invokevirtual #481                // Method net/minecraft/network/chat/ClickEvent$Custom.id:()Lnet/minecraft/resources/Identifier;
+       131: aload         9
+       133: invokevirtual #485                // Method net/minecraft/network/chat/ClickEvent$Custom.payload:()Ljava/util/Optional;
+       136: invokespecial #488                // Method net/minecraft/network/protocol/common/ServerboundCustomClickActionPacket."<init>":(Lnet/minecraft/resources/Identifier;Ljava/util/Optional;)V
+       139: invokevirtual #492                // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+       142: aload_1
+       143: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       146: invokevirtual #496                // Method net/minecraft/client/gui/Gui.screen:()Lnet/minecraft/client/gui/screens/Screen;
+       149: aload_2
+       150: if_acmpeq     170
+       153: aload_1
+       154: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       157: aload_2
+       158: invokevirtual #352                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+       161: goto          170
+       164: aload_0
+       165: aload_1
+       166: aload_2
+       167: invokestatic  #499                // Method defaultHandleClickEvent:(Lnet/minecraft/network/chat/ClickEvent;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V
+       170: goto          190
+       173: astore        4
+       175: new           #501                // class java/lang/MatchException
+       178: dup
+       179: aload         4
+       181: invokevirtual #504                // Method java/lang/Throwable.toString:()Ljava/lang/String;
+       184: aload         4
+       186: invokespecial #507                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       189: athrow
+       190: return
+      Exception table:
+         from    to  target type
+            69    72   173   Class java/lang/Throwable
+
+  protected static void defaultHandleClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+    Code:
+         0: aload_0
+         1: dup
+         2: invokestatic  #443                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         5: pop
+         6: astore        4
+         8: iconst_0
+         9: istore        5
+        11: aload         4
+        13: iload         5
+        15: invokedynamic #512,  0            // InvokeDynamic #2:typeSwitch:(Lnet/minecraft/network/chat/ClickEvent;I)I
+        20: tableswitch   { // 0 to 3
+                       0: 52
+                       1: 82
+                       2: 104
+                       3: 137
+                 default: 168
+            }
+        52: aload         4
+        54: checkcast     #43                 // class net/minecraft/network/chat/ClickEvent$OpenUrl
+        57: astore        6
+        59: aload         6
+        61: invokevirtual #516                // Method net/minecraft/network/chat/ClickEvent$OpenUrl.uri:()Ljava/net/URI;
+        64: astore        8
+        66: aload         8
+        68: astore        7
+        70: aload_1
+        71: aload_2
+        72: aload         7
+        74: invokestatic  #520                // Method clickUrlAction:(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;Ljava/net/URI;)Z
+        77: pop
+        78: iconst_0
+        79: goto          181
+        82: aload         4
+        84: checkcast     #46                 // class net/minecraft/network/chat/ClickEvent$OpenFile
+        87: astore        8
+        89: invokestatic  #524                // Method net/minecraft/util/Util.getPlatform:()Lnet/minecraft/util/Util$OS;
+        92: aload         8
+        94: invokevirtual #528                // Method net/minecraft/network/chat/ClickEvent$OpenFile.file:()Ljava/io/File;
+        97: invokevirtual #532                // Method net/minecraft/util/Util$OS.openFile:(Ljava/io/File;)V
+       100: iconst_1
+       101: goto          181
+       104: aload         4
+       106: checkcast     #54                 // class net/minecraft/network/chat/ClickEvent$SuggestCommand
+       109: astore        9
+       111: aload         9
+       113: invokevirtual #533                // Method net/minecraft/network/chat/ClickEvent$SuggestCommand.command:()Ljava/lang/String;
+       116: astore        11
+       118: aload         11
+       120: astore        10
+       122: aload_2
+       123: ifnull        133
+       126: aload_2
+       127: aload         10
+       129: iconst_1
+       130: invokevirtual #535                // Method insertText:(Ljava/lang/String;Z)V
+       133: iconst_1
+       134: goto          181
+       137: aload         4
+       139: checkcast     #57                 // class net/minecraft/network/chat/ClickEvent$CopyToClipboard
+       142: astore        11
+       144: aload         11
+       146: invokevirtual #540                // Method net/minecraft/network/chat/ClickEvent$CopyToClipboard.value:()Ljava/lang/String;
+       149: astore        13
+       151: aload         13
+       153: astore        12
+       155: aload_1
+       156: getfield      #544                // Field net/minecraft/client/Minecraft.keyboardHandler:Lnet/minecraft/client/KeyboardHandler;
+       159: aload         12
+       161: invokevirtual #550                // Method net/minecraft/client/KeyboardHandler.setClipboard:(Ljava/lang/String;)V
+       164: iconst_1
+       165: goto          181
+       168: getstatic     #552                // Field LOGGER:Lorg/slf4j/Logger;
+       171: ldc_w         #554                // String Don\'t know how to handle {}
+       174: aload_0
+       175: invokeinterface #560,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+       180: iconst_1
+       181: istore_3
+       182: iload_3
+       183: ifeq          225
+       186: aload_1
+       187: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       190: invokevirtual #496                // Method net/minecraft/client/gui/Gui.screen:()Lnet/minecraft/client/gui/screens/Screen;
+       193: aload_2
+       194: if_acmpeq     225
+       197: aload_1
+       198: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       201: aload_2
+       202: invokevirtual #352                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+       205: goto          225
+       208: astore        4
+       210: new           #501                // class java/lang/MatchException
+       213: dup
+       214: aload         4
+       216: invokevirtual #504                // Method java/lang/Throwable.toString:()Ljava/lang/String;
+       219: aload         4
+       221: invokespecial #507                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       224: athrow
+       225: return
+      Exception table:
+         from    to  target type
+            61    64   208   Class java/lang/Throwable
+           113   116   208   Class java/lang/Throwable
+           146   149   208   Class java/lang/Throwable
+
+  protected static boolean clickUrlAction(net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen, java.net.URI);
+    Code:
+         0: aload_0
+         1: getfield      #401                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+         4: invokevirtual #567                // Method net/minecraft/client/Options.chatLinks:()Lnet/minecraft/client/OptionInstance;
+         7: invokevirtual #572                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        10: checkcast     #574                // class java/lang/Boolean
+        13: invokevirtual #577                // Method java/lang/Boolean.booleanValue:()Z
+        16: ifne          21
+        19: iconst_0
+        20: ireturn
+        21: aload_0
+        22: getfield      #401                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        25: invokevirtual #580                // Method net/minecraft/client/Options.chatLinksPrompt:()Lnet/minecraft/client/OptionInstance;
+        28: invokevirtual #572                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        31: checkcast     #574                // class java/lang/Boolean
+        34: invokevirtual #577                // Method java/lang/Boolean.booleanValue:()Z
+        37: ifeq          70
+        40: aload_0
+        41: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        44: new           #582                // class net/minecraft/client/gui/screens/ConfirmLinkScreen
+        47: dup
+        48: aload_2
+        49: aload_0
+        50: aload_1
+        51: invokedynamic #592,  0            // InvokeDynamic #3:accept:(Ljava/net/URI;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
+        56: aload_2
+        57: invokevirtual #595                // Method java/net/URI.toString:()Ljava/lang/String;
+        60: iconst_0
+        61: invokespecial #598                // Method net/minecraft/client/gui/screens/ConfirmLinkScreen."<init>":(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Ljava/lang/String;Z)V
+        64: invokevirtual #352                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        67: goto          77
+        70: invokestatic  #524                // Method net/minecraft/util/Util.getPlatform:()Lnet/minecraft/util/Util$OS;
+        73: aload_2
+        74: invokevirtual #602                // Method net/minecraft/util/Util$OS.openUri:(Ljava/net/URI;)V
+        77: iconst_1
+        78: ireturn
+
+  protected static void clickCommandAction(net.minecraft.client.player.LocalPlayer, java.lang.String, net.minecraft.client.gui.screens.Screen);
+    Code:
+         0: aload_0
+         1: getfield      #465                // Field net/minecraft/client/player/LocalPlayer.connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+         4: aload_1
+         5: invokestatic  #609                // Method net/minecraft/commands/Commands.trimOptionalPrefix:(Ljava/lang/String;)Ljava/lang/String;
+         8: aload_2
+         9: invokevirtual #613                // Method net/minecraft/client/multiplayer/ClientPacketListener.sendUnattendedCommand:(Ljava/lang/String;Lnet/minecraft/client/gui/screens/Screen;)V
+        12: return
+
+  public final void init(int, int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #617                // Field width:I
+         5: aload_0
+         6: iload_2
+         7: putfield      #619                // Field height:I
+        10: aload_0
+        11: getfield      #621                // Field initialized:Z
+        14: ifne          28
+        17: aload_0
+        18: invokevirtual #623                // Method init:()V
+        21: aload_0
+        22: invokevirtual #625                // Method setInitialFocus:()V
+        25: goto          32
+        28: aload_0
+        29: invokevirtual #628                // Method repositionElements:()V
+        32: aload_0
+        33: iconst_1
+        34: putfield      #621                // Field initialized:Z
+        37: aload_0
+        38: iconst_0
+        39: invokevirtual #631                // Method triggerImmediateNarration:(Z)V
+        42: aload_0
+        43: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        46: invokevirtual #315                // Method net/minecraft/client/Minecraft.getLastInputType:()Lnet/minecraft/client/InputType;
+        49: invokevirtual #320                // Method net/minecraft/client/InputType.isKeyboard:()Z
+        52: ifeq          65
+        55: aload_0
+        56: ldc2_w        #162                // long 9223372036854775807l
+        59: invokevirtual #635                // Method setNarrationSuppressTime:(J)V
+        62: goto          72
+        65: aload_0
+        66: getstatic     #637                // Field NARRATE_SUPPRESS_AFTER_INIT_TIME:J
+        69: invokevirtual #640                // Method suppressNarration:(J)V
+        72: return
+
+  protected void rebuildWidgets();
+    Code:
+         0: aload_0
+         1: invokevirtual #643                // Method clearWidgets:()V
+         4: aload_0
+         5: invokevirtual #291                // Method clearFocus:()V
+         8: aload_0
+         9: invokevirtual #623                // Method init:()V
+        12: aload_0
+        13: invokevirtual #625                // Method setInitialFocus:()V
+        16: return
+
+  protected void fadeWidgets(float);
+    Code:
+         0: aload_0
+         1: invokevirtual #649                // Method children:()Ljava/util/List;
+         4: invokeinterface #223,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_2
+        10: aload_2
+        11: invokeinterface #229,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          51
+        19: aload_2
+        20: invokeinterface #233,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #327                // class net/minecraft/client/gui/components/events/GuiEventListener
+        28: astore_3
+        29: aload_3
+        30: instanceof    #651                // class net/minecraft/client/gui/components/AbstractWidget
+        33: ifeq          48
+        36: aload_3
+        37: checkcast     #651                // class net/minecraft/client/gui/components/AbstractWidget
+        40: astore        4
+        42: aload         4
+        44: fload_1
+        45: invokevirtual #654                // Method net/minecraft/client/gui/components/AbstractWidget.setAlpha:(F)V
+        48: goto          10
+        51: return
+
+  public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children();
+    Code:
+         0: aload_0
+         1: getfield      #148                // Field children:Ljava/util/List;
+         4: areturn
+
+  protected void init();
+    Code:
+         0: return
+
+  public void tick();
+    Code:
+         0: return
+
+  public void removed();
+    Code:
+         0: return
+
+  public void added();
+    Code:
+         0: return
+
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: invokevirtual #663                // Method isInGameUi:()Z
+         4: ifeq          15
+         7: aload_0
+         8: aload_1
+         9: invokevirtual #667                // Method extractTransparentBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        12: goto          42
+        15: aload_0
+        16: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        19: getfield      #389                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        22: ifnonnull     32
+        25: aload_0
+        26: aload_1
+        27: fload         4
+        29: invokevirtual #671                // Method extractPanorama:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V
+        32: aload_0
+        33: aload_1
+        34: invokevirtual #674                // Method extractBlurredBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        37: aload_0
+        38: aload_1
+        39: invokevirtual #677                // Method extractMenuBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        42: aload_0
+        43: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        46: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        49: getfield      #681                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        52: invokevirtual #686                // Method net/minecraft/client/gui/Hud.extractDeferredSubtitles:()V
+        55: return
+
+  protected void extractBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+    Code:
+         0: aload_0
+         1: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #401                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+         7: invokevirtual #689                // Method net/minecraft/client/Options.getMenuBackgroundBlurriness:()I
+        10: i2f
+        11: fstore_2
+        12: fload_2
+        13: fconst_1
+        14: fcmpl
+        15: iflt          22
+        18: aload_1
+        19: invokevirtual #692                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blurBeforeThisStratum:()V
+        22: return
+
+  protected void extractPanorama(net.minecraft.client.gui.GuiGraphicsExtractor, float);
+    Code:
+         0: aload_0
+         1: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #697                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+         7: invokevirtual #703                // Method net/minecraft/client/renderer/GameRenderer.panorama:()Lnet/minecraft/client/renderer/Panorama;
+        10: aload_1
+        11: aload_0
+        12: getfield      #617                // Field width:I
+        15: aload_0
+        16: getfield      #619                // Field height:I
+        19: invokevirtual #708                // Method net/minecraft/client/renderer/Panorama.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V
+        22: return
+
+  protected void extractMenuBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_0
+         3: iconst_0
+         4: aload_0
+         5: getfield      #617                // Field width:I
+         8: aload_0
+         9: getfield      #619                // Field height:I
+        12: invokevirtual #711                // Method extractMenuBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIII)V
+        15: return
+
+  protected void extractMenuBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, int, int);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         5: getfield      #389                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+         8: ifnonnull     17
+        11: getstatic     #715                // Field MENU_BACKGROUND:Lnet/minecraft/resources/Identifier;
+        14: goto          20
+        17: getstatic     #717                // Field INWORLD_MENU_BACKGROUND:Lnet/minecraft/resources/Identifier;
+        20: iload_2
+        21: iload_3
+        22: fconst_0
+        23: fconst_0
+        24: iload         4
+        26: iload         5
+        28: invokestatic  #723                // Method extractMenuBackgroundTexture:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIFFII)V
+        31: return
+
+  public static void extractMenuBackgroundTexture(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.resources.Identifier, int, int, float, float, int, int);
+    Code:
+         0: bipush        32
+         2: istore        8
+         4: aload_0
+         5: getstatic     #732                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+         8: aload_1
+         9: iload_2
+        10: iload_3
+        11: fload         4
+        13: fload         5
+        15: iload         6
+        17: iload         7
+        19: bipush        32
+        21: bipush        32
+        23: invokevirtual #736                // Method net/minecraft/client/gui/GuiGraphicsExtractor.blit:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V
+        26: return
+
+  public void extractTransparentBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: iconst_0
+         3: aload_0
+         4: getfield      #617                // Field width:I
+         7: aload_0
+         8: getfield      #619                // Field height:I
+        11: ldc_w         #738                // int -1072689136
+        14: ldc_w         #739                // int -804253680
+        17: invokevirtual #743                // Method net/minecraft/client/gui/GuiGraphicsExtractor.fillGradient:(IIIIII)V
+        20: return
+
+  public boolean isPauseScreen();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public boolean isInGameUi();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public boolean isAllowedInPortal();
+    Code:
+         0: aload_0
+         1: invokevirtual #747                // Method isPauseScreen:()Z
+         4: ireturn
+
+  protected void repositionElements();
+    Code:
+         0: aload_0
+         1: invokevirtual #749                // Method rebuildWidgets:()V
+         4: return
+
+  public void resize(int, int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #617                // Field width:I
+         5: aload_0
+         6: iload_2
+         7: putfield      #619                // Field height:I
+        10: aload_0
+        11: invokevirtual #628                // Method repositionElements:()V
+        14: return
+
+  public void fillCrashDetails(net.minecraft.CrashReport);
+    Code:
+         0: aload_1
+         1: ldc_w         #755                // String Affected screen
+         4: iconst_1
+         5: invokevirtual #761                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;I)Lnet/minecraft/CrashReportCategory;
+         8: astore_2
+         9: aload_2
+        10: ldc_w         #763                // String Screen name
+        13: aload_0
+        14: invokedynamic #773,  0            // InvokeDynamic #4:call:(Lnet/minecraft/client/gui/screens/Screen;)Lnet/minecraft/CrashReportDetail;
+        19: invokevirtual #779                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Lnet/minecraft/CrashReportDetail;)Lnet/minecraft/CrashReportCategory;
+        22: pop
+        23: return
+
+  protected boolean isValidCharacterForName(java.lang.String, int, int);
+    Code:
+         0: aload_1
+         1: bipush        58
+         3: invokevirtual #791                // Method java/lang/String.indexOf:(I)I
+         6: istore        4
+         8: aload_1
+         9: bipush        47
+        11: invokevirtual #791                // Method java/lang/String.indexOf:(I)I
+        14: istore        5
+        16: iload_2
+        17: bipush        58
+        19: if_icmpne     46
+        22: iload         5
+        24: iconst_m1
+        25: if_icmpeq     34
+        28: iload_3
+        29: iload         5
+        31: if_icmpgt     44
+        34: iload         4
+        36: iconst_m1
+        37: if_icmpne     44
+        40: iconst_1
+        41: goto          45
+        44: iconst_0
+        45: ireturn
+        46: iload_2
+        47: bipush        47
+        49: if_icmpne     64
+        52: iload_3
+        53: iload         4
+        55: if_icmple     62
+        58: iconst_1
+        59: goto          63
+        62: iconst_0
+        63: ireturn
+        64: iload_2
+        65: bipush        95
+        67: if_icmpeq     106
+        70: iload_2
+        71: bipush        45
+        73: if_icmpeq     106
+        76: iload_2
+        77: bipush        97
+        79: if_icmplt     88
+        82: iload_2
+        83: bipush        122
+        85: if_icmple     106
+        88: iload_2
+        89: bipush        48
+        91: if_icmplt     100
+        94: iload_2
+        95: bipush        57
+        97: if_icmple     106
+       100: iload_2
+       101: bipush        46
+       103: if_icmpne     110
+       106: iconst_1
+       107: goto          111
+       110: iconst_0
+       111: ireturn
+
+  public boolean isMouseOver(double, double);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void onFilesDrop(java.util.List<java.nio.file.Path>);
+    Code:
+         0: return
+
+  private void scheduleNarration(long, boolean);
+    Code:
+         0: aload_0
+         1: invokestatic  #809                // Method net/minecraft/util/Util.getMillis:()J
+         4: lload_1
+         5: ladd
+         6: putfield      #165                // Field nextNarrationTime:J
+         9: iload_3
+        10: ifeq          20
+        13: aload_0
+        14: ldc2_w        #158                // long -9223372036854775808l
+        17: putfield      #161                // Field narrationSuppressTime:J
+        20: return
+
+  private void suppressNarration(long);
+    Code:
+         0: aload_0
+         1: invokestatic  #809                // Method net/minecraft/util/Util.getMillis:()J
+         4: lload_1
+         5: ladd
+         6: invokevirtual #635                // Method setNarrationSuppressTime:(J)V
+         9: return
+
+  private void setNarrationSuppressTime(long);
+    Code:
+         0: aload_0
+         1: lload_1
+         2: putfield      #161                // Field narrationSuppressTime:J
+         5: return
+
+  public void afterMouseMove();
+    Code:
+         0: aload_0
+         1: ldc2_w        #105                // long 750l
+         4: iconst_0
+         5: invokevirtual #813                // Method scheduleNarration:(JZ)V
+         8: return
+
+  public void afterMouseAction();
+    Code:
+         0: aload_0
+         1: ldc2_w        #108                // long 200l
+         4: iconst_1
+         5: invokevirtual #813                // Method scheduleNarration:(JZ)V
+         8: return
+
+  public void afterKeyboardAction();
+    Code:
+         0: aload_0
+         1: ldc2_w        #108                // long 200l
+         4: iconst_1
+         5: invokevirtual #813                // Method scheduleNarration:(JZ)V
+         8: return
+
+  private boolean shouldRunNarration();
+    Code:
+         0: getstatic     #821                // Field net/minecraft/SharedConstants.DEBUG_UI_NARRATION:Z
+         3: ifne          19
+         6: aload_0
+         7: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        10: invokevirtual #825                // Method net/minecraft/client/Minecraft.getNarrator:()Lnet/minecraft/client/GameNarrator;
+        13: invokevirtual #830                // Method net/minecraft/client/GameNarrator.isActive:()Z
+        16: ifeq          23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public void handleDelayedNarration();
+    Code:
+         0: aload_0
+         1: invokevirtual #833                // Method shouldRunNarration:()Z
+         4: ifeq          41
+         7: invokestatic  #809                // Method net/minecraft/util/Util.getMillis:()J
+        10: lstore_1
+        11: lload_1
+        12: aload_0
+        13: getfield      #165                // Field nextNarrationTime:J
+        16: lcmp
+        17: ifle          41
+        20: lload_1
+        21: aload_0
+        22: getfield      #161                // Field narrationSuppressTime:J
+        25: lcmp
+        26: ifle          41
+        29: aload_0
+        30: iconst_1
+        31: invokevirtual #836                // Method runNarration:(Z)V
+        34: aload_0
+        35: ldc2_w        #162                // long 9223372036854775807l
+        38: putfield      #165                // Field nextNarrationTime:J
+        41: return
+
+  public void triggerImmediateNarration(boolean);
+    Code:
+         0: aload_0
+         1: invokevirtual #833                // Method shouldRunNarration:()Z
+         4: ifeq          12
+         7: aload_0
+         8: iload_1
+         9: invokevirtual #836                // Method runNarration:(Z)V
+        12: return
+
+  private void runNarration(boolean);
+    Code:
+         0: aload_0
+         1: getfield      #157                // Field narrationState:Lnet/minecraft/client/gui/narration/ScreenNarrationCollector;
+         4: aload_0
+         5: invokedynamic #849,  0            // InvokeDynamic #5:accept:(Lnet/minecraft/client/gui/screens/Screen;)Ljava/util/function/Consumer;
+        10: invokevirtual #853                // Method net/minecraft/client/gui/narration/ScreenNarrationCollector.update:(Ljava/util/function/Consumer;)V
+        13: aload_0
+        14: getfield      #157                // Field narrationState:Lnet/minecraft/client/gui/narration/ScreenNarrationCollector;
+        17: iload_1
+        18: ifne          25
+        21: iconst_1
+        22: goto          26
+        25: iconst_0
+        26: invokevirtual #857                // Method net/minecraft/client/gui/narration/ScreenNarrationCollector.collectNarrationText:(Z)Ljava/lang/String;
+        29: astore_2
+        30: aload_2
+        31: invokevirtual #860                // Method java/lang/String.isEmpty:()Z
+        34: ifne          48
+        37: aload_0
+        38: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        41: invokevirtual #825                // Method net/minecraft/client/Minecraft.getNarrator:()Lnet/minecraft/client/GameNarrator;
+        44: aload_2
+        45: invokevirtual #863                // Method net/minecraft/client/GameNarrator.saySystemNow:(Ljava/lang/String;)V
+        48: return
+
+  protected boolean shouldNarrateNavigation();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  protected void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput);
+    Code:
+         0: aload_1
+         1: getstatic     #872                // Field net/minecraft/client/gui/narration/NarratedElementType.TITLE:Lnet/minecraft/client/gui/narration/NarratedElementType;
+         4: aload_0
+         5: invokevirtual #874                // Method getNarrationMessage:()Lnet/minecraft/network/chat/Component;
+         8: invokeinterface #879,  3          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.add:(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V
+        13: aload_0
+        14: aload_1
+        15: invokevirtual #882                // Method updateNarratedWidget:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;)V
+        18: return
+
+  protected void updateNarratedWidget(net.minecraft.client.gui.narration.NarrationElementOutput);
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field narratables:Ljava/util/List;
+         4: invokeinterface #887,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+         9: invokedynamic #898,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+        14: invokeinterface #904,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        19: invokedynamic #913,  0            // InvokeDynamic #7:test:()Ljava/util/function/Predicate;
+        24: invokeinterface #917,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        29: invokedynamic #931,  0            // InvokeDynamic #8:applyAsInt:()Ljava/util/function/ToIntFunction;
+        34: invokestatic  #937                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+        37: invokeinterface #941,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+        42: invokeinterface #944,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+        47: astore_2
+        48: aload_2
+        49: aload_0
+        50: getfield      #946                // Field lastNarratable:Lnet/minecraft/client/gui/narration/NarratableEntry;
+        53: invokestatic  #950                // Method findNarratableWidget:(Ljava/util/List;Lnet/minecraft/client/gui/narration/NarratableEntry;)Lnet/minecraft/client/gui/screens/Screen$NarratableSearchResult;
+        56: astore_3
+        57: aload_3
+        58: ifnull        173
+        61: aload_3
+        62: getfield      #954                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.priority:Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+        65: invokevirtual #957                // Method net/minecraft/client/gui/narration/NarratableEntry$NarrationPriority.isTerminal:()Z
+        68: ifeq          79
+        71: aload_0
+        72: aload_3
+        73: getfield      #960                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.entry:Lnet/minecraft/client/gui/narration/NarratableEntry;
+        76: putfield      #946                // Field lastNarratable:Lnet/minecraft/client/gui/narration/NarratableEntry;
+        79: aload_2
+        80: invokeinterface #962,  1          // InterfaceMethod java/util/List.size:()I
+        85: iconst_1
+        86: if_icmple     155
+        89: aload_1
+        90: getstatic     #965                // Field net/minecraft/client/gui/narration/NarratedElementType.POSITION:Lnet/minecraft/client/gui/narration/NarratedElementType;
+        93: ldc_w         #967                // String narrator.position.screen
+        96: iconst_2
+        97: anewarray     #969                // class java/lang/Object
+       100: dup
+       101: iconst_0
+       102: aload_3
+       103: getfield      #972                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.index:I
+       106: iconst_1
+       107: iadd
+       108: invokestatic  #978                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       111: aastore
+       112: dup
+       113: iconst_1
+       114: aload_2
+       115: invokeinterface #962,  1          // InterfaceMethod java/util/List.size:()I
+       120: invokestatic  #978                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       123: aastore
+       124: invokestatic  #984                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+       127: invokeinterface #879,  3          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.add:(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V
+       132: aload_3
+       133: getfield      #954                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.priority:Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+       136: getstatic     #987                // Field net/minecraft/client/gui/narration/NarratableEntry$NarrationPriority.FOCUSED:Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+       139: if_acmpne     155
+       142: aload_1
+       143: getstatic     #990                // Field net/minecraft/client/gui/narration/NarratedElementType.USAGE:Lnet/minecraft/client/gui/narration/NarratedElementType;
+       146: aload_0
+       147: invokevirtual #993                // Method getUsageNarration:()Lnet/minecraft/network/chat/Component;
+       150: invokeinterface #879,  3          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.add:(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V
+       155: aload_3
+       156: getfield      #960                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.entry:Lnet/minecraft/client/gui/narration/NarratableEntry;
+       159: aload_1
+       160: invokeinterface #997,  1          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.nest:()Lnet/minecraft/client/gui/narration/NarrationElementOutput;
+       165: invokeinterface #1000,  2         // InterfaceMethod net/minecraft/client/gui/narration/NarratableEntry.updateNarration:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;)V
+       170: goto          192
+       173: aload_0
+       174: invokevirtual #1002               // Method shouldNarrateNavigation:()Z
+       177: ifeq          192
+       180: aload_1
+       181: getstatic     #990                // Field net/minecraft/client/gui/narration/NarratedElementType.USAGE:Lnet/minecraft/client/gui/narration/NarratedElementType;
+       184: getstatic     #1004               // Field SCREEN_USAGE_NARRATION:Lnet/minecraft/network/chat/Component;
+       187: invokeinterface #879,  3          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.add:(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V
+       192: return
+
+  protected net.minecraft.network.chat.Component getUsageNarration();
+    Code:
+         0: ldc_w         #1010               // String narration.component_list.usage
+         3: invokestatic  #1013               // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         6: areturn
+
+  public static net.minecraft.client.gui.screens.Screen$NarratableSearchResult findNarratableWidget(java.util.List<? extends net.minecraft.client.gui.narration.NarratableEntry>, net.minecraft.client.gui.narration.NarratableEntry);
+    Code:
+         0: aconst_null
+         1: astore_2
+         2: aconst_null
+         3: astore_3
+         4: iconst_0
+         5: istore        4
+         7: aload_0
+         8: invokeinterface #962,  1          // InterfaceMethod java/util/List.size:()I
+        13: istore        5
+        15: iload         4
+        17: iload         5
+        19: if_icmpge     131
+        22: aload_0
+        23: iload         4
+        25: invokeinterface #1018,  2         // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        30: checkcast     #63                 // class net/minecraft/client/gui/narration/NarratableEntry
+        33: astore        6
+        35: aload         6
+        37: invokeinterface #1022,  1         // InterfaceMethod net/minecraft/client/gui/narration/NarratableEntry.narrationPriority:()Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+        42: astore        7
+        44: aload         7
+        46: invokevirtual #957                // Method net/minecraft/client/gui/narration/NarratableEntry$NarrationPriority.isTerminal:()Z
+        49: ifeq          89
+        52: aload         6
+        54: aload_1
+        55: if_acmpne     75
+        58: new           #9                  // class net/minecraft/client/gui/screens/Screen$NarratableSearchResult
+        61: dup
+        62: aload         6
+        64: iload         4
+        66: aload         7
+        68: invokespecial #1025               // Method net/minecraft/client/gui/screens/Screen$NarratableSearchResult."<init>":(Lnet/minecraft/client/gui/narration/NarratableEntry;ILnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;)V
+        71: astore_3
+        72: goto          125
+        75: new           #9                  // class net/minecraft/client/gui/screens/Screen$NarratableSearchResult
+        78: dup
+        79: aload         6
+        81: iload         4
+        83: aload         7
+        85: invokespecial #1025               // Method net/minecraft/client/gui/screens/Screen$NarratableSearchResult."<init>":(Lnet/minecraft/client/gui/narration/NarratableEntry;ILnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;)V
+        88: areturn
+        89: aload         7
+        91: aload_2
+        92: ifnull        102
+        95: aload_2
+        96: getfield      #954                // Field net/minecraft/client/gui/screens/Screen$NarratableSearchResult.priority:Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+        99: goto          105
+       102: getstatic     #1028               // Field net/minecraft/client/gui/narration/NarratableEntry$NarrationPriority.NONE:Lnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;
+       105: invokevirtual #1032               // Method net/minecraft/client/gui/narration/NarratableEntry$NarrationPriority.compareTo:(Ljava/lang/Enum;)I
+       108: ifle          125
+       111: new           #9                  // class net/minecraft/client/gui/screens/Screen$NarratableSearchResult
+       114: dup
+       115: aload         6
+       117: iload         4
+       119: aload         7
+       121: invokespecial #1025               // Method net/minecraft/client/gui/screens/Screen$NarratableSearchResult."<init>":(Lnet/minecraft/client/gui/narration/NarratableEntry;ILnet/minecraft/client/gui/narration/NarratableEntry$NarrationPriority;)V
+       124: astore_2
+       125: iinc          4, 1
+       128: goto          15
+       131: aload_2
+       132: ifnull        139
+       135: aload_2
+       136: goto          140
+       139: aload_3
+       140: areturn
+
+  public void updateNarratorStatus(boolean);
+    Code:
+         0: iload_1
+         1: ifeq          12
+         4: aload_0
+         5: getstatic     #1040               // Field NARRATE_DELAY_NARRATOR_ENABLED:J
+         8: iconst_0
+         9: invokevirtual #813                // Method scheduleNarration:(JZ)V
+        12: aload_0
+        13: getfield      #1042               // Field narratorButton:Lnet/minecraft/client/gui/components/CycleButton;
+        16: ifnull        42
+        19: aload_0
+        20: getfield      #1042               // Field narratorButton:Lnet/minecraft/client/gui/components/CycleButton;
+        23: aload_0
+        24: getfield      #167                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        27: getfield      #401                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        30: invokevirtual #1045               // Method net/minecraft/client/Options.narrator:()Lnet/minecraft/client/OptionInstance;
+        33: invokevirtual #572                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        36: checkcast     #1047               // class net/minecraft/client/NarratorStatus
+        39: invokevirtual #1052               // Method net/minecraft/client/gui/components/CycleButton.setValue:(Ljava/lang/Object;)V
+        42: return
+
+  public net.minecraft.client.gui.Font getFont();
+    Code:
+         0: aload_0
+         1: getfield      #168                // Field font:Lnet/minecraft/client/gui/Font;
+         4: areturn
+
+  public boolean showsActiveEffects();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public boolean canInterruptWithAnotherScreen();
+    Code:
+         0: aload_0
+         1: invokevirtual #247                // Method shouldCloseOnEsc:()Z
+         4: ireturn
+
+  public net.minecraft.client.gui.navigation.ScreenRectangle getRectangle();
+    Code:
+         0: new           #1060               // class net/minecraft/client/gui/navigation/ScreenRectangle
+         3: dup
+         4: iconst_0
+         5: iconst_0
+         6: aload_0
+         7: getfield      #617                // Field width:I
+        10: aload_0
+        11: getfield      #619                // Field height:I
+        14: invokespecial #1063               // Method net/minecraft/client/gui/navigation/ScreenRectangle."<init>":(IIII)V
+        17: areturn
+
+  public net.minecraft.sounds.Music getBackgroundMusic();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  private static java.util.stream.Stream lambda$updateNarratedWidget$0(net.minecraft.client.gui.narration.NarratableEntry);
+    Code:
+         0: aload_0
+         1: invokeinterface #1069,  1         // InterfaceMethod net/minecraft/client/gui/narration/NarratableEntry.getNarratables:()Ljava/util/Collection;
+         6: invokeinterface #1072,  1         // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+        11: areturn
+
+  private java.lang.String lambda$fillCrashDetails$0() throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: invokevirtual #1078               // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: invokevirtual #1083               // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+         7: areturn
+
+  private static void lambda$clickUrlAction$0(java.net.URI, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen, boolean);
+    Code:
+         0: iload_3
+         1: ifeq          11
+         4: invokestatic  #524                // Method net/minecraft/util/Util.getPlatform:()Lnet/minecraft/util/Util$OS;
+         7: aload_0
+         8: invokevirtual #602                // Method net/minecraft/util/Util$OS.openUri:(Ljava/net/URI;)V
+        11: aload_1
+        12: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        15: aload_2
+        16: invokevirtual #352                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        19: return
+
+  private void lambda$new$0(net.minecraft.client.Minecraft, java.lang.Runnable);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: aload_1
+         3: aload_2
+         4: invokedynamic #1092,  0           // InvokeDynamic #9:run:(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Minecraft;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+         9: invokevirtual #1094               // Method net/minecraft/client/Minecraft.execute:(Ljava/lang/Runnable;)V
+        12: return
+
+  private void lambda$new$1(net.minecraft.client.Minecraft, java.lang.Runnable);
+    Code:
+         0: aload_1
+         1: getfield      #346                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         4: invokevirtual #496                // Method net/minecraft/client/gui/Gui.screen:()Lnet/minecraft/client/gui/screens/Screen;
+         7: aload_0
+         8: if_acmpne     17
+        11: aload_2
+        12: invokeinterface #1100,  1         // InterfaceMethod java/lang/Runnable.run:()V
+        17: return
+
+  static {};
+    Code:
+         0: invokestatic  #1107               // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+         3: putstatic     #552                // Field LOGGER:Lorg/slf4j/Logger;
+         6: ldc_w         #1109               // String narrator.screen.usage
+         9: invokestatic  #1013               // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        12: putstatic     #1004               // Field SCREEN_USAGE_NARRATION:Lnet/minecraft/network/chat/Component;
+        15: ldc_w         #1111               // String textures/gui/menu_background.png
+        18: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        21: putstatic     #715                // Field MENU_BACKGROUND:Lnet/minecraft/resources/Identifier;
+        24: ldc_w         #1117               // String textures/gui/header_separator.png
+        27: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        30: putstatic     #1119               // Field HEADER_SEPARATOR:Lnet/minecraft/resources/Identifier;
+        33: ldc_w         #1121               // String textures/gui/footer_separator.png
+        36: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        39: putstatic     #1123               // Field FOOTER_SEPARATOR:Lnet/minecraft/resources/Identifier;
+        42: ldc_w         #1125               // String textures/gui/inworld_menu_background.png
+        45: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        48: putstatic     #717                // Field INWORLD_MENU_BACKGROUND:Lnet/minecraft/resources/Identifier;
+        51: ldc_w         #1127               // String textures/gui/inworld_header_separator.png
+        54: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        57: putstatic     #1129               // Field INWORLD_HEADER_SEPARATOR:Lnet/minecraft/resources/Identifier;
+        60: ldc_w         #1131               // String textures/gui/inworld_footer_separator.png
+        63: invokestatic  #1115               // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        66: putstatic     #1133               // Field INWORLD_FOOTER_SEPARATOR:Lnet/minecraft/resources/Identifier;
+        69: getstatic     #1139               // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+        72: ldc2_w        #1140               // long 2l
+        75: invokevirtual #1145               // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+        78: putstatic     #637                // Field NARRATE_SUPPRESS_AFTER_INIT_TIME:J
+        81: getstatic     #637                // Field NARRATE_SUPPRESS_AFTER_INIT_TIME:J
+        84: putstatic     #1040               // Field NARRATE_DELAY_NARRATOR_ENABLED:J
+        87: return
+}

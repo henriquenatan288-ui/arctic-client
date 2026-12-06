@@ -1,0 +1,592 @@
+Compiled from "SelectWorldScreen.java"
+public class net.minecraft.client.gui.screens.worldselection.SelectWorldScreen extends net.minecraft.client.gui.screens.Screen {
+  private static final org.slf4j.Logger LOGGER;
+
+  public static final net.minecraft.world.level.levelgen.WorldOptions TEST_OPTIONS;
+
+  protected final net.minecraft.client.gui.screens.Screen lastScreen;
+
+  private final net.minecraft.client.gui.layouts.HeaderAndFooterLayout layout;
+
+  private net.minecraft.client.gui.components.Button deleteButton;
+
+  private net.minecraft.client.gui.components.Button playWorldButton;
+
+  private net.minecraft.client.gui.components.Button editButton;
+
+  private net.minecraft.client.gui.components.Button recreateButton;
+
+  protected net.minecraft.client.gui.components.EditBox searchBox;
+
+  private net.minecraft.client.gui.screens.worldselection.WorldSelectionList list;
+
+  public net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(net.minecraft.client.gui.screens.Screen);
+    Code:
+         0: aload_0
+         1: ldc           #65                 // String selectWorld.title
+         3: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         6: invokespecial #74                 // Method net/minecraft/client/gui/screens/Screen."<init>":(Lnet/minecraft/network/chat/Component;)V
+         9: aload_0
+        10: new           #76                 // class net/minecraft/client/gui/layouts/HeaderAndFooterLayout
+        13: dup
+        14: aload_0
+        15: bipush        8
+        17: invokestatic  #82                 // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        20: getfield      #86                 // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+        23: invokestatic  #92                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        26: pop
+        27: bipush        9
+        29: iadd
+        30: bipush        8
+        32: iadd
+        33: bipush        20
+        35: iadd
+        36: iconst_4
+        37: iadd
+        38: bipush        60
+        40: invokespecial #95                 // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout."<init>":(Lnet/minecraft/client/gui/screens/Screen;II)V
+        43: putfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        46: aload_0
+        47: aload_1
+        48: putfield      #99                 // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        51: return
+
+  protected void init();
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+         4: invokestatic  #109                // Method net/minecraft/client/gui/layouts/LinearLayout.vertical:()Lnet/minecraft/client/gui/layouts/LinearLayout;
+         7: iconst_4
+         8: invokevirtual #113                // Method net/minecraft/client/gui/layouts/LinearLayout.spacing:(I)Lnet/minecraft/client/gui/layouts/LinearLayout;
+        11: invokevirtual #117                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addToHeader:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        14: checkcast     #105                // class net/minecraft/client/gui/layouts/LinearLayout
+        17: astore_1
+        18: aload_1
+        19: invokevirtual #121                // Method net/minecraft/client/gui/layouts/LinearLayout.defaultCellSetting:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+        22: invokeinterface #126,  1          // InterfaceMethod net/minecraft/client/gui/layouts/LayoutSettings.alignHorizontallyCenter:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+        27: pop
+        28: aload_1
+        29: new           #128                // class net/minecraft/client/gui/components/StringWidget
+        32: dup
+        33: aload_0
+        34: getfield      #132                // Field title:Lnet/minecraft/network/chat/Component;
+        37: aload_0
+        38: getfield      #133                // Field font:Lnet/minecraft/client/gui/Font;
+        41: invokespecial #136                // Method net/minecraft/client/gui/components/StringWidget."<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V
+        44: invokevirtual #139                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        47: pop
+        48: aload_1
+        49: invokestatic  #142                // Method net/minecraft/client/gui/layouts/LinearLayout.horizontal:()Lnet/minecraft/client/gui/layouts/LinearLayout;
+        52: iconst_4
+        53: invokevirtual #113                // Method net/minecraft/client/gui/layouts/LinearLayout.spacing:(I)Lnet/minecraft/client/gui/layouts/LinearLayout;
+        56: invokevirtual #139                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        59: checkcast     #105                // class net/minecraft/client/gui/layouts/LinearLayout
+        62: astore_2
+        63: getstatic     #148                // Field net/minecraft/SharedConstants.DEBUG_WORLD_RECREATE:Z
+        66: ifeq          78
+        69: aload_2
+        70: aload_0
+        71: invokevirtual #152                // Method createDebugWorldRecreateButton:()Lnet/minecraft/client/gui/components/Button;
+        74: invokevirtual #139                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        77: pop
+        78: aload_0
+        79: aload_2
+        80: new           #154                // class net/minecraft/client/gui/components/EditBox
+        83: dup
+        84: aload_0
+        85: getfield      #133                // Field font:Lnet/minecraft/client/gui/Font;
+        88: aload_0
+        89: getfield      #158                // Field width:I
+        92: iconst_2
+        93: idiv
+        94: bipush        100
+        96: isub
+        97: bipush        22
+        99: sipush        200
+       102: bipush        20
+       104: aload_0
+       105: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+       108: ldc           #162                // String selectWorld.search
+       110: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       113: invokespecial #165                // Method net/minecraft/client/gui/components/EditBox."<init>":(Lnet/minecraft/client/gui/Font;IIIILnet/minecraft/client/gui/components/EditBox;Lnet/minecraft/network/chat/Component;)V
+       116: invokevirtual #139                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       119: checkcast     #154                // class net/minecraft/client/gui/components/EditBox
+       122: putfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+       125: aload_0
+       126: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+       129: aload_0
+       130: invokedynamic #184,  0            // InvokeDynamic #0:accept:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;)Ljava/util/function/Consumer;
+       135: invokevirtual #188                // Method net/minecraft/client/gui/components/EditBox.setResponder:(Ljava/util/function/Consumer;)V
+       138: aload_0
+       139: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+       142: ldc           #190                // String gui.selectWorld.search
+       144: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       147: getstatic     #194                // Field net/minecraft/client/gui/components/EditBox.SEARCH_HINT_STYLE:Lnet/minecraft/network/chat/Style;
+       150: invokevirtual #200                // Method net/minecraft/network/chat/MutableComponent.setStyle:(Lnet/minecraft/network/chat/Style;)Lnet/minecraft/network/chat/MutableComponent;
+       153: invokevirtual #203                // Method net/minecraft/client/gui/components/EditBox.setHint:(Lnet/minecraft/network/chat/Component;)V
+       156: invokedynamic #212,  0            // InvokeDynamic #1:accept:()Ljava/util/function/Consumer;
+       161: astore_3
+       162: aload_0
+       163: aload_0
+       164: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       167: new           #7                  // class net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder
+       170: dup
+       171: aload_0
+       172: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       175: aload_0
+       176: invokespecial #219                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder."<init>":(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V
+       179: aload_0
+       180: getfield      #158                // Field width:I
+       183: invokevirtual #222                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.width:(I)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       186: aload_0
+       187: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       190: invokevirtual #226                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.getContentHeight:()I
+       193: invokevirtual #229                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.height:(I)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       196: aload_0
+       197: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+       200: invokevirtual #233                // Method net/minecraft/client/gui/components/EditBox.getValue:()Ljava/lang/String;
+       203: invokevirtual #237                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.filter:(Ljava/lang/String;)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       206: aload_0
+       207: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+       210: invokevirtual #243                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.oldList:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       213: aload_0
+       214: invokedynamic #250,  0            // InvokeDynamic #2:accept:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;)Ljava/util/function/Consumer;
+       219: invokevirtual #254                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.onEntrySelect:(Ljava/util/function/Consumer;)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       222: aload_3
+       223: invokevirtual #257                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.onEntryInteract:(Ljava/util/function/Consumer;)Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder;
+       226: invokevirtual #261                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Builder.build:()Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+       229: invokevirtual #264                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addToContents:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       232: checkcast     #9                  // class net/minecraft/client/gui/screens/worldselection/WorldSelectionList
+       235: putfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+       238: aload_0
+       239: aload_3
+       240: aload_0
+       241: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+       244: invokevirtual #268                // Method createFooterButtons:(Ljava/util/function/Consumer;Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)V
+       247: aload_0
+       248: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       251: aload_0
+       252: astore        4
+       254: aload         4
+       256: invokedynamic #276,  0            // InvokeDynamic #3:accept:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;)Ljava/util/function/Consumer;
+       261: invokevirtual #279                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.visitWidgets:(Ljava/util/function/Consumer;)V
+       264: aload_0
+       265: invokevirtual #282                // Method repositionElements:()V
+       268: aload_0
+       269: aconst_null
+       270: invokevirtual #247                // Method updateButtonStatus:(Lnet/minecraft/world/level/storage/LevelSummary;)V
+       273: return
+
+  private void createFooterButtons(java.util.function.Consumer<net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry>, net.minecraft.client.gui.screens.worldselection.WorldSelectionList);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+         4: new           #14                 // class net/minecraft/client/gui/layouts/GridLayout
+         7: dup
+         8: invokespecial #290                // Method net/minecraft/client/gui/layouts/GridLayout."<init>":()V
+        11: bipush        8
+        13: invokevirtual #294                // Method net/minecraft/client/gui/layouts/GridLayout.columnSpacing:(I)Lnet/minecraft/client/gui/layouts/GridLayout;
+        16: iconst_4
+        17: invokevirtual #297                // Method net/minecraft/client/gui/layouts/GridLayout.rowSpacing:(I)Lnet/minecraft/client/gui/layouts/GridLayout;
+        20: invokevirtual #300                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addToFooter:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        23: checkcast     #14                 // class net/minecraft/client/gui/layouts/GridLayout
+        26: astore_3
+        27: aload_3
+        28: invokevirtual #301                // Method net/minecraft/client/gui/layouts/GridLayout.defaultCellSetting:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+        31: invokeinterface #126,  1          // InterfaceMethod net/minecraft/client/gui/layouts/LayoutSettings.alignHorizontallyCenter:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+        36: pop
+        37: aload_3
+        38: iconst_4
+        39: invokevirtual #305                // Method net/minecraft/client/gui/layouts/GridLayout.createRowHelper:(I)Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;
+        42: astore        4
+        44: aload_0
+        45: aload         4
+        47: getstatic     #310                // Field net/minecraft/world/level/storage/LevelSummary.PLAY_WORLD:Lnet/minecraft/network/chat/Component;
+        50: aload_2
+        51: aload_1
+        52: invokedynamic #321,  0            // InvokeDynamic #4:onPress:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;Ljava/util/function/Consumer;)Lnet/minecraft/client/gui/components/Button$OnPress;
+        57: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+        60: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+        63: iconst_2
+        64: invokevirtual #330                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;I)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        67: checkcast     #19                 // class net/minecraft/client/gui/components/Button
+        70: putfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+        73: aload         4
+        75: ldc_w         #334                // String selectWorld.create
+        78: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        81: aload_0
+        82: aload_2
+        83: invokedynamic #342,  0            // InvokeDynamic #5:onPress:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Lnet/minecraft/client/gui/components/Button$OnPress;
+        88: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+        91: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+        94: iconst_2
+        95: invokevirtual #330                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;I)Lnet/minecraft/client/gui/layouts/LayoutElement;
+        98: pop
+        99: aload_0
+       100: aload         4
+       102: ldc_w         #344                // String selectWorld.edit
+       105: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       108: aload_2
+       109: invokedynamic #351,  0            // InvokeDynamic #6:onPress:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       114: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       117: bipush        71
+       119: invokevirtual #354                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       122: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       125: invokevirtual #355                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       128: checkcast     #19                 // class net/minecraft/client/gui/components/Button
+       131: putfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+       134: aload_0
+       135: aload         4
+       137: ldc_w         #359                // String selectWorld.delete
+       140: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       143: aload_2
+       144: invokedynamic #364,  0            // InvokeDynamic #7:onPress:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       149: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       152: bipush        71
+       154: invokevirtual #354                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       157: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       160: invokevirtual #355                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       163: checkcast     #19                 // class net/minecraft/client/gui/components/Button
+       166: putfield      #366                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+       169: aload_0
+       170: aload         4
+       172: ldc_w         #368                // String selectWorld.recreate
+       175: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       178: aload_2
+       179: invokedynamic #373,  0            // InvokeDynamic #8:onPress:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       184: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       187: bipush        71
+       189: invokevirtual #354                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       192: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       195: invokevirtual #355                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       198: checkcast     #19                 // class net/minecraft/client/gui/components/Button
+       201: putfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+       204: aload         4
+       206: getstatic     #380                // Field net/minecraft/network/chat/CommonComponents.GUI_BACK:Lnet/minecraft/network/chat/Component;
+       209: aload_0
+       210: invokedynamic #387,  0            // InvokeDynamic #9:onPress:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       215: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       218: bipush        71
+       220: invokevirtual #354                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       223: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       226: invokevirtual #355                // Method net/minecraft/client/gui/layouts/GridLayout$RowHelper.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       229: pop
+       230: return
+
+  private net.minecraft.client.gui.components.Button createDebugWorldRecreateButton();
+    Code:
+         0: ldc_w         #393                // String DEBUG recreate
+         3: invokestatic  #396                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         6: aload_0
+         7: invokedynamic #401,  0            // InvokeDynamic #10:onPress:(Lnet/minecraft/client/gui/screens/worldselection/SelectWorldScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+        12: invokestatic  #325                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+        15: bipush        72
+        17: invokevirtual #354                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+        20: invokevirtual #327                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+        23: areturn
+
+  protected void repositionElements();
+    Code:
+         0: aload_0
+         1: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+         4: ifnull        22
+         7: aload_0
+         8: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+        11: aload_0
+        12: getfield      #158                // Field width:I
+        15: aload_0
+        16: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        19: invokevirtual #405                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.updateSize:(ILnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;)V
+        22: aload_0
+        23: getfield      #97                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        26: invokevirtual #408                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.arrangeElements:()V
+        29: return
+
+  protected void setInitialFocus();
+    Code:
+         0: aload_0
+         1: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+         4: ifnull        15
+         7: aload_0
+         8: aload_0
+         9: getfield      #160                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+        12: invokevirtual #412                // Method setInitialFocus:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+        15: return
+
+  public void onClose();
+    Code:
+         0: aload_0
+         1: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #417                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         7: aload_0
+         8: getfield      #99                 // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        11: invokevirtual #422                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        14: return
+
+  public void updateButtonStatus(net.minecraft.world.level.storage.LevelSummary);
+    Code:
+         0: aload_0
+         1: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+         4: ifnull        28
+         7: aload_0
+         8: getfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+        11: ifnull        28
+        14: aload_0
+        15: getfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+        18: ifnull        28
+        21: aload_0
+        22: getfield      #366                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+        25: ifnonnull     29
+        28: return
+        29: aload_1
+        30: ifnonnull     78
+        33: aload_0
+        34: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+        37: getstatic     #310                // Field net/minecraft/world/level/storage/LevelSummary.PLAY_WORLD:Lnet/minecraft/network/chat/Component;
+        40: invokevirtual #426                // Method net/minecraft/client/gui/components/Button.setMessage:(Lnet/minecraft/network/chat/Component;)V
+        43: aload_0
+        44: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+        47: iconst_0
+        48: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+        51: aload_0
+        52: getfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+        55: iconst_0
+        56: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+        59: aload_0
+        60: getfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+        63: iconst_0
+        64: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+        67: aload_0
+        68: getfield      #366                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+        71: iconst_0
+        72: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+        75: goto          215
+        78: aload_0
+        79: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+        82: aload_1
+        83: invokevirtual #433                // Method net/minecraft/world/level/storage/LevelSummary.primaryActionMessage:()Lnet/minecraft/network/chat/Component;
+        86: invokevirtual #426                // Method net/minecraft/client/gui/components/Button.setMessage:(Lnet/minecraft/network/chat/Component;)V
+        89: aload_0
+        90: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+        93: aload_1
+        94: invokevirtual #437                // Method net/minecraft/world/level/storage/LevelSummary.primaryActionActive:()Z
+        97: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+       100: aload_0
+       101: getfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+       104: aload_1
+       105: invokevirtual #440                // Method net/minecraft/world/level/storage/LevelSummary.canEdit:()Z
+       108: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+       111: aload_0
+       112: getfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+       115: aload_1
+       116: invokevirtual #443                // Method net/minecraft/world/level/storage/LevelSummary.canRecreate:()Z
+       119: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+       122: aload_0
+       123: getfield      #366                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+       126: aload_1
+       127: invokevirtual #446                // Method net/minecraft/world/level/storage/LevelSummary.canDelete:()Z
+       130: putfield      #429                // Field net/minecraft/client/gui/components/Button.active:Z
+       133: aload_1
+       134: invokevirtual #449                // Method net/minecraft/world/level/storage/LevelSummary.requiresFileFixing:()Z
+       137: ifeq          191
+       140: aload_0
+       141: getfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+       144: ldc_w         #451                // String selectWorld.requiresFileFixingTooltip.edit
+       147: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       150: invokestatic  #457                // Method net/minecraft/client/gui/components/Tooltip.create:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;
+       153: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       156: aload_0
+       157: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+       160: ldc_w         #463                // String selectWorld.requiresFileFixingTooltip.play
+       163: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       166: invokestatic  #457                // Method net/minecraft/client/gui/components/Tooltip.create:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;
+       169: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       172: aload_0
+       173: getfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+       176: ldc_w         #465                // String selectWorld.requiresFileFixingTooltip.recreate
+       179: invokestatic  #71                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       182: invokestatic  #457                // Method net/minecraft/client/gui/components/Tooltip.create:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;
+       185: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       188: goto          215
+       191: aload_0
+       192: getfield      #357                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+       195: aconst_null
+       196: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       199: aload_0
+       200: getfield      #332                // Field playWorldButton:Lnet/minecraft/client/gui/components/Button;
+       203: aconst_null
+       204: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       207: aload_0
+       208: getfield      #375                // Field recreateButton:Lnet/minecraft/client/gui/components/Button;
+       211: aconst_null
+       212: invokevirtual #461                // Method net/minecraft/client/gui/components/Button.setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+       215: return
+
+  public void removed();
+    Code:
+         0: aload_0
+         1: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+         4: ifnull        24
+         7: aload_0
+         8: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+        11: invokevirtual #471                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.children:()Ljava/util/List;
+        14: invokedynamic #478,  0            // InvokeDynamic #11:accept:()Ljava/util/function/Consumer;
+        19: invokeinterface #483,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        24: return
+
+  private void lambda$createDebugWorldRecreateButton$0(net.minecraft.client.gui.components.Button);
+    Code:
+         0: ldc_w         #487                // String DEBUG world
+         3: astore_2
+         4: aload_0
+         5: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+         8: ifnull        74
+        11: aload_0
+        12: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+        15: invokevirtual #471                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.children:()Ljava/util/List;
+        18: invokeinterface #490,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        23: ifne          74
+        26: aload_0
+        27: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+        30: invokevirtual #471                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.children:()Ljava/util/List;
+        33: invokeinterface #494,  1          // InterfaceMethod java/util/List.getFirst:()Ljava/lang/Object;
+        38: checkcast     #24                 // class net/minecraft/client/gui/screens/worldselection/WorldSelectionList$Entry
+        41: astore_3
+        42: aload_3
+        43: instanceof    #27                 // class net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry
+        46: ifeq          74
+        49: aload_3
+        50: checkcast     #27                 // class net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry
+        53: astore        4
+        55: aload         4
+        57: invokevirtual #497                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry.getLevelName:()Ljava/lang/String;
+        60: ldc_w         #487                // String DEBUG world
+        63: invokevirtual #503                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        66: ifeq          74
+        69: aload         4
+        71: invokevirtual #506                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry.doDeleteWorld:()V
+        74: new           #32                 // class net/minecraft/world/level/LevelSettings
+        77: dup
+        78: ldc_w         #487                // String DEBUG world
+        81: getstatic     #512                // Field net/minecraft/world/level/GameType.SPECTATOR:Lnet/minecraft/world/level/GameType;
+        84: getstatic     #516                // Field net/minecraft/world/level/LevelSettings$DifficultySettings.DEFAULT:Lnet/minecraft/world/level/LevelSettings$DifficultySettings;
+        87: iconst_1
+        88: getstatic     #521                // Field net/minecraft/world/level/WorldDataConfiguration.DEFAULT:Lnet/minecraft/world/level/WorldDataConfiguration;
+        91: invokespecial #524                // Method net/minecraft/world/level/LevelSettings."<init>":(Ljava/lang/String;Lnet/minecraft/world/level/GameType;Lnet/minecraft/world/level/LevelSettings$DifficultySettings;ZLnet/minecraft/world/level/WorldDataConfiguration;)V
+        94: astore_3
+        95: aload_0
+        96: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        99: invokevirtual #528                // Method net/minecraft/client/Minecraft.getLevelSource:()Lnet/minecraft/world/level/storage/LevelStorageSource;
+       102: invokevirtual #534                // Method net/minecraft/world/level/storage/LevelStorageSource.getBaseDir:()Ljava/nio/file/Path;
+       105: ldc_w         #487                // String DEBUG world
+       108: ldc_w         #536                // String
+       111: invokestatic  #542                // Method net/minecraft/util/FileUtil.findAvailableName:(Ljava/nio/file/Path;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       114: astore        4
+       116: aload_0
+       117: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       120: invokevirtual #546                // Method net/minecraft/client/Minecraft.createWorldOpenFlows:()Lnet/minecraft/client/gui/screens/worldselection/WorldOpenFlows;
+       123: aload         4
+       125: aload_3
+       126: getstatic     #548                // Field TEST_OPTIONS:Lnet/minecraft/world/level/levelgen/WorldOptions;
+       129: invokedynamic #561,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+       134: aload_0
+       135: invokevirtual #567                // Method net/minecraft/client/gui/screens/worldselection/WorldOpenFlows.createFreshLevel:(Ljava/lang/String;Lnet/minecraft/world/level/LevelSettings;Lnet/minecraft/world/level/levelgen/WorldOptions;Ljava/util/function/Function;Lnet/minecraft/client/gui/screens/Screen;)V
+       138: goto          154
+       141: astore_2
+       142: getstatic     #569                // Field LOGGER:Lorg/slf4j/Logger;
+       145: ldc_w         #571                // String Failed to recreate the debug world
+       148: aload_2
+       149: invokeinterface #577,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       154: return
+      Exception table:
+         from    to  target type
+             0   138   141   Class java/io/IOException
+
+  private void lambda$createFooterButtons$5(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #417                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         7: aload_0
+         8: getfield      #99                 // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        11: invokevirtual #422                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        14: return
+
+  private static void lambda$createFooterButtons$4(net.minecraft.client.gui.screens.worldselection.WorldSelectionList, net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #593                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.getSelectedOpt:()Ljava/util/Optional;
+         4: invokedynamic #598,  0            // InvokeDynamic #13:accept:()Ljava/util/function/Consumer;
+         9: invokevirtual #603                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        12: return
+
+  private static void lambda$createFooterButtons$3(net.minecraft.client.gui.screens.worldselection.WorldSelectionList, net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #593                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.getSelectedOpt:()Ljava/util/Optional;
+         4: invokedynamic #608,  0            // InvokeDynamic #14:accept:()Ljava/util/function/Consumer;
+         9: invokevirtual #603                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        12: return
+
+  private static void lambda$createFooterButtons$2(net.minecraft.client.gui.screens.worldselection.WorldSelectionList, net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #593                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.getSelectedOpt:()Ljava/util/Optional;
+         4: invokedynamic #613,  0            // InvokeDynamic #15:accept:()Ljava/util/function/Consumer;
+         9: invokevirtual #603                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        12: return
+
+  private void lambda$createFooterButtons$1(net.minecraft.client.gui.screens.worldselection.WorldSelectionList, net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: getfield      #216                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: aload_1
+         5: dup
+         6: invokestatic  #92                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: pop
+        10: invokedynamic #622,  0            // InvokeDynamic #16:run:(Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;)Ljava/lang/Runnable;
+        15: invokestatic  #628                // Method net/minecraft/client/gui/screens/worldselection/CreateWorldScreen.openFresh:(Lnet/minecraft/client/Minecraft;Ljava/lang/Runnable;)V
+        18: return
+
+  private static void lambda$createFooterButtons$0(net.minecraft.client.gui.screens.worldselection.WorldSelectionList, java.util.function.Consumer, net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #593                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.getSelectedOpt:()Ljava/util/Optional;
+         4: aload_1
+         5: invokevirtual #603                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+         8: return
+
+  private static void lambda$init$1(net.minecraft.client.gui.screens.worldselection.SelectWorldScreen, net.minecraft.client.gui.components.AbstractWidget);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #632                // Method addRenderableWidget:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+         5: pop
+         6: return
+
+  private void lambda$init$0(java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+         4: ifnull        15
+         7: aload_0
+         8: getfield      #239                // Field list:Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList;
+        11: aload_1
+        12: invokevirtual #638                // Method net/minecraft/client/gui/screens/worldselection/WorldSelectionList.updateFilter:(Ljava/lang/String;)V
+        15: return
+
+  static {};
+    Code:
+         0: invokestatic  #646                // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+         3: putstatic     #569                // Field LOGGER:Lorg/slf4j/Logger;
+         6: new           #648                // class net/minecraft/world/level/levelgen/WorldOptions
+         9: dup
+        10: ldc_w         #650                // String test1
+        13: invokevirtual #653                // Method java/lang/String.hashCode:()I
+        16: i2l
+        17: iconst_1
+        18: iconst_0
+        19: invokespecial #656                // Method net/minecraft/world/level/levelgen/WorldOptions."<init>":(JZZ)V
+        22: putstatic     #548                // Field TEST_OPTIONS:Lnet/minecraft/world/level/levelgen/WorldOptions;
+        25: return
+}

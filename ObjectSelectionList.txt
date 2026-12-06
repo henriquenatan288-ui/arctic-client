@@ -1,0 +1,126 @@
+Compiled from "ObjectSelectionList.java"
+public abstract class net.minecraft.client.gui.components.ObjectSelectionList<E extends net.minecraft.client.gui.components.ObjectSelectionList$Entry<E>> extends net.minecraft.client.gui.components.AbstractSelectionList<E> {
+  private static final net.minecraft.network.chat.Component USAGE_NARRATION;
+
+  public net.minecraft.client.gui.components.ObjectSelectionList(net.minecraft.client.Minecraft, int, int, int, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: iload         4
+         6: iload         5
+         8: invokespecial #27                 // Method net/minecraft/client/gui/components/AbstractSelectionList."<init>":(Lnet/minecraft/client/Minecraft;IIII)V
+        11: return
+
+  public net.minecraft.client.gui.ComponentPath nextFocusPath(net.minecraft.client.gui.navigation.FocusNavigationEvent);
+    Code:
+         0: aload_0
+         1: invokevirtual #40                 // Method getItemCount:()I
+         4: ifne          9
+         7: aconst_null
+         8: areturn
+         9: aload_0
+        10: invokevirtual #44                 // Method isFocused:()Z
+        13: ifeq          65
+        16: aload_1
+        17: instanceof    #10                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation
+        20: ifeq          65
+        23: aload_1
+        24: checkcast     #10                 // class net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation
+        27: astore_2
+        28: aload_0
+        29: aload_2
+        30: invokevirtual #48                 // Method net/minecraft/client/gui/navigation/FocusNavigationEvent$ArrowNavigation.direction:()Lnet/minecraft/client/gui/navigation/ScreenDirection;
+        33: invokevirtual #52                 // Method nextEntry:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+        36: checkcast     #8                  // class net/minecraft/client/gui/components/ObjectSelectionList$Entry
+        39: astore_3
+        40: aload_3
+        41: ifnull        53
+        44: aload_0
+        45: aload_3
+        46: invokestatic  #58                 // InterfaceMethod net/minecraft/client/gui/ComponentPath.leaf:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/ComponentPath;
+        49: invokestatic  #62                 // InterfaceMethod net/minecraft/client/gui/ComponentPath.path:(Lnet/minecraft/client/gui/components/events/ContainerEventHandler;Lnet/minecraft/client/gui/ComponentPath;)Lnet/minecraft/client/gui/ComponentPath;
+        52: areturn
+        53: aload_0
+        54: aconst_null
+        55: invokevirtual #66                 // Method setFocused:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+        58: aload_0
+        59: aconst_null
+        60: invokevirtual #70                 // Method setSelected:(Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;)V
+        63: aconst_null
+        64: areturn
+        65: aload_0
+        66: invokevirtual #44                 // Method isFocused:()Z
+        69: ifne          113
+        72: aload_0
+        73: invokevirtual #74                 // Method getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+        76: checkcast     #8                  // class net/minecraft/client/gui/components/ObjectSelectionList$Entry
+        79: astore_2
+        80: aload_2
+        81: ifnonnull     98
+        84: aload_0
+        85: aload_1
+        86: invokeinterface #77,  1           // InterfaceMethod net/minecraft/client/gui/navigation/FocusNavigationEvent.getVerticalDirectionForInitialFocus:()Lnet/minecraft/client/gui/navigation/ScreenDirection;
+        91: invokevirtual #52                 // Method nextEntry:(Lnet/minecraft/client/gui/navigation/ScreenDirection;)Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+        94: checkcast     #8                  // class net/minecraft/client/gui/components/ObjectSelectionList$Entry
+        97: astore_2
+        98: aload_2
+        99: ifnonnull     104
+       102: aconst_null
+       103: areturn
+       104: aload_0
+       105: aload_2
+       106: invokestatic  #58                 // InterfaceMethod net/minecraft/client/gui/ComponentPath.leaf:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/ComponentPath;
+       109: invokestatic  #62                 // InterfaceMethod net/minecraft/client/gui/ComponentPath.path:(Lnet/minecraft/client/gui/components/events/ContainerEventHandler;Lnet/minecraft/client/gui/ComponentPath;)Lnet/minecraft/client/gui/ComponentPath;
+       112: areturn
+       113: aconst_null
+       114: areturn
+
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+    Code:
+         0: aload_0
+         1: invokevirtual #89                 // Method getHovered:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         4: checkcast     #8                  // class net/minecraft/client/gui/components/ObjectSelectionList$Entry
+         7: astore_2
+         8: aload_2
+         9: ifnull        31
+        12: aload_0
+        13: aload_1
+        14: invokeinterface #95,  1           // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.nest:()Lnet/minecraft/client/gui/narration/NarrationElementOutput;
+        19: aload_2
+        20: invokevirtual #99                 // Method narrateListElementPosition:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;)V
+        23: aload_2
+        24: aload_1
+        25: invokevirtual #102                // Method net/minecraft/client/gui/components/ObjectSelectionList$Entry.updateNarration:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;)V
+        28: goto          59
+        31: aload_0
+        32: invokevirtual #74                 // Method getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+        35: checkcast     #8                  // class net/minecraft/client/gui/components/ObjectSelectionList$Entry
+        38: astore_3
+        39: aload_3
+        40: ifnull        59
+        43: aload_0
+        44: aload_1
+        45: invokeinterface #95,  1           // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.nest:()Lnet/minecraft/client/gui/narration/NarrationElementOutput;
+        50: aload_3
+        51: invokevirtual #99                 // Method narrateListElementPosition:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;)V
+        54: aload_3
+        55: aload_1
+        56: invokevirtual #102                // Method net/minecraft/client/gui/components/ObjectSelectionList$Entry.updateNarration:(Lnet/minecraft/client/gui/narration/NarrationElementOutput;)V
+        59: aload_0
+        60: invokevirtual #44                 // Method isFocused:()Z
+        63: ifeq          78
+        66: aload_1
+        67: getstatic     #108                // Field net/minecraft/client/gui/narration/NarratedElementType.USAGE:Lnet/minecraft/client/gui/narration/NarratedElementType;
+        70: getstatic     #110                // Field USAGE_NARRATION:Lnet/minecraft/network/chat/Component;
+        73: invokeinterface #114,  3          // InterfaceMethod net/minecraft/client/gui/narration/NarrationElementOutput.add:(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V
+        78: return
+
+  static {};
+    Code:
+         0: ldc           #121                // String narration.selection.usage
+         2: invokestatic  #127                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         5: putstatic     #110                // Field USAGE_NARRATION:Lnet/minecraft/network/chat/Component;
+         8: return
+}

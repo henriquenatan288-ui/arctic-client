@@ -1,0 +1,768 @@
+Compiled from "JoinMultiplayerScreen.java"
+public class net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen extends net.minecraft.client.gui.screens.Screen {
+  private static final org.slf4j.Logger LOGGER;
+
+  private static final int TOP_ROW_BUTTON_WIDTH = 100;
+
+  private static final int LOWER_ROW_BUTTON_WIDTH = 74;
+
+  private final net.minecraft.client.gui.layouts.HeaderAndFooterLayout layout;
+
+  private final net.minecraft.client.multiplayer.ServerStatusPinger pinger;
+
+  private final net.minecraft.client.gui.screens.Screen lastScreen;
+
+  protected net.minecraft.client.gui.screens.multiplayer.ServerSelectionList serverSelectionList;
+
+  private net.minecraft.client.multiplayer.ServerList servers;
+
+  private net.minecraft.client.gui.components.Button editButton;
+
+  private net.minecraft.client.gui.components.Button selectButton;
+
+  private net.minecraft.client.gui.components.Button deleteButton;
+
+  private net.minecraft.client.multiplayer.ServerData editingServer;
+
+  private net.minecraft.client.server.LanServerDetection$LanServerList lanServerList;
+
+  private net.minecraft.client.server.LanServerDetection$LanServerDetector lanServerDetector;
+
+  public net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen(net.minecraft.client.gui.screens.Screen);
+    Code:
+         0: aload_0
+         1: ldc           #78                 // String multiplayer.title
+         3: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+         6: invokespecial #87                 // Method net/minecraft/client/gui/screens/Screen."<init>":(Lnet/minecraft/network/chat/Component;)V
+         9: aload_0
+        10: new           #89                 // class net/minecraft/client/gui/layouts/HeaderAndFooterLayout
+        13: dup
+        14: aload_0
+        15: bipush        33
+        17: bipush        60
+        19: invokespecial #92                 // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout."<init>":(Lnet/minecraft/client/gui/screens/Screen;II)V
+        22: putfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        25: aload_0
+        26: new           #96                 // class net/minecraft/client/multiplayer/ServerStatusPinger
+        29: dup
+        30: invokespecial #99                 // Method net/minecraft/client/multiplayer/ServerStatusPinger."<init>":()V
+        33: putfield      #101                // Field pinger:Lnet/minecraft/client/multiplayer/ServerStatusPinger;
+        36: aload_0
+        37: aload_1
+        38: putfield      #103                // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        41: return
+
+  protected void init();
+    Code:
+         0: aload_0
+         1: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+         4: aload_0
+         5: getfield      #112                // Field title:Lnet/minecraft/network/chat/Component;
+         8: aload_0
+         9: getfield      #116                // Field font:Lnet/minecraft/client/gui/Font;
+        12: invokevirtual #120                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addTitleHeader:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;)V
+        15: aload_0
+        16: new           #122                // class net/minecraft/client/multiplayer/ServerList
+        19: dup
+        20: aload_0
+        21: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        24: invokespecial #129                // Method net/minecraft/client/multiplayer/ServerList."<init>":(Lnet/minecraft/client/Minecraft;)V
+        27: putfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        30: aload_0
+        31: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        34: invokevirtual #134                // Method net/minecraft/client/multiplayer/ServerList.load:()V
+        37: aload_0
+        38: new           #7                  // class net/minecraft/client/server/LanServerDetection$LanServerList
+        41: dup
+        42: invokespecial #135                // Method net/minecraft/client/server/LanServerDetection$LanServerList."<init>":()V
+        45: putfield      #137                // Field lanServerList:Lnet/minecraft/client/server/LanServerDetection$LanServerList;
+        48: aload_0
+        49: new           #12                 // class net/minecraft/client/server/LanServerDetection$LanServerDetector
+        52: dup
+        53: aload_0
+        54: getfield      #137                // Field lanServerList:Lnet/minecraft/client/server/LanServerDetection$LanServerList;
+        57: invokespecial #140                // Method net/minecraft/client/server/LanServerDetection$LanServerDetector."<init>":(Lnet/minecraft/client/server/LanServerDetection$LanServerList;)V
+        60: putfield      #142                // Field lanServerDetector:Lnet/minecraft/client/server/LanServerDetection$LanServerDetector;
+        63: aload_0
+        64: getfield      #142                // Field lanServerDetector:Lnet/minecraft/client/server/LanServerDetection$LanServerDetector;
+        67: invokevirtual #145                // Method net/minecraft/client/server/LanServerDetection$LanServerDetector.start:()V
+        70: goto          88
+        73: astore_1
+        74: getstatic     #147                // Field LOGGER:Lorg/slf4j/Logger;
+        77: ldc           #149                // String Unable to start LAN server detection: {}
+        79: aload_1
+        80: invokevirtual #153                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+        83: invokeinterface #159,  3          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+        88: aload_0
+        89: aload_0
+        90: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        93: new           #30                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList
+        96: dup
+        97: aload_0
+        98: aload_0
+        99: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       102: aload_0
+       103: getfield      #162                // Field width:I
+       106: aload_0
+       107: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       110: invokevirtual #166                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.getContentHeight:()I
+       113: aload_0
+       114: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       117: invokevirtual #169                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.getHeaderHeight:()I
+       120: bipush        36
+       122: invokespecial #172                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList."<init>":(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;Lnet/minecraft/client/Minecraft;IIII)V
+       125: invokevirtual #176                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addToContents:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       128: checkcast     #30                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList
+       131: putfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+       134: aload_0
+       135: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+       138: aload_0
+       139: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+       142: invokevirtual #182                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateOnlineServers:(Lnet/minecraft/client/multiplayer/ServerList;)V
+       145: aload_0
+       146: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       149: invokestatic  #188                // Method net/minecraft/client/gui/layouts/LinearLayout.vertical:()Lnet/minecraft/client/gui/layouts/LinearLayout;
+       152: iconst_4
+       153: invokevirtual #192                // Method net/minecraft/client/gui/layouts/LinearLayout.spacing:(I)Lnet/minecraft/client/gui/layouts/LinearLayout;
+       156: invokevirtual #195                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.addToFooter:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       159: checkcast     #184                // class net/minecraft/client/gui/layouts/LinearLayout
+       162: astore_1
+       163: aload_1
+       164: invokevirtual #199                // Method net/minecraft/client/gui/layouts/LinearLayout.defaultCellSetting:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+       167: invokeinterface #204,  1          // InterfaceMethod net/minecraft/client/gui/layouts/LayoutSettings.alignHorizontallyCenter:()Lnet/minecraft/client/gui/layouts/LayoutSettings;
+       172: pop
+       173: aload_1
+       174: invokestatic  #207                // Method net/minecraft/client/gui/layouts/LinearLayout.horizontal:()Lnet/minecraft/client/gui/layouts/LinearLayout;
+       177: iconst_4
+       178: invokevirtual #192                // Method net/minecraft/client/gui/layouts/LinearLayout.spacing:(I)Lnet/minecraft/client/gui/layouts/LinearLayout;
+       181: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       184: checkcast     #184                // class net/minecraft/client/gui/layouts/LinearLayout
+       187: astore_2
+       188: aload_1
+       189: invokestatic  #207                // Method net/minecraft/client/gui/layouts/LinearLayout.horizontal:()Lnet/minecraft/client/gui/layouts/LinearLayout;
+       192: iconst_4
+       193: invokevirtual #192                // Method net/minecraft/client/gui/layouts/LinearLayout.spacing:(I)Lnet/minecraft/client/gui/layouts/LinearLayout;
+       196: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       199: checkcast     #184                // class net/minecraft/client/gui/layouts/LinearLayout
+       202: astore_3
+       203: aload_0
+       204: aload_2
+       205: ldc           #212                // String selectServer.select
+       207: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       210: aload_0
+       211: invokedynamic #229,  0            // InvokeDynamic #0:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       216: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       219: bipush        100
+       221: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       224: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       227: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       230: checkcast     #17                 // class net/minecraft/client/gui/components/Button
+       233: putfield      #242                // Field selectButton:Lnet/minecraft/client/gui/components/Button;
+       236: aload_2
+       237: ldc           #244                // String selectServer.direct
+       239: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       242: aload_0
+       243: invokedynamic #249,  0            // InvokeDynamic #1:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       248: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       251: bipush        100
+       253: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       256: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       259: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       262: pop
+       263: aload_2
+       264: ldc           #251                // String selectServer.add
+       266: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       269: aload_0
+       270: invokedynamic #256,  0            // InvokeDynamic #2:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       275: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       278: bipush        100
+       280: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       283: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       286: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       289: pop
+       290: aload_0
+       291: aload_3
+       292: ldc_w         #258                // String selectServer.edit
+       295: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       298: aload_0
+       299: invokedynamic #263,  0            // InvokeDynamic #3:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       304: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       307: bipush        74
+       309: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       312: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       315: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       318: checkcast     #17                 // class net/minecraft/client/gui/components/Button
+       321: putfield      #265                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+       324: aload_0
+       325: aload_3
+       326: ldc_w         #267                // String selectServer.delete
+       329: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       332: aload_0
+       333: invokedynamic #272,  0            // InvokeDynamic #4:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       338: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       341: bipush        74
+       343: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       346: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       349: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       352: checkcast     #17                 // class net/minecraft/client/gui/components/Button
+       355: putfield      #274                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+       358: aload_3
+       359: ldc_w         #276                // String selectServer.refresh
+       362: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       365: aload_0
+       366: invokedynamic #281,  0            // InvokeDynamic #5:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       371: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       374: bipush        74
+       376: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       379: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       382: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       385: pop
+       386: aload_3
+       387: getstatic     #286                // Field net/minecraft/network/chat/CommonComponents.GUI_BACK:Lnet/minecraft/network/chat/Component;
+       390: aload_0
+       391: invokedynamic #291,  0            // InvokeDynamic #6:onPress:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+       396: invokestatic  #233                // Method net/minecraft/client/gui/components/Button.builder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;
+       399: bipush        74
+       401: invokevirtual #236                // Method net/minecraft/client/gui/components/Button$Builder.width:(I)Lnet/minecraft/client/gui/components/Button$Builder;
+       404: invokevirtual #240                // Method net/minecraft/client/gui/components/Button$Builder.build:()Lnet/minecraft/client/gui/components/Button;
+       407: invokevirtual #210                // Method net/minecraft/client/gui/layouts/LinearLayout.addChild:(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;
+       410: pop
+       411: aload_0
+       412: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+       415: aload_0
+       416: astore        4
+       418: aload         4
+       420: invokedynamic #304,  0            // InvokeDynamic #7:accept:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Ljava/util/function/Consumer;
+       425: invokevirtual #308                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.visitWidgets:(Ljava/util/function/Consumer;)V
+       428: aload_0
+       429: invokevirtual #311                // Method repositionElements:()V
+       432: aload_0
+       433: invokevirtual #314                // Method onSelectedChange:()V
+       436: return
+      Exception table:
+         from    to  target type
+            48    70    73   Class java/lang/Exception
+
+  protected void repositionElements();
+    Code:
+         0: aload_0
+         1: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+         4: invokevirtual #323                // Method net/minecraft/client/gui/layouts/HeaderAndFooterLayout.arrangeElements:()V
+         7: aload_0
+         8: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        11: ifnull        29
+        14: aload_0
+        15: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        18: aload_0
+        19: getfield      #162                // Field width:I
+        22: aload_0
+        23: getfield      #94                 // Field layout:Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;
+        26: invokevirtual #327                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateSize:(ILnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;)V
+        29: return
+
+  public void onClose();
+    Code:
+         0: aload_0
+         1: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         7: aload_0
+         8: getfield      #103                // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        11: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        14: return
+
+  public void tick();
+    Code:
+         0: aload_0
+         1: invokespecial #342                // Method net/minecraft/client/gui/screens/Screen.tick:()V
+         4: aload_0
+         5: getfield      #137                // Field lanServerList:Lnet/minecraft/client/server/LanServerDetection$LanServerList;
+         8: invokevirtual #346                // Method net/minecraft/client/server/LanServerDetection$LanServerList.takeDirtyServers:()Ljava/util/List;
+        11: astore_1
+        12: aload_1
+        13: ifnull        24
+        16: aload_0
+        17: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        20: aload_1
+        21: invokevirtual #350                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateNetworkServers:(Ljava/util/List;)V
+        24: aload_0
+        25: getfield      #101                // Field pinger:Lnet/minecraft/client/multiplayer/ServerStatusPinger;
+        28: invokevirtual #353                // Method net/minecraft/client/multiplayer/ServerStatusPinger.tick:()V
+        31: return
+
+  public void removed();
+    Code:
+         0: aload_0
+         1: getfield      #142                // Field lanServerDetector:Lnet/minecraft/client/server/LanServerDetection$LanServerDetector;
+         4: ifnull        19
+         7: aload_0
+         8: getfield      #142                // Field lanServerDetector:Lnet/minecraft/client/server/LanServerDetection$LanServerDetector;
+        11: invokevirtual #360                // Method net/minecraft/client/server/LanServerDetection$LanServerDetector.interrupt:()V
+        14: aload_0
+        15: aconst_null
+        16: putfield      #142                // Field lanServerDetector:Lnet/minecraft/client/server/LanServerDetection$LanServerDetector;
+        19: aload_0
+        20: getfield      #101                // Field pinger:Lnet/minecraft/client/multiplayer/ServerStatusPinger;
+        23: invokevirtual #363                // Method net/minecraft/client/multiplayer/ServerStatusPinger.removeAll:()V
+        26: aload_0
+        27: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        30: invokevirtual #365                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.removed:()V
+        33: return
+
+  private void refreshServerList();
+    Code:
+         0: aload_0
+         1: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         7: new           #2                  // class net/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen
+        10: dup
+        11: aload_0
+        12: getfield      #103                // Field lastScreen:Lnet/minecraft/client/gui/screens/Screen;
+        15: invokespecial #368                // Method "<init>":(Lnet/minecraft/client/gui/screens/Screen;)V
+        18: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        21: return
+
+  private void deleteCallback(boolean);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+         4: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         7: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        10: astore_2
+        11: iload_1
+        12: ifeq          64
+        15: aload_2
+        16: instanceof    #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        19: ifeq          64
+        22: aload_2
+        23: checkcast     #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        26: astore_3
+        27: aload_0
+        28: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        31: aload_3
+        32: invokevirtual #379                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry.getServerData:()Lnet/minecraft/client/multiplayer/ServerData;
+        35: invokevirtual #383                // Method net/minecraft/client/multiplayer/ServerList.remove:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        38: aload_0
+        39: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        42: invokevirtual #386                // Method net/minecraft/client/multiplayer/ServerList.save:()V
+        45: aload_0
+        46: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        49: aconst_null
+        50: invokevirtual #390                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.setSelected:(Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry;)V
+        53: aload_0
+        54: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        57: aload_0
+        58: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        61: invokevirtual #182                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateOnlineServers:(Lnet/minecraft/client/multiplayer/ServerList;)V
+        64: aload_0
+        65: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        68: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        71: aload_0
+        72: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        75: return
+
+  private void editServerCallback(boolean);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+         4: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         7: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        10: astore_2
+        11: iload_1
+        12: ifeq          84
+        15: aload_2
+        16: instanceof    #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        19: ifeq          84
+        22: aload_2
+        23: checkcast     #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        26: astore_3
+        27: aload_3
+        28: invokevirtual #379                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry.getServerData:()Lnet/minecraft/client/multiplayer/ServerData;
+        31: astore        4
+        33: aload         4
+        35: aload_0
+        36: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        39: getfield      #402                // Field net/minecraft/client/multiplayer/ServerData.name:Ljava/lang/String;
+        42: putfield      #402                // Field net/minecraft/client/multiplayer/ServerData.name:Ljava/lang/String;
+        45: aload         4
+        47: aload_0
+        48: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        51: getfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+        54: putfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+        57: aload         4
+        59: aload_0
+        60: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        63: invokevirtual #408                // Method net/minecraft/client/multiplayer/ServerData.copyFrom:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        66: aload_0
+        67: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        70: invokevirtual #386                // Method net/minecraft/client/multiplayer/ServerList.save:()V
+        73: aload_0
+        74: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        77: aload_0
+        78: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        81: invokevirtual #182                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateOnlineServers:(Lnet/minecraft/client/multiplayer/ServerList;)V
+        84: aload_0
+        85: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        88: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        91: aload_0
+        92: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        95: return
+
+  private void addServerCallback(boolean);
+    Code:
+         0: iload_1
+         1: ifeq          79
+         4: aload_0
+         5: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+         8: aload_0
+         9: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        12: getfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+        15: invokevirtual #414                // Method net/minecraft/client/multiplayer/ServerList.unhide:(Ljava/lang/String;)Lnet/minecraft/client/multiplayer/ServerData;
+        18: astore_2
+        19: aload_2
+        20: ifnull        41
+        23: aload_2
+        24: aload_0
+        25: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        28: invokevirtual #417                // Method net/minecraft/client/multiplayer/ServerData.copyNameIconFrom:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        31: aload_0
+        32: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        35: invokevirtual #386                // Method net/minecraft/client/multiplayer/ServerList.save:()V
+        38: goto          60
+        41: aload_0
+        42: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        45: aload_0
+        46: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        49: iconst_0
+        50: invokevirtual #421                // Method net/minecraft/client/multiplayer/ServerList.add:(Lnet/minecraft/client/multiplayer/ServerData;Z)V
+        53: aload_0
+        54: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        57: invokevirtual #386                // Method net/minecraft/client/multiplayer/ServerList.save:()V
+        60: aload_0
+        61: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        64: aconst_null
+        65: invokevirtual #390                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.setSelected:(Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry;)V
+        68: aload_0
+        69: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        72: aload_0
+        73: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        76: invokevirtual #182                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.updateOnlineServers:(Lnet/minecraft/client/multiplayer/ServerList;)V
+        79: aload_0
+        80: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        83: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        86: aload_0
+        87: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        90: return
+
+  private void directJoinCallback(boolean);
+    Code:
+         0: iload_1
+         1: ifeq          61
+         4: aload_0
+         5: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+         8: aload_0
+         9: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        12: getfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+        15: invokevirtual #426                // Method net/minecraft/client/multiplayer/ServerList.get:(Ljava/lang/String;)Lnet/minecraft/client/multiplayer/ServerData;
+        18: astore_2
+        19: aload_2
+        20: ifnonnull     53
+        23: aload_0
+        24: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        27: aload_0
+        28: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        31: iconst_1
+        32: invokevirtual #421                // Method net/minecraft/client/multiplayer/ServerList.add:(Lnet/minecraft/client/multiplayer/ServerData;Z)V
+        35: aload_0
+        36: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+        39: invokevirtual #386                // Method net/minecraft/client/multiplayer/ServerList.save:()V
+        42: aload_0
+        43: aload_0
+        44: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        47: invokevirtual #429                // Method join:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        50: goto          58
+        53: aload_0
+        54: aload_2
+        55: invokevirtual #429                // Method join:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        58: goto          72
+        61: aload_0
+        62: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        65: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        68: aload_0
+        69: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        72: return
+
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #434                // Method net/minecraft/client/gui/screens/Screen.keyPressed:(Lnet/minecraft/client/input/KeyEvent;)Z
+         5: ifeq          10
+         8: iconst_1
+         9: ireturn
+        10: aload_1
+        11: invokevirtual #439                // Method net/minecraft/client/input/KeyEvent.key:()I
+        14: sipush        294
+        17: if_icmpne     26
+        20: aload_0
+        21: invokevirtual #441                // Method refreshServerList:()V
+        24: iconst_1
+        25: ireturn
+        26: iconst_0
+        27: ireturn
+
+  public void join(net.minecraft.client.multiplayer.ServerData);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+         5: aload_1
+         6: getfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+         9: invokestatic  #449                // Method net/minecraft/client/multiplayer/resolver/ServerAddress.parseString:(Ljava/lang/String;)Lnet/minecraft/client/multiplayer/resolver/ServerAddress;
+        12: aload_1
+        13: iconst_0
+        14: aconst_null
+        15: invokestatic  #455                // Method net/minecraft/client/gui/screens/ConnectScreen.startConnecting:(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/multiplayer/resolver/ServerAddress;Lnet/minecraft/client/multiplayer/ServerData;ZLnet/minecraft/client/multiplayer/TransferState;)V
+        18: return
+
+  protected void onSelectedChange();
+    Code:
+         0: aload_0
+         1: getfield      #242                // Field selectButton:Lnet/minecraft/client/gui/components/Button;
+         4: iconst_0
+         5: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+         8: aload_0
+         9: getfield      #265                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+        12: iconst_0
+        13: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+        16: aload_0
+        17: getfield      #274                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+        20: iconst_0
+        21: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+        24: aload_0
+        25: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+        28: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+        31: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        34: astore_1
+        35: aload_1
+        36: ifnull        77
+        39: aload_1
+        40: instanceof    #35                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$LANHeader
+        43: ifne          77
+        46: aload_0
+        47: getfield      #242                // Field selectButton:Lnet/minecraft/client/gui/components/Button;
+        50: iconst_1
+        51: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+        54: aload_1
+        55: instanceof    #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        58: ifeq          77
+        61: aload_0
+        62: getfield      #265                // Field editButton:Lnet/minecraft/client/gui/components/Button;
+        65: iconst_1
+        66: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+        69: aload_0
+        70: getfield      #274                // Field deleteButton:Lnet/minecraft/client/gui/components/Button;
+        73: iconst_1
+        74: putfield      #458                // Field net/minecraft/client/gui/components/Button.active:Z
+        77: return
+
+  public net.minecraft.client.multiplayer.ServerStatusPinger getPinger();
+    Code:
+         0: aload_0
+         1: getfield      #101                // Field pinger:Lnet/minecraft/client/multiplayer/ServerStatusPinger;
+         4: areturn
+
+  public net.minecraft.client.multiplayer.ServerList getServers();
+    Code:
+         0: aload_0
+         1: getfield      #131                // Field servers:Lnet/minecraft/client/multiplayer/ServerList;
+         4: areturn
+
+  private static void lambda$init$7(net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen, net.minecraft.client.gui.components.AbstractWidget);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #466                // Method addRenderableWidget:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+         5: pop
+         6: return
+
+  private void lambda$init$6(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #471                // Method onClose:()V
+         4: return
+
+  private void lambda$init$5(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: invokevirtual #441                // Method refreshServerList:()V
+         4: return
+
+  private void lambda$init$4(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+         4: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         7: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        10: astore_2
+        11: aload_2
+        12: instanceof    #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        15: ifeq          106
+        18: aload_2
+        19: checkcast     #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        22: astore_3
+        23: aload_3
+        24: invokevirtual #379                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry.getServerData:()Lnet/minecraft/client/multiplayer/ServerData;
+        27: getfield      #402                // Field net/minecraft/client/multiplayer/ServerData.name:Ljava/lang/String;
+        30: astore        4
+        32: aload         4
+        34: ifnull        106
+        37: ldc_w         #474                // String selectServer.deleteQuestion
+        40: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        43: astore        5
+        45: ldc_w         #476                // String selectServer.deleteWarning
+        48: iconst_1
+        49: anewarray     #478                // class java/lang/Object
+        52: dup
+        53: iconst_0
+        54: aload         4
+        56: aastore
+        57: invokestatic  #481                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+        60: astore        6
+        62: ldc_w         #483                // String selectServer.deleteButton
+        65: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        68: astore        7
+        70: getstatic     #486                // Field net/minecraft/network/chat/CommonComponents.GUI_CANCEL:Lnet/minecraft/network/chat/Component;
+        73: astore        8
+        75: aload_0
+        76: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        79: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        82: new           #488                // class net/minecraft/client/gui/screens/ConfirmScreen
+        85: dup
+        86: aload_0
+        87: invokedynamic #495,  0            // InvokeDynamic #8:accept:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
+        92: aload         5
+        94: aload         6
+        96: aload         7
+        98: aload         8
+       100: invokespecial #498                // Method net/minecraft/client/gui/screens/ConfirmScreen."<init>":(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V
+       103: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+       106: return
+
+  private void lambda$init$3(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+         4: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         7: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        10: astore_2
+        11: aload_2
+        12: instanceof    #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        15: ifeq          96
+        18: aload_2
+        19: checkcast     #32                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry
+        22: astore_3
+        23: aload_3
+        24: invokevirtual #379                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry.getServerData:()Lnet/minecraft/client/multiplayer/ServerData;
+        27: astore        4
+        29: aload_0
+        30: new           #40                 // class net/minecraft/client/multiplayer/ServerData
+        33: dup
+        34: aload         4
+        36: getfield      #402                // Field net/minecraft/client/multiplayer/ServerData.name:Ljava/lang/String;
+        39: aload         4
+        41: getfield      #405                // Field net/minecraft/client/multiplayer/ServerData.ip:Ljava/lang/String;
+        44: getstatic     #506                // Field net/minecraft/client/multiplayer/ServerData$Type.OTHER:Lnet/minecraft/client/multiplayer/ServerData$Type;
+        47: invokespecial #509                // Method net/minecraft/client/multiplayer/ServerData."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/multiplayer/ServerData$Type;)V
+        50: putfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        53: aload_0
+        54: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        57: aload         4
+        59: invokevirtual #408                // Method net/minecraft/client/multiplayer/ServerData.copyFrom:(Lnet/minecraft/client/multiplayer/ServerData;)V
+        62: aload_0
+        63: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        66: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        69: new           #511                // class net/minecraft/client/gui/screens/ManageServerScreen
+        72: dup
+        73: aload_0
+        74: ldc_w         #513                // String manageServer.edit.title
+        77: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        80: aload_0
+        81: invokedynamic #517,  0            // InvokeDynamic #9:accept:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
+        86: aload_0
+        87: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        90: invokespecial #520                // Method net/minecraft/client/gui/screens/ManageServerScreen."<init>":(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/network/chat/Component;Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Lnet/minecraft/client/multiplayer/ServerData;)V
+        93: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        96: return
+
+  private void lambda$init$2(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: new           #40                 // class net/minecraft/client/multiplayer/ServerData
+         4: dup
+         5: ldc_w         #522                // String
+         8: ldc_w         #522                // String
+        11: getstatic     #506                // Field net/minecraft/client/multiplayer/ServerData$Type.OTHER:Lnet/minecraft/client/multiplayer/ServerData$Type;
+        14: invokespecial #509                // Method net/minecraft/client/multiplayer/ServerData."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/multiplayer/ServerData$Type;)V
+        17: putfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        20: aload_0
+        21: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        24: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        27: new           #511                // class net/minecraft/client/gui/screens/ManageServerScreen
+        30: dup
+        31: aload_0
+        32: ldc_w         #524                // String manageServer.add.title
+        35: invokestatic  #84                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        38: aload_0
+        39: invokedynamic #528,  0            // InvokeDynamic #10:accept:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
+        44: aload_0
+        45: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        48: invokespecial #520                // Method net/minecraft/client/gui/screens/ManageServerScreen."<init>":(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/network/chat/Component;Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Lnet/minecraft/client/multiplayer/ServerData;)V
+        51: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        54: return
+
+  private void lambda$init$1(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: new           #40                 // class net/minecraft/client/multiplayer/ServerData
+         4: dup
+         5: ldc_w         #530                // String selectServer.defaultName
+         8: iconst_0
+         9: anewarray     #478                // class java/lang/Object
+        12: invokestatic  #535                // Method net/minecraft/client/resources/language/I18n.get:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        15: ldc_w         #522                // String
+        18: getstatic     #506                // Field net/minecraft/client/multiplayer/ServerData$Type.OTHER:Lnet/minecraft/client/multiplayer/ServerData$Type;
+        21: invokespecial #509                // Method net/minecraft/client/multiplayer/ServerData."<init>":(Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/client/multiplayer/ServerData$Type;)V
+        24: putfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        27: aload_0
+        28: getfield      #126                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        31: getfield      #334                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        34: new           #537                // class net/minecraft/client/gui/screens/DirectJoinServerScreen
+        37: dup
+        38: aload_0
+        39: aload_0
+        40: invokedynamic #541,  0            // InvokeDynamic #11:accept:(Lnet/minecraft/client/gui/screens/multiplayer/JoinMultiplayerScreen;)Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
+        45: aload_0
+        46: getfield      #398                // Field editingServer:Lnet/minecraft/client/multiplayer/ServerData;
+        49: invokespecial #544                // Method net/minecraft/client/gui/screens/DirectJoinServerScreen."<init>":(Lnet/minecraft/client/gui/screens/Screen;Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;Lnet/minecraft/client/multiplayer/ServerData;)V
+        52: invokevirtual #339                // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        55: return
+
+  private void lambda$init$0(net.minecraft.client.gui.components.Button);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field serverSelectionList:Lnet/minecraft/client/gui/screens/multiplayer/ServerSelectionList;
+         4: invokevirtual #375                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList.getSelected:()Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;
+         7: checkcast     #28                 // class net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry
+        10: astore_2
+        11: aload_2
+        12: ifnull        19
+        15: aload_2
+        16: invokevirtual #546                // Method net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry.join:()V
+        19: return
+
+  static {};
+    Code:
+         0: invokestatic  #553                // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+         3: putstatic     #147                // Field LOGGER:Lorg/slf4j/Logger;
+         6: return
+}
