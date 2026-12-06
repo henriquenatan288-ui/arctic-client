@@ -396,6 +396,8 @@ public class ArcticGuiScreen extends Screen {
 						if (my >= sy && my < sy + sh) {
 							Runnable[] pend = new Runnable[1];
 							IntSetting di = SettingRenderer.click(s, cx, sy, cw, sh, mx, my, FontUtil.height(), pend);
+							Runnable clr = button == 1 ? SettingRenderer.clearAction(s) : null;
+							if (clr != null) pend[0] = clr;
 							if (di != null) {
 								dragInt = di;
 								dragIx = cx + 7;
@@ -482,19 +484,7 @@ public class ArcticGuiScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent input) {
 		int key = input.key();
-		for (Module m : ModuleManager.all()) {
-			java.util.List<com.witch.setting.KeybindSetting> ks = new java.util.ArrayList<>();
-			ks.add(m.keybind);
-			for (var st : m.settings()) if (st instanceof com.witch.setting.KeybindSetting k && k != m.keybind) ks.add(k);
-			for (var k : ks) {
-				if (!k.listening) continue;
-				k.listening = false;
-				if (key == GLFW.GLFW_KEY_BACKSPACE || key == GLFW.GLFW_KEY_DELETE) k.setKey(0);
-				else if (key != GLFW.GLFW_KEY_ESCAPE) k.setKey(key);
-				Config.save();
-				return true;
-			}
-		}
+		if (ModuleManager.captureKey(key)) return true;
 		if (searchFocused) {
 			if (key == GLFW.GLFW_KEY_BACKSPACE) {
 				if (!search.isEmpty()) search = search.substring(0, search.length() - 1);

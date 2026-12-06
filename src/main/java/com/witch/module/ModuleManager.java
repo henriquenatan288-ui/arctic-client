@@ -246,6 +246,22 @@ public final class ModuleManager {
 		return null;
 	}
 
+	/**
+	 * Entrega a tecla ao keybind que estiver esperando uma (a tecla do modulo ou uma extra, como "Reload chunks").
+	 * Devolve true se algum estava ouvindo; ja salva a config.
+	 */
+	public static boolean captureKey(int glfwKey) {
+		for (Module m : MODULES) {
+			for (com.witch.setting.Setting st : m.settings()) {
+				if (st instanceof com.witch.setting.KeybindSetting k && k.capture(glfwKey)) {
+					com.witch.config.Config.save();
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** Liga/desliga modulos pela tecla configurada (so fora de telas). */
 	public static void pollKeys(net.minecraft.client.Minecraft mc) {
 		var window = mc.getWindow();

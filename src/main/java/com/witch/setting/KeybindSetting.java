@@ -24,6 +24,24 @@ public final class KeybindSetting extends Setting {
 		key = Math.max(0, k);
 	}
 
+	/** Remove a tecla (None) e sai do modo de escuta. */
+	public void clear() {
+		key = 0;
+		listening = false;
+	}
+
+	/**
+	 * Recebe uma tecla enquanto esta "ouvindo": Backspace/Delete removem a tecla, Esc cancela (mantem a atual) e
+	 * qualquer outra vira a tecla. Devolve true se estava ouvindo (a tecla foi consumida).
+	 */
+	public boolean capture(int glfwKey) {
+		if (!listening) return false;
+		listening = false;
+		if (glfwKey == GLFW.GLFW_KEY_BACKSPACE || glfwKey == GLFW.GLFW_KEY_DELETE) key = 0;
+		else if (glfwKey != GLFW.GLFW_KEY_ESCAPE) key = Math.max(0, glfwKey);
+		return true;
+	}
+
 	public String label() {
 		if (listening) return "Press a key...";
 		if (key == 0) return "None";
