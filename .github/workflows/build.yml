@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle build -Pedition=${{ matrix.edition }} --stacktrace 2>&1 | tee build.log
+          gradle build -Pedition=${{ matrix.edition }} -Pmod_version=0.9.0-b${GITHUB_SHA::7} --stacktrace 2>&1 | tee build.log
       - name: Report compile errors
         if: failure()
         shell: bash
