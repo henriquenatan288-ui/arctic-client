@@ -28,6 +28,7 @@ public class AutoMaceModule extends Module {
 	private int swapHotbar = -1;  // slot da hotbar usado no swap
 	private int noTarget = 0;
 	private boolean smashed = false; // ja atacou nesta queda
+	private int swings = 0, gap = 0;
 
 	public AutoMaceModule() {
 		super("Auto Mace", Category.UTILITY);
@@ -35,7 +36,7 @@ public class AutoMaceModule extends Module {
 
 	@Override
 	protected void onEnable() {
-		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0; smashed = false;
+		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0; smashed = false; swings = 0; gap = 0;
 	}
 
 	@Override
@@ -98,7 +99,7 @@ public class AutoMaceModule extends Module {
 		boolean grounded = !p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying;
 		if (grounded) {
 			restore(mc, p);
-			smashed = false;
+			smashed = false; swings = 0; gap = 0;
 			return;
 		}
 		if (smashed || p.fallDistance < minFall.get()) {
@@ -113,12 +114,14 @@ public class AutoMaceModule extends Module {
 		}
 		noTarget = 0;
 		if (!equip(mc, p)) return;
-		// so ataca com o cooldown carregado (spam zera o cooldown e perde o dano do smash)
-		if (p.getAttackStrengthScale(0f) < 0.9f) return;
+		// NAO espera o cooldown: trocar de item zera o cooldown de ataque (a mace leva ~1.6 s pra carregar),
+		// entao esperar carga fazia o modulo nunca bater durante a queda. O bonus do smash vem da queda.
+		if (swings > 0 && ++gap < 3) return;
 		mc.gameMode.attack(p, le);
 		p.swing(InteractionHand.MAIN_HAND);
-		smashed = true;
+		gap = 0;
 		noTarget = 0;
+		if (++swings >= 2) smashed = true; // 2 tentativas por queda (a 2a cobre ataque recusado pelo servidor)
 	}
 
 	private void restore(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
