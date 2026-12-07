@@ -72,7 +72,7 @@ public final class ModuleDescriptions {
 			case "X-Ray Hologram" -> "Mostra minerios expostos a ar, agua ou lava (opcao Exposed only desliga o filtro). Funciona com os Tracers.";
 			case "Zoom" -> "Aproxima a visao com transicao suave.";
 			case "GUI Settings" -> "Opacidade do ClickGUI e tooltips.";
-			case "Aim Assist" -> "Corrige a mira devagar para o alvo mais perto, so enquanto voce ataca.";
+			case "Aim Assist" -> "Puxa a mira, de forma suave, para o jogador mais perto da sua mira (dentro do FOV e visivel). Para sozinho quando voce ja esta mirando nele ou vira o mouse para longe.";
 			case "Air Brake" -> "Freia no ar quando voce solta as teclas de andar.";
 			case "Air Jump" -> "Pulos extras no ar (quantidade em Jumps).";
 			case "Air Speed" -> "Um pouco mais de velocidade no ar enquanto voce anda.";
