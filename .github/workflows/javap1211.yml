@@ -53,6 +53,7 @@ jobs:
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.LevelRenderer > out/LevelRenderer_c.txt 2>&1
           # um exemplo com bytecode das classes que mais importam
           javap -p -c -constants -cp "$M" net.minecraft.client.gui.GuiGraphics > out/GuiGraphics_c.txt 2>&1
+          for c in 'net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState' net.minecraft.client.MouseHandler net.minecraft.client.Camera net.minecraft.client.renderer.item.ItemStackRenderState; do javap -p -c -constants -cp "$M" "$c" > "out/$(echo $c | sed 's/.*\.//; s/\$/_/')_c.txt" 2>&1; done
           ls -la out
       - name: Publish
         run: |
