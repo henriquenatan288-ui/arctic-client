@@ -67,7 +67,8 @@ public class WitchClient implements ClientModInitializer {
 			}
 			f9Down = f9;
 			if (com.witch.Edition.visuals() && System.getProperty("witch.noTitleSwap") == null && client.screen != null && client.screen.getClass() == net.minecraft.client.gui.screens.TitleScreen.class) {
-				client.setScreen(new com.witch.gui.WitchTitleScreen());
+				client.setScreen(com.witch.gui.WitchEnterScreen.pending()
+						? new com.witch.gui.WitchEnterScreen() : new com.witch.gui.WitchTitleScreen());
 			}
 			while (openGui.consumeClick()) {
 				if (client.screen == null) {

@@ -9,8 +9,6 @@
     "BlockOutlineMixin",
     "KatanaSwingDurationMixin",
     "GameRendererMixin",
-    "LevelLoadingScreenMixin",
-    "ConnectScreenMixin",
     "LoadingOverlayMixin",
     "ScreenBackgroundMixin",
     "PauseScreenMixin",

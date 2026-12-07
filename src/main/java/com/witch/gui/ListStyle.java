@@ -69,7 +69,25 @@ public final class ListStyle {
 		RenderUtil.roundRect(g, cx, cy, cw, ch, r, RenderUtil.alpha(fill, a * (0.45f + 0.35f * Math.max(hv, selected ? 1f : 0f))));
 		float pulse = selected ? 0.75f + 0.25f * (float) Math.sin(System.nanoTime() / 4.0e8) : 0f;
 		float ring = Math.max(0.16f + 0.5f * hv, pulse);
+		// gradiente vertical (topo mais claro) + brilho fino no topo: da volume de vidro
+		float act = Math.max(hv, selected ? 1f : 0f);
+		g.fillGradient(cx + 3, cy + 2, cx + cw - 3, cy + ch - 2,
+				RenderUtil.alpha(0xFF2A5AA8, a * (0.05f + 0.10f * act)), RenderUtil.alpha(0xFF000000, a * 0.18f));
+		g.fill(cx + 8, cy + 1, cx + cw - 8, cy + 2, RenderUtil.alpha(0xFFFFFFFF, a * (0.10f + 0.12f * act)));
+		// faixa de luz que atravessa o cartao em hover/selecionado
+		if (act > 0.02f) {
+			float t = (System.nanoTime() / 1.0e9f * 0.55f + (System.identityHashCode(entry) & 255) / 255f) % 1.6f - 0.3f;
+			int bx = cx + Math.round(t * cw);
+			g.enableScissor(cx + 2, cy + 1, cx + cw - 2, cy + ch - 1);
+			for (int k = 0; k < 9; k++) {
+				float f = 1f - Math.abs(k - 4) / 4.5f;
+				g.fill(bx + k * 3, cy + 1, bx + k * 3 + 3, cy + ch - 1, RenderUtil.alpha(0xFFBFE0FF, a * act * 0.10f * f));
+			}
+			g.disableScissor();
+		}
 		RenderUtil.roundRing(g, cx, cy, cw, ch, r, RenderUtil.alpha(RenderUtil.mix(RING, RING_HOT, Math.max(hv, selected ? 1f : 0f)), a * ring));
+		int tint = 0xFF000000 | Mth.hsvToRgb((System.identityHashCode(entry) & 1023) / 1023f, 0.45f, 1f);
+		RenderUtil.roundRect(g, cx + 3, cy + 6, 2, Math.max(4, ch - 12), 1, RenderUtil.alpha(tint, a * (0.28f + 0.3f * act)));
 		if (selected || hv > 0.02f) {
 			int bh = Math.max(4, Math.round((ch - 12) * (selected ? 1f : hv)));
 			RenderUtil.roundRect(g, cx + 3, cy + (ch - bh) / 2, 2, bh, 1, RenderUtil.alpha(BAR, a));

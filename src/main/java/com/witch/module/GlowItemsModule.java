@@ -10,6 +10,7 @@ public class GlowItemsModule extends Module {
 	public static volatile boolean on;
 
 	public final ColorSetting color = add(new ColorSetting("Color", 7));
+	public final com.witch.setting.IntSetting thickness = add(new com.witch.setting.IntSetting("Espessura (1 fina ... 6)", 1, 6, 2, ""));
 	private String shown;
 
 	public GlowItemsModule() {

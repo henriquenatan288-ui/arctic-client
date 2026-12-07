@@ -45,14 +45,22 @@ void main() {
         c += clamp(c - ring, vec3(-0.12), vec3(0.12)) * B.w * mid;
     }
 
-    // brilho suave das luzes (anel largo de 6 px, so acima de 0.72)
+    // brilho das luzes: espiral de 12 amostras (sem padrao de estrela), so luz forte (joelho suave),
+    // mantem a cor da propria luz (tocha laranja, lanterna azulada) em vez de tingir tudo
     if (B.x > 0.0) {
         vec3 glow = vec3(0.0);
-        for (int i = 0; i < 8; i++) {
-            float a = float(i) * 0.785398 + 0.39;
-            glow += max(texture(InSampler, texCoord + vec2(cos(a), sin(a)) * px * 6.0).rgb - vec3(0.72), vec3(0.0));
+        float wsum = 0.0;
+        for (int i = 0; i < 12; i++) {
+            float r = (float(i) + 0.5) / 12.0;
+            float ang = float(i) * 2.39996;
+            vec2 o = vec2(cos(ang), sin(ang)) * sqrt(r) * px * 9.0;
+            vec3 s = texture(InSampler, texCoord + o).rgb;
+            float knee = smoothstep(0.62, 1.0, dot(s, LUM));
+            float w = 1.0 - r * 0.55;
+            glow += s * knee * w;
+            wsum += w;
         }
-        c += glow * 0.125 * B.x * vec3(1.0, 0.97, 0.9);
+        c += glow / wsum * 0.55 * B.x;
     }
 
     c *= B.z;
@@ -64,7 +72,7 @@ void main() {
 
     // contraste em curva S suave
     c = clamp(c, 0.0, 1.0);
-    c = mix(c, c * c * (3.0 - 2.0 * c), A.z);
+    c = mix(c, c * c * (3.0 - 2.0 * c), A.z * smoothstep(0.05, 0.4, dot(c, LUM)));
 
     // curva filmica: comprime so as luzes acima de 0.8 (sem estourar o branco)
     vec3 over = max(c - vec3(0.8), vec3(0.0));
@@ -72,7 +80,7 @@ void main() {
 
     // tom dividido: sombras levemente frias, luzes levemente quentes
     float lt = dot(c, LUM);
-    c *= mix(vec3(1.0 - 0.03 * B.y, 1.0, 1.0 + 0.045 * B.y), vec3(1.0 + 0.05 * B.y, 1.0 + 0.015 * B.y, 1.0 - 0.04 * B.y), smoothstep(0.15, 0.85, lt));
+    c *= mix(vec3(1.0 - 0.025 * B.y, 1.0, 1.0 + 0.035 * B.y), vec3(1.0 + 0.035 * B.y, 1.0 + 0.01 * B.y, 1.0 - 0.03 * B.y), smoothstep(0.15, 0.85, lt));
 
     float r = length((texCoord - 0.5) * vec2(OutSize.x / OutSize.y, 1.0));
     c *= 1.0 - A.w * smoothstep(0.45, 1.15, r);

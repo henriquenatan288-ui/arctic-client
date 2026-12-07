@@ -25,7 +25,7 @@ public final class ModuleDescriptions {
 			case "China Hat" -> "Chapeu em cone na cabeca, em galaxia (shader) ou spectral (translucido e brilhante). So quem usa o Arctic Client ve.";
 			case "Elytra Shader" -> "Galaxia so na elytra: nas costas (voce, outros, armor stand) e o item. Funciona sozinho, com estilo proprio.";
 			case "Players Galaxy" -> "Jogadores cobertos pela galaxia, com armadura no corpo (a elytra e do modulo Elytra Shader). 7 estilos e relevo ajustavel.";
-			case "Glow Items" -> "Linha brilhante na borda dos itens (mao, chao, quadros). Escolha a cor.";
+			case "Glow Items" -> "Contorno luminoso por fora do item (mao, chao, quadros), feito por shader. Escolha cor e espessura.";
 			case "Hide Name" -> "Esconde a scoreboard da direita inteira (limpo pra print/video).";
 			case "Jesus" -> "Andar sobre a agua.";
 			case "No Ghost Blocks" -> "Evita blocos fantasma ao quebrar/colocar.";

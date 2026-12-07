@@ -15,6 +15,12 @@ public final class GlowItems {
 	public static volatile String status;
 	public static volatile boolean statusOk;
 
+	/** Raio do contorno no espaco do item (1 unidade = o item inteiro; 1 texel de 16 = 0.0625). */
+	public static float radius() {
+		var m = com.witch.module.GlowItemsModule.instance;
+		return 0.018f * (m == null ? 2 : m.thickness.get());
+	}
+
 	public static boolean wants(ItemStack stack) {
 		return com.witch.module.GlowItemsModule.on && !failed && stack != null && !stack.isEmpty();
 	}
