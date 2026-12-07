@@ -68,7 +68,7 @@ public final class ModuleDescriptions {
 			case "Sus Chunk Finder" -> "Procura chunks suspeitas na coluna inteira (ou +/- blocos). Raio ate 64, limitado pelo alcance de chunks do servidor.";
 			case "Sus Hole Finder" -> "Procura buracos suspeitos.";
 			case "Tracers" -> "Linhas da mira ate Player/Farm/Storage ESP (estilo Meteor, bem slim).";
-			case "Trigger Bot" -> "Ataca sozinho quando a mira esta num alvo.";
+			case "Trigger Bot" -> "Ataca sozinho quando a mira esta num alvo, com reacao, carga e alcance variaveis para parecer humano.";
 			case "X-Ray Hologram" -> "Mostra minerios expostos a ar, agua ou lava (opcao Exposed only desliga o filtro). Funciona com os Tracers.";
 			case "Zoom" -> "Aproxima a visao com transicao suave.";
 			case "GUI Settings" -> "Opacidade do ClickGUI e tooltips.";
