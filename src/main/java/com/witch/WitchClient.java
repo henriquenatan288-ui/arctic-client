@@ -57,6 +57,8 @@ public class WitchClient implements ClientModInitializer {
 				category
 		));
 
+		net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.START_MAIN.register(ctx -> com.witch.module.ModuleManager.frame());
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			boolean f9 = com.mojang.blaze3d.platform.InputConstants.isKeyDown(client.getWindow(), org.lwjgl.glfw.GLFW.GLFW_KEY_F9);
 			if (f9 && !f9Down) {

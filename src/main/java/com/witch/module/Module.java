@@ -52,6 +52,9 @@ public abstract class Module {
 
 	public void onTick() {}
 
+	/** Chamado uma vez por frame renderizado (so com mundo carregado); dt em segundos. Para coisas que precisam de suavidade acima de 20 Hz. */
+	public void onFrame(float dt) {}
+
 	protected void onEnable() {}
 
 	protected void onDisable() {}

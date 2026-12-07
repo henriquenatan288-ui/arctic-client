@@ -281,6 +281,18 @@ public final class ModuleManager {
 		}
 	}
 
+	private static long lastFrameNs;
+
+	/** Despacha onFrame com o tempo real desde o frame anterior (limitado a 50 ms, para nao dar salto depois de uma pausa). */
+	public static void frame() {
+		long now = System.nanoTime();
+		float dt = lastFrameNs == 0 ? 0.016f : Math.min(0.05f, (now - lastFrameNs) / 1_000_000_000f);
+		lastFrameNs = now;
+		for (Module m : MODULES) {
+			if (m.isEnabled()) guarded(m, () -> m.onFrame(dt));
+		}
+	}
+
 	public static void tick() {
 		for (Module m : MODULES) {
 			if (m.isEnabled()) guarded(m, m::onTick);
