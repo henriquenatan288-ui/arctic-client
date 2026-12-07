@@ -20,6 +20,7 @@ public class AutoMaceModule extends Module {
 	private final IntSetting minFall = add(new IntSetting("Min fall", 2, 30, 3, " blocks"));
 	private final IntSetting players = add(new IntSetting("Players (0/1)", 0, 1, 1, ""));
 	private final IntSetting mobs = add(new IntSetting("Mobs (0/1)", 0, 1, 0, ""));
+	private final IntSetting aura = add(new IntSetting("Aura (0/1)", 0, 1, 1, ""));
 	private final IntSetting aimOnly = add(new IntSetting("Aim only (0/1)", 0, 1, 0, ""));
 
 	private static final int LOSE_TICKS = 8;   // ticks sem alvo antes de devolver o slot (histerese)
@@ -125,8 +126,23 @@ public class AutoMaceModule extends Module {
 		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
 		boolean grounded = !p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying;
 		if (grounded) {
-			restore(mc, p);
 			smashed = false; swings = 0; gap = 0;
+			// modo aura: no chao tambem bate em quem estiver ao alcance (golpe normal, com cooldown carregado)
+			if (aura.get() == 1 && p.isAlive() && !p.isSpectator() && findMace(p) >= 0) {
+				LivingEntity t = pick(mc, p);
+				if (t != null) {
+					noTarget = 0;
+					if (!equip(mc, p)) return;
+					if (!aimedAt(p, t)) { faceTarget(p, t); return; }
+					if (p.getAttackStrengthScale(0f) >= 0.95f) {
+						mc.gameMode.attack(p, t);
+						p.swing(InteractionHand.MAIN_HAND);
+					}
+					return;
+				}
+				if (++noTarget <= LOSE_TICKS) return;
+			}
+			restore(mc, p);
 			return;
 		}
 		if (smashed || p.fallDistance < minFall.get()) {
