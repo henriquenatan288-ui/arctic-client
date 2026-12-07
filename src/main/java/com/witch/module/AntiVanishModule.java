@@ -131,11 +131,7 @@ public class AntiVanishModule extends Module {
 		Map<String, String> pr = new LinkedHashMap<>();
 		for (var info : conn.getOnlinePlayers()) {
 			String name = info.getProfile().name();
-			var disp = info.getTabListDisplayName();
-			String full = disp != null ? strip(disp.getString()) : name;
-			int idx = full.indexOf(name);
-			String r = idx > 0 ? full.substring(0, idx).trim() : "Sem cargo";
-			if (r.isEmpty()) r = "Sem cargo";
+			String r = rankOf(info);
 			tmp.computeIfAbsent(r, k -> new ArrayList<>()).add(name);
 			pr.put(name, r);
 		}
@@ -172,10 +168,20 @@ public class AntiVanishModule extends Module {
 	/** Cargo (prefixo da tab) de um jogador online; "Sem cargo" se nao tiver. Funciona mesmo com o modulo parado. */
 	public static String rankOf(net.minecraft.client.multiplayer.PlayerInfo info) {
 		String name = info.getProfile().name();
-		var disp = info.getTabListDisplayName();
-		String full = disp != null ? strip(disp.getString()) : name;
+		String full = name;
+		try {
+			// o mesmo texto que o tab mostra: display name OU nome com prefixo do time (cargo do scoreboard)
+			full = strip(Minecraft.getInstance().gui.getTabList().getNameForDisplay(info).getString()).trim();
+		} catch (Throwable ignored) { }
 		int idx = full.indexOf(name);
-		String r = idx > 0 ? full.substring(0, idx).trim() : "Sem cargo";
+		String r;
+		if (idx > 0) {
+			r = full.substring(0, idx).trim();
+		} else {
+			// nick diferente do nome real: cargo = tudo antes da ultima palavra
+			int sp = full.lastIndexOf(' ');
+			r = sp > 0 ? full.substring(0, sp).trim() : "";
+		}
 		return r.isEmpty() ? "Sem cargo" : r;
 	}
 
