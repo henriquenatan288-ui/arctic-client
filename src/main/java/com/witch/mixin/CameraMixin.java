@@ -27,22 +27,20 @@ public abstract class CameraMixin {
 	protected abstract void setRotation(float yRot, float xRot);
 
 	/** Freecam: posicao livre no fim do update. */
-	@Inject(method = "update(Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"), require = 0)
-	private void witch$freecam(DeltaTracker deltaTracker, CallbackInfo ci) {
+	@Inject(method = "setup(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;ZZF)V", at = @At("TAIL"), require = 0)
+	private void witch$freecam(net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity entity, boolean det, boolean mirror, float partial, CallbackInfo ci) {
 		if (!FreecamModule.active()) return;
-		float partial = deltaTracker.getGameTimeDeltaPartialTick(true);
 		setPosition(FreecamModule.pos(partial));
 		setRotation(FreecamModule.yaw(), FreecamModule.pitch());
 		detached = true;
 	}
 
 	/** FreeLook: so a rotacao da camera (corpo fica; camera gira e atravessa parede). */
-	@Inject(method = "update(Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"), require = 0)
-	private void witch$freelook(DeltaTracker deltaTracker, CallbackInfo ci) {
+	@Inject(method = "setup(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;ZZF)V", at = @At("TAIL"), require = 0)
+	private void witch$freelook(net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity entity, boolean det, boolean mirror, float partial, CallbackInfo ci) {
 		if (FreecamModule.active() || !FreeLookModule.active()) return;
 		var p = net.minecraft.client.Minecraft.getInstance().player;
 		if (p == null) return;
-		float partial = deltaTracker.getGameTimeDeltaPartialTick(true);
 		float yaw = FreeLookModule.yaw();
 		float pitch = FreeLookModule.pitch();
 		setRotation(yaw, pitch);

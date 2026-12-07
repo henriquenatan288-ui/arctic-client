@@ -17,6 +17,7 @@ public class TracersModule extends Module implements EspSource {
 	/** Alpha padrao das cores do Meteor (127/255). */
 	private static final float ALPHA = 127f / 255f;
 
+	private final IntSetting noBob = add(new IntSetting("Sem balanco da camera (0/1)", 0, 1, 1, ""));
 	private final IntSetting range = add(new IntSetting("Max distance", 16, 256, 256, ""));
 	private final IntSetting maxTargets = add(new IntSetting("Max targets", 10, 300, 80, ""));
 	private final IntSetting height = add(new IntSetting("Height", 0, 100, 50, "%"));
@@ -38,6 +39,11 @@ public class TracersModule extends Module implements EspSource {
 	public TracersModule() {
 		super("Tracers", Category.VISUALS);
 		instance = this;
+	}
+
+	/** true = a camera nao balanca ao andar enquanto os Tracers estiverem ligados. */
+	public static boolean noBob() {
+		return instance != null && instance.isEnabled() && instance.noBob.get() == 1;
 	}
 
 	@Override

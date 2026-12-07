@@ -88,6 +88,7 @@ public final class ModuleDescriptions {
 			case "Auto Log" -> "Desconecta do servidor quando a vida fica baixa.";
 			case "Auto Mace" -> "Aura de mace: vira pro alvo ao alcance e ataca; caindo faz o smash, no chao bate normal (opcao Aura).";
 			case "Auto Base" -> "Marque 4 pontos; quebra a area camada por camada (para baixo ou para cima). Voce se posiciona.";
+			case "Shaders: Clean" -> "Mundo mais limpo e bonito: nitidez, cor viva, contraste suave e brilho nas luzes.";
 			case "Auto Mine" -> "Segura o botao de quebrar sozinho.";
 			case "Auto Replenish" -> "Repoe o item da mao com outro igual do inventario quando acaba.";
 			case "Auto Respawn" -> "Renasce sozinho ao morrer.";

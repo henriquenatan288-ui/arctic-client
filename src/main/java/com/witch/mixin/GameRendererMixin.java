@@ -14,4 +14,10 @@ public abstract class GameRendererMixin {
 	private void witch$noHurt(CallbackInfo ci) {
 		if (NoHurtCamModule.active()) ci.cancel();
 	}
+
+	/** Tracers: sem balanco de andar na camera, senao a origem das linhas fica balancando. */
+	@Inject(method = "bobView", at = @At("HEAD"), cancellable = true, require = 0)
+	private void witch$noBob(com.mojang.blaze3d.vertex.PoseStack pose, float partial, CallbackInfo ci) {
+		if (com.witch.module.TracersModule.noBob()) ci.cancel();
+	}
 }
