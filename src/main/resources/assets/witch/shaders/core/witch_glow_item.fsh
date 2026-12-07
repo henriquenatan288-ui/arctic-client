@@ -32,26 +32,22 @@ void main() {
         discard;
     }
 
-    vec2 px = 1.0 / vec2(textureSize(Sampler0, 0));
-    // borda: o texel encosta em vazio (4 vizinhos + diagonais). Segunda faixa: vazio a 2 texels.
+    // linha FINA: so a metade externa (0.45 texel) dos texels que encostam em vazio, por face (4 vizinhos)
+    vec2 sz = vec2(textureSize(Sampler0, 0));
+    vec2 f = fract(texCoord0 * sz);
+    vec2 px = 1.0 / sz;
     float e1 = 0.0;
-    float e2 = 0.0;
-    for (int j = -1; j <= 1; j++) {
-        for (int i = -1; i <= 1; i++) {
-            if (i == 0 && j == 0) continue;
-            float w = (i == 0 || j == 0) ? 1.0 : 0.7;
-            e1 = max(e1, (1.0 - solid(texCoord0 + vec2(float(i), float(j)) * px)) * w);
-            e2 = max(e2, (1.0 - solid(texCoord0 + vec2(float(i), float(j)) * px * 2.0)) * w);
-        }
-    }
+    if (solid(texCoord0 + vec2( 1.0, 0.0) * px) < 0.5) e1 = max(e1, 1.0 - smoothstep(0.0, 0.45, 1.0 - f.x));
+    if (solid(texCoord0 + vec2(-1.0, 0.0) * px) < 0.5) e1 = max(e1, 1.0 - smoothstep(0.0, 0.45, f.x));
+    if (solid(texCoord0 + vec2(0.0,  1.0) * px) < 0.5) e1 = max(e1, 1.0 - smoothstep(0.0, 0.45, 1.0 - f.y));
+    if (solid(texCoord0 + vec2(0.0, -1.0) * px) < 0.5) e1 = max(e1, 1.0 - smoothstep(0.0, 0.45, f.y));
     float t = GameTime * 1200.0 * 8.0;
-    float pulse = 0.82 + 0.18 * sin(t * 2.5 + (texCoord0.x + texCoord0.y) * 40.0);
+    float pulse = 0.9 + 0.1 * sin(t * 2.5 + (texCoord0.x + texCoord0.y) * 40.0);
     vec3 glow = vec3(GLOW_R, GLOW_G, GLOW_B);
 
-    vec3 base = tex.rgb;
-    vec3 col = base;
-    col = mix(col, glow * 0.9, e2 * (1.0 - e1) * 0.45);              // brilho suave por dentro
-    col = mix(col, mix(glow, vec3(1.0), 0.5) * 1.6 * pulse, e1 * 0.95); // linha da borda
+    vec3 col = tex.rgb;
+    // branco luminoso, so um toque da cor escolhida
+    col = mix(col, mix(glow, vec3(1.0), 0.8) * 1.7 * pulse, e1 * 0.97);
 
     vec4 color = vec4(col, tex.a);
     color *= vertexColor * ColorModulator;

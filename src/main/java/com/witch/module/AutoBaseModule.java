@@ -1,11 +1,15 @@
 package com.witch.module;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.witch.setting.IntSetting;
+import com.witch.setting.KeybindSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -28,6 +32,9 @@ public class AutoBaseModule extends Module {
 	private final IntSetting clear = add(new IntSetting("Clear points (0/1)", 0, 1, 0, ""));
 	private final IntSetting height = add(new IntSetting("Height", 1, 64, 1, " layers"));
 	private final IntSetting dir = add(new IntSetting("Direction (0 down/1 up)", 0, 1, 0, ""));
+	private final KeybindSetting addKey = add(new KeybindSetting("Add point key"));
+	private final KeybindSetting removeKey = add(new KeybindSetting("Remove point key"));
+	private final IntSetting walk = add(new IntSetting("Auto walk (0/1)", 0, 1, 1, ""));
 	private final IntSetting perTick = add(new IntSetting("Blocks per tick", 1, 4, 1, ""));
 
 	private final List<BlockPos> points = new ArrayList<>();
@@ -39,6 +46,9 @@ public class AutoBaseModule extends Module {
 	private int stall = 0;
 	private long lastMsg = 0L;
 	private boolean done = false;
+	private boolean walking = false;
+	private int stuck = 0;
+	private net.minecraft.world.phys.Vec3 lastPos = null;
 	private final java.util.Set<Long> skipped = new java.util.HashSet<>();
 
 	public AutoBaseModule() {
@@ -56,6 +66,87 @@ public class AutoBaseModule extends Module {
 		var mc = Minecraft.getInstance();
 		if (mc.gameMode != null) mc.gameMode.stopDestroyBlock();
 		current = null;
+		stopWalking(mc);
+	}
+
+	private boolean pressed(KeybindSetting k, Minecraft mc) {
+		int key = k.key();
+		if (key == 0) { k.wasDown = false; return false; }
+		boolean down = InputConstants.isKeyDown(mc.getWindow(), key);
+		boolean edge = down && !k.wasDown && mc.screen == null;
+		k.wasDown = down;
+		return edge;
+	}
+
+	/** Devolve as teclas de andar ao estado fisico do teclado (soltas, a menos que o usuario esteja apertando). */
+	private void stopWalking(Minecraft mc) {
+		if (!walking) return;
+		walking = false;
+		stuck = 0;
+		lastPos = null;
+		try {
+			for (var kb : new net.minecraft.client.KeyMapping[] {mc.options.keyUp, mc.options.keyJump}) {
+				kb.setDown(InputConstants.isKeyDown(mc.getWindow(), kb.getDefaultKey().getValue()));
+			}
+		} catch (Throwable ignored) {
+			mc.options.keyUp.setDown(false);
+			mc.options.keyJump.setDown(false);
+		}
+	}
+
+	private void addPoint(Minecraft mc, LocalPlayer p) {
+		BlockPos b = null;
+		if (mc.hitResult instanceof BlockHitResult bhr && bhr.getType() == HitResult.Type.BLOCK) b = bhr.getBlockPos();
+		if (b == null) b = p.blockPosition().below();
+		if (points.size() >= 4) points.clear();
+		points.add(b.immutable());
+		layer = 0; done = false; skipped.clear();
+		p.displayClientMessage(Component.literal("[Auto Base] ponto " + points.size() + "/4: "
+				+ b.getX() + " " + b.getY() + " " + b.getZ()), false);
+	}
+
+	private void removePoint(LocalPlayer p) {
+		if (points.isEmpty()) return;
+		BlockPos b = points.remove(points.size() - 1);
+		layer = 0; done = false; skipped.clear();
+		p.displayClientMessage(Component.literal("[Auto Base] ponto removido (" + b.getX() + " " + b.getY() + " " + b.getZ()
+				+ "), restam " + points.size() + "/4"), false);
+	}
+
+	/** Anda ate ficar ao alcance de 'to'. Para antes de queda (>=3 blocos), lava, fogo ou magma. */
+	private void walkToward(Minecraft mc, LocalPlayer p, BlockPos to) {
+		double dx = to.getX() + 0.5 - p.getX(), dz = to.getZ() + 0.5 - p.getZ();
+		float want = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+		float diff = Mth.wrapDegrees(want - p.getYRot());
+		float step = Mth.clamp(diff, -35f, 35f);
+		p.setYRot(p.getYRot() + step);
+		p.yRotO = p.getYRot();
+		// olha 1 bloco a frente: nao anda se for cair fundo ou entrar em lava/fogo/magma
+		double rad = Math.toRadians(p.getYRot());
+		BlockPos ahead = BlockPos.containing(p.getX() - Math.sin(rad) * 1.0, p.getY(), p.getZ() + Math.cos(rad) * 1.0);
+		boolean ground = false, hazard = false;
+		for (int i = 0; i <= 3; i++) {
+			BlockState st = mc.level.getBlockState(ahead.below(i));
+			if (st.is(Blocks.LAVA) || st.is(Blocks.FIRE) || st.is(Blocks.MAGMA_BLOCK) || st.is(Blocks.CACTUS)) hazard = true;
+			if (!st.isAir() && st.getFluidState().isEmpty()) { ground = true; break; }
+		}
+		if (hazard || !ground) {
+			stopWalking(mc);
+			say(p, "caminho inseguro (queda/lava) - va ate " + to.getX() + " " + to.getY() + " " + to.getZ());
+			return;
+		}
+		// travado: sem sair do lugar por ~3 s
+		var pos = p.position();
+		if (lastPos != null && pos.distanceToSqr(lastPos) < 0.0025) stuck++; else stuck = 0;
+		lastPos = pos;
+		if (stuck > 60) {
+			stopWalking(mc);
+			say(p, "travado - va ate " + to.getX() + " " + to.getY() + " " + to.getZ());
+			return;
+		}
+		walking = true;
+		mc.options.keyUp.setDown(Math.abs(diff) < 50f);
+		mc.options.keyJump.setDown(p.onGround() && p.horizontalCollision);
 	}
 
 	private void say(LocalPlayer p, String s) {
@@ -92,16 +183,19 @@ public class AutoBaseModule extends Module {
 		LocalPlayer p = mc.player;
 		if (p == null || mc.level == null || mc.gameMode == null) return;
 
+		// um jogador marcado no Anti Vanish apareceu: desliga na hora (antes de qualquer outra coisa)
+		String danger = AntiVanishModule.markedPlayerInWorld();
+		if (danger != null) {
+			p.displayClientMessage(Component.literal("[Auto Base] " + danger + " apareceu - desativado"), false);
+			setEnabled(false);
+			return;
+		}
+
+		if (pressed(addKey, mc)) addPoint(mc, p);
+		if (pressed(removeKey, mc)) removePoint(p);
 		if (mark.get() == 1) {
 			mark.set(0);
-			BlockPos b = null;
-			if (mc.hitResult instanceof BlockHitResult bhr && bhr.getType() == HitResult.Type.BLOCK) b = bhr.getBlockPos();
-			if (b == null) b = p.blockPosition().below();
-			if (points.size() >= 4) points.clear();
-			points.add(b.immutable());
-			layer = 0; done = false; skipped.clear();
-			p.displayClientMessage(Component.literal("[Auto Base] ponto " + points.size() + "/4: "
-					+ b.getX() + " " + b.getY() + " " + b.getZ()), false);
+			addPoint(mc, p);
 		}
 		if (clear.get() == 1) {
 			clear.set(0);
@@ -110,9 +204,9 @@ public class AutoBaseModule extends Module {
 			p.displayClientMessage(Component.literal("[Auto Base] pontos limpos"), false);
 		}
 
-		if (mc.screen != null || !p.isAlive() || p.isSpectator()) return;
+		if (mc.screen != null || !p.isAlive() || p.isSpectator()) { stopWalking(mc); return; }
 		if (points.size() < 4) { say(p, "marque 4 pontos (" + points.size() + "/4)"); return; }
-		if (done) return;
+		if (done) { stopWalking(mc); return; }
 
 		int[] r = rect();
 		if (r[1] - r[0] >= MAX_SIDE || r[3] - r[2] >= MAX_SIDE) {
@@ -155,6 +249,11 @@ public class AutoBaseModule extends Module {
 			broken++;
 			if (breakable(mc.level, current)) break; // survival: este bloco ainda leva ticks
 		}
+		if (broken == 0 && farBlock != null && walk.get() == 1) {
+			walkToward(mc, p, farBlock);
+			return;
+		}
+		if (broken > 0 || farBlock == null) stopWalking(mc);
 		if (broken == 0 && farBlock != null) {
 			say(p, "chegue perto: " + farBlock.getX() + " " + farBlock.getY() + " " + farBlock.getZ()
 					+ " (" + remaining + " faltam, camada " + (layer + 1) + "/" + height.get() + ")");

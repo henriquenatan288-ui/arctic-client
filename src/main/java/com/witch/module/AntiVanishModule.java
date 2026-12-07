@@ -146,6 +146,18 @@ public class AntiVanishModule extends Module {
 		playerRank = pr;
 	}
 
+	/** Nome de um player marcado que esteja carregado no mundo (qualquer distancia), ou null. Vale mesmo com este modulo desligado. */
+	public static String markedPlayerInWorld() {
+		var mc = Minecraft.getInstance();
+		if (mc.level == null || mc.player == null || DANGEROUS.isEmpty()) return null;
+		for (Player p : mc.level.players()) {
+			if (p == mc.player) continue;
+			String n = p.getGameProfile().name();
+			if (DANGEROUS.contains(n.toLowerCase(java.util.Locale.ROOT))) return n;
+		}
+		return null;
+	}
+
 	public static boolean isDangerous(String name) {
 		return DANGEROUS.contains(name.toLowerCase(java.util.Locale.ROOT));
 	}

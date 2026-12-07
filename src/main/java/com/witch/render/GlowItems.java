@@ -29,16 +29,14 @@ public final class GlowItems {
 		if (c != null) return c;
 		try {
 			float r = ((q >> 6) & 7) / 7f, g = ((q >> 3) & 7) / 7f, b = (q & 7) / 7f;
-			var f = net.minecraft.client.renderer.RenderPipelines.class.getDeclaredField("ITEM_SNIPPET");
-			f.setAccessible(true);
-			var snippet = (com.mojang.blaze3d.pipeline.RenderPipeline.Snippet) f.get(null);
-			var pipe = com.mojang.blaze3d.pipeline.RenderPipeline.builder(snippet)
+			var pipe = com.mojang.blaze3d.pipeline.RenderPipeline.builder(net.minecraft.client.renderer.RenderPipelines.ENTITY_SNIPPET)
 					.withLocation("pipeline/witch_glow_item_" + q)
 					.withFragmentShader(Identifier.fromNamespaceAndPath("witch", "core/witch_glow_item"))
 					.withShaderDefine("ALPHA_CUTOUT", 0.1f)
 					.withShaderDefine("GLOW_R", r)
 					.withShaderDefine("GLOW_G", g)
 					.withShaderDefine("GLOW_B", b)
+					.withCull(false)
 					.build();
 			try {
 				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
@@ -50,7 +48,6 @@ public final class GlowItems {
 			var setup = net.minecraft.client.renderer.rendertype.RenderSetup.builder(pipe)
 					.withTexture("Sampler0", net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_ITEMS)
 					.useLightmap().useOverlay().affectsCrumbling()
-					.setOutline(net.minecraft.client.renderer.rendertype.RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 					.createRenderSetup();
 			c = net.minecraft.client.renderer.rendertype.RenderType.create("witch_glow_item_" + q, setup);
 			CACHE.put(q, c);

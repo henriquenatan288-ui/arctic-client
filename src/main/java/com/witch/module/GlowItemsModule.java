@@ -9,7 +9,7 @@ public class GlowItemsModule extends Module {
 	public static GlowItemsModule instance;
 	public static volatile boolean on;
 
-	public final ColorSetting color = add(new ColorSetting("Color", 1));
+	public final ColorSetting color = add(new ColorSetting("Color", 7));
 	private String shown;
 
 	public GlowItemsModule() {
