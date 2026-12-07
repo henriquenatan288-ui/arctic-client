@@ -27,6 +27,9 @@ import java.util.TreeMap;
 public class AntiVanishModule extends Module {
 	private static final double ALERT_RANGE = 20.0;
 	private static final long ALERT_HOLD_MS = 3200L;
+	/** Depois de alertar, so alerta de novo se o player ficar fora do alcance por este tempo. */
+	private static final long REARM_MS = 8000L;
+	private final Map<String, Long> lastInRange = new java.util.HashMap<>();
 
 	private static AntiVanishModule instance;
 	private static volatile Map<String, List<String>> ranks = new LinkedHashMap<>();
@@ -58,6 +61,7 @@ public class AntiVanishModule extends Module {
 		alertName = null;
 		alertPlayer = null;
 		alertUntil = 0L;
+		lastInRange.clear();
 	}
 
 	@Override
@@ -85,36 +89,39 @@ public class AntiVanishModule extends Module {
 			return;
 		}
 
-		AbstractClientPlayer closest = null;
+		long now = System.currentTimeMillis();
+		AbstractClientPlayer fresh = null;
+		String freshName = null;
 		double best = ALERT_RANGE * ALERT_RANGE;
-		String closestName = null;
 		for (Player p : level.players()) {
 			if (p == me || p.isSpectator() || !(p instanceof AbstractClientPlayer acp)) continue;
 			String name = p.getGameProfile().name();
-			if (!DANGEROUS.contains(name.toLowerCase(java.util.Locale.ROOT))) continue;
+			String key = name.toLowerCase(java.util.Locale.ROOT);
+			if (!DANGEROUS.contains(key)) continue;
 			double dx = p.getX() - me.getX();
 			double dy = p.getY() - me.getY();
 			double dz = p.getZ() - me.getZ();
 			double d2 = dx * dx + dy * dy + dz * dz;
-			if (d2 <= best) {
+			if (d2 > ALERT_RANGE * ALERT_RANGE) continue;
+			// "novo" = nao estava no alcance recentemente; so esses disparam alerta
+			Long seen = lastInRange.put(key, now);
+			boolean isNew = seen == null || now - seen > REARM_MS;
+			if (isNew && d2 <= best) {
 				best = d2;
-				closest = acp;
-				closestName = name;
+				fresh = acp;
+				freshName = name;
 			}
 		}
-
-		if (closest != null) {
-			long now = System.currentTimeMillis();
-			if (alertName == null || !alertName.equals(closestName)) {
-				alertStarted = now;
-			}
-			alertName = closestName;
-			alertPlayer = closest;
+		if (fresh != null) {
+			alertName = freshName;
+			alertPlayer = fresh;
+			alertStarted = now;
 			alertUntil = now + ALERT_HOLD_MS;
-		} else if (System.currentTimeMillis() > alertUntil) {
+		} else if (now > alertUntil) {
 			alertName = null;
 			alertPlayer = null;
 		}
+		if (lastInRange.size() > 64) lastInRange.values().removeIf(t -> now - t > REARM_MS);
 	}
 
 	private void refreshRanks(Minecraft mc) {
