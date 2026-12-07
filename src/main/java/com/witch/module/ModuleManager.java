@@ -33,6 +33,7 @@ public final class ModuleManager {
 		MODULES.add(new AutoCrystalModule());
 		MODULES.add(new AutoAnchorModule());
 		MODULES.add(new AutoMaceModule());
+		MODULES.add(new AutoBaseModule());
 		MODULES.add(new SurroundModule());
 		MODULES.add(new MoveModules.HighJump());
 		MODULES.add(new MoveModules.LongJump());
