@@ -17,7 +17,7 @@ import net.minecraft.world.phys.EntityHitResult;
  * quase nunca ficava no alvo e o modulo raramente atacava). "Aim only" volta ao modo antigo.
  */
 public class AutoMaceModule extends Module {
-	private final IntSetting minFall = add(new IntSetting("Min fall", 2, 30, 3, " blocks"));
+	private final IntSetting minFall = add(new IntSetting("Min fall", 2, 30, 2, " blocks"));
 	private final IntSetting players = add(new IntSetting("Players (0/1)", 0, 1, 1, ""));
 	private final IntSetting mobs = add(new IntSetting("Mobs (0/1)", 0, 1, 0, ""));
 	private final IntSetting aura = add(new IntSetting("Aura (0/1)", 0, 1, 1, ""));
@@ -150,13 +150,11 @@ public class AutoMaceModule extends Module {
 			if (noTarget > LOSE_TICKS) restore(mc, p);
 			return;
 		}
-		LivingEntity le = pick(mc, p);
-		if (le == null) {
-			if (++noTarget > LOSE_TICKS) restore(mc, p);
-			return;
-		}
-		noTarget = 0;
+		// passou da altura minima: ja pega a mace, mesmo sem alvo (o slot so volta ao pousar)
 		if (!equip(mc, p)) return;
+		LivingEntity le = pick(mc, p);
+		if (le == null) return;
+		noTarget = 0;
 		// NAO espera o cooldown: trocar de item zera o cooldown de ataque (a mace leva ~1.6 s pra carregar),
 		// entao esperar carga fazia o modulo nunca bater durante a queda. O bonus do smash vem da queda.
 		// Anticheats (Grim, Vulcan...) descartam o hit se a mira que o SERVIDOR conhece nao passa pelo alvo.
