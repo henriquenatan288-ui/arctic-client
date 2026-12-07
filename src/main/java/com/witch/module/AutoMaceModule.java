@@ -2,6 +2,7 @@ package com.witch.module;
 
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -68,6 +69,32 @@ public class AutoMaceModule extends Module {
 		return p.isWithinEntityInteractionRange(le, 0.0);
 	}
 
+	private static net.minecraft.world.phys.Vec3 aimPoint(net.minecraft.client.player.LocalPlayer p, LivingEntity le) {
+		var b = le.getBoundingBox();
+		var eye = p.getEyePosition();
+		double y = Mth.clamp(eye.y, b.minY + 0.2, b.maxY - 0.2); // altura do olho, dentro da hitbox
+		return new net.minecraft.world.phys.Vec3(le.getX(), y, le.getZ());
+	}
+
+	private static float[] anglesTo(net.minecraft.client.player.LocalPlayer p, net.minecraft.world.phys.Vec3 t) {
+		var eye = p.getEyePosition();
+		double dx = t.x - eye.x, dy = t.y - eye.y, dz = t.z - eye.z;
+		float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+		float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+		return new float[] {yaw, Mth.clamp(pitch, -90f, 90f)};
+	}
+
+	private static boolean aimedAt(net.minecraft.client.player.LocalPlayer p, LivingEntity le) {
+		float[] a = anglesTo(p, aimPoint(p, le));
+		return Math.abs(Mth.wrapDegrees(a[0] - p.getYRot())) < 6f && Math.abs(a[1] - p.getXRot()) < 8f;
+	}
+
+	private static void faceTarget(net.minecraft.client.player.LocalPlayer p, LivingEntity le) {
+		float[] a = anglesTo(p, aimPoint(p, le));
+		p.setYRot(a[0]); p.setXRot(a[1]);
+		p.yRotO = a[0]; p.xRotO = a[1];
+	}
+
 	/** Procura a mace: hotbar (0..8) ou inventario principal (menu 9..35). Retorna indice de menu ou -1. */
 	private static int findMace(net.minecraft.client.player.LocalPlayer p) {
 		for (int i = 0; i < 9; i++) if (p.getInventory().getItem(i).is(Items.MACE)) return 36 + i;
@@ -116,6 +143,10 @@ public class AutoMaceModule extends Module {
 		if (!equip(mc, p)) return;
 		// NAO espera o cooldown: trocar de item zera o cooldown de ataque (a mace leva ~1.6 s pra carregar),
 		// entao esperar carga fazia o modulo nunca bater durante a queda. O bonus do smash vem da queda.
+		// Anticheats (Grim, Vulcan...) descartam o hit se a mira que o SERVIDOR conhece nao passa pelo alvo.
+		// Alvo escolhido por proximidade nao esta na mira, entao: vira pra ele neste tick e ataca no proximo,
+		// depois do pacote de rotacao ter sido enviado.
+		if (!aimedAt(p, le)) { faceTarget(p, le); gap = 0; return; }
 		if (swings > 0 && ++gap < 3) return;
 		mc.gameMode.attack(p, le);
 		p.swing(InteractionHand.MAIN_HAND);
