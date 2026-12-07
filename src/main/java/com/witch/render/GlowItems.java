@@ -36,6 +36,7 @@ public final class GlowItems {
 					.withShaderDefine("GLOW_R", r)
 					.withShaderDefine("GLOW_G", g)
 					.withShaderDefine("GLOW_B", b)
+					.withSampler("Sampler1")
 					.withCull(false)
 					.build();
 			try {

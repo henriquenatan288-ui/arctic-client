@@ -10,13 +10,14 @@ import net.minecraft.resources.Identifier;
  * vinheta). Cede a vez para Filter e Cosmic FX (so um post effect por vez) e para a visao de creeper/aranha.
  */
 public class CleanShaderModule extends Module {
+	public final IntSetting style = add(new IntSetting("Estilo (1 natural 2 vivo 3 cinema)", 1, 3, 2, ""));
 	public final IntSetting level = add(new IntSetting("Intensidade (1 leve ... 3 forte)", 1, 3, 2, ""));
 
 	private Identifier applied;
 	private boolean warned;
 
 	public CleanShaderModule() {
-		super("Shaders: Clean", Category.VISUALS);
+		super("Shaders: Clean", Category.SHADERS);
 	}
 
 	private static boolean ours(Identifier id) {
@@ -39,7 +40,7 @@ public class CleanShaderModule extends Module {
 			return;
 		}
 		if (cur != null && !ours(cur)) return; // visao de creeper/aranha: deixa o jogo mandar
-		Identifier want = Identifier.fromNamespaceAndPath("witch", "clean_" + level.get());
+		Identifier want = Identifier.fromNamespaceAndPath("witch", "clean_" + style.get() + "_" + level.get());
 		if (want.equals(cur) && want.equals(applied)) return;
 		try {
 			gr.setPostEffect(want);
