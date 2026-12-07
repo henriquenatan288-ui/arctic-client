@@ -86,7 +86,7 @@ public final class ModuleDescriptions {
 			case "Auto Gap" -> "Come maca dourada sozinho quando a vida cai abaixo do Min HP.";
 			case "Auto Jump" -> "Pula sozinho enquanto voce anda.";
 			case "Auto Log" -> "Desconecta do servidor quando a vida fica baixa.";
-			case "Auto Mace" -> "Troca para a maca e ataca ao cair de uma altura minima.";
+			case "Auto Mace" -> "Ao cair com alvo ao alcance, pega a mace (hotbar ou inventario), ataca uma vez com cooldown carregado e devolve o slot.";
 			case "Auto Mine" -> "Segura o botao de quebrar sozinho.";
 			case "Auto Replenish" -> "Repoe o item da mao com outro igual do inventario quando acaba.";
 			case "Auto Respawn" -> "Renasce sozinho ao morrer.";

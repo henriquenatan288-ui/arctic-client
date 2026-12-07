@@ -2,6 +2,7 @@ package com.witch.module;
 
 import com.witch.setting.IntSetting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -20,7 +21,13 @@ public class AutoMaceModule extends Module {
 	private final IntSetting mobs = add(new IntSetting("Mobs (0/1)", 0, 1, 0, ""));
 	private final IntSetting aimOnly = add(new IntSetting("Aim only (0/1)", 0, 1, 0, ""));
 
-	private int back = -1;
+	private static final int LOSE_TICKS = 8;   // ticks sem alvo antes de devolver o slot (histerese)
+
+	private int back = -1;        // slot da hotbar a restaurar (mace ja estava na hotbar)
+	private int swapMenu = -1;    // slot do menu (9..35) de onde a mace veio, se veio do inventario
+	private int swapHotbar = -1;  // slot da hotbar usado no swap
+	private int noTarget = 0;
+	private boolean smashed = false; // ja atacou nesta queda
 
 	public AutoMaceModule() {
 		super("Auto Mace", Category.UTILITY);
@@ -28,14 +35,18 @@ public class AutoMaceModule extends Module {
 
 	@Override
 	protected void onEnable() {
-		back = -1;
+		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0; smashed = false;
+	}
+
+	@Override
+	protected void onDisable() {
+		var p = Minecraft.getInstance().player;
+		if (p != null) restore(Minecraft.getInstance(), p);
 	}
 
 	private LivingEntity pick(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
-		// 1) o que esta na mira, se valido
 		if (mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() instanceof LivingEntity le && valid(p, le)) return le;
 		if (aimOnly.get() == 1) return null;
-		// 2) o mais perto ao alcance de ataque
 		LivingEntity best = null;
 		double bd = 1e9;
 		for (LivingEntity le : mc.level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(p.entityInteractionRange() + 1.5))) {
@@ -56,31 +67,65 @@ public class AutoMaceModule extends Module {
 		return p.isWithinEntityInteractionRange(le, 0.0);
 	}
 
+	/** Procura a mace: hotbar (0..8) ou inventario principal (menu 9..35). Retorna indice de menu ou -1. */
+	private static int findMace(net.minecraft.client.player.LocalPlayer p) {
+		for (int i = 0; i < 9; i++) if (p.getInventory().getItem(i).is(Items.MACE)) return 36 + i;
+		for (int i = 9; i < 36; i++) if (p.getInventory().getItem(i).is(Items.MACE)) return i;
+		return -1;
+	}
+
+	/** Garante a mace na mao. Retorna true se ja esta (ou ficou) na mao principal. */
+	private boolean equip(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
+		if (p.getMainHandItem().is(Items.MACE)) return true;
+		int m = findMace(p);
+		if (m < 0) return false;
+		int sel = p.getInventory().getSelectedSlot();
+		if (m >= 36) {
+			if (back < 0 && swapMenu < 0) back = sel;
+			p.getInventory().setSelectedSlot(m - 36);
+		} else {
+			if (swapMenu < 0) { swapMenu = m; swapHotbar = sel; }
+			mc.gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, m, sel, ClickType.SWAP, p);
+		}
+		return p.getMainHandItem().is(Items.MACE);
+	}
+
 	@Override
 	public void onTick() {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
 		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
-		if (back >= 0 && !p.getMainHandItem().is(Items.MACE)) back = -1;
-		if (!p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying) {
-			restore(p);
+		boolean grounded = !p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying;
+		if (grounded) {
+			restore(mc, p);
+			smashed = false;
 			return;
 		}
-		if (p.fallDistance < minFall.get()) { restore(p); return; }
-		LivingEntity le = pick(mc, p);
-		if (le == null) { restore(p); return; }
-
-		if (!p.getMainHandItem().is(Items.MACE)) {
-			int prev = p.getInventory().getSelectedSlot();
-			if (!CombatUtil.select(p, Items.MACE)) return;
-			back = prev;
+		if (smashed || p.fallDistance < minFall.get()) {
+			if (smashed) noTarget++;
+			if (noTarget > LOSE_TICKS) restore(mc, p);
+			return;
 		}
+		LivingEntity le = pick(mc, p);
+		if (le == null) {
+			if (++noTarget > LOSE_TICKS) restore(mc, p);
+			return;
+		}
+		noTarget = 0;
+		if (!equip(mc, p)) return;
+		// so ataca com o cooldown carregado (spam zera o cooldown e perde o dano do smash)
+		if (p.getAttackStrengthScale(0f) < 0.9f) return;
 		mc.gameMode.attack(p, le);
 		p.swing(InteractionHand.MAIN_HAND);
+		smashed = true;
+		noTarget = 0;
 	}
 
-	private void restore(net.minecraft.client.player.LocalPlayer p) {
+	private void restore(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
+		if (swapMenu >= 0 && mc.gameMode != null && mc.screen == null) {
+			mc.gameMode.handleInventoryMouseClick(p.inventoryMenu.containerId, swapMenu, swapHotbar, ClickType.SWAP, p);
+		}
 		if (back >= 0 && back < 9) p.getInventory().setSelectedSlot(back);
-		back = -1;
+		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0;
 	}
 }
