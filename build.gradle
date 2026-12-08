@@ -33,7 +33,16 @@ loom {
 	}
 }
 
-// PORT 1.21.11: testes visuais (gametest) desligados nesta branch ate serem portados.
+// Testes visuais (gametest) para a simulacao: runClientGametest. Mesma config da branch 26.2 (fabric-api configureTests).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "witch-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
 
 processResources {
 	inputs.property "version", project.version
