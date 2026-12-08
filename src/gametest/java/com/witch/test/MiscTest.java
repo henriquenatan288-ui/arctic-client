@@ -22,7 +22,7 @@ public class MiscTest implements FabricClientGameTest {
 	@Override public void runTest(ClientGameTestContext c) {
 		c.waitTicks(20);
 		try (var sp = c.worldBuilder().create()) {
-			sp.getClientLevel().waitForChunksRender();
+			c.waitTicks(60);
 			var srv = sp.getServer();
 			c.waitTicks(30);
 			srv.runCommand("gamemode survival @p");

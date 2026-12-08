@@ -11,7 +11,7 @@ public class WitchGametest implements FabricClientGameTest {
 		context.waitTicks(120);
 		context.takeScreenshot("01-title");
 		try (var sp = context.worldBuilder().create()) {
-			sp.getClientLevel().waitForChunksRender();
+			context.waitTicks(60);
 			context.waitTicks(20);
 			context.takeScreenshot("03-world");
 			context.runOnClient(mc -> {
@@ -33,7 +33,7 @@ public class WitchGametest implements FabricClientGameTest {
 			context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
 			context.waitTicks(30);
 			context.takeScreenshot("07-inventory");
-			context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options, false)));
+			context.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, mc.options)));
 			context.waitTicks(30);
 			context.takeScreenshot("08-options");
 			context.runOnClient(mc -> mc.setScreen(new com.witch.gui.HudEditScreen()));
