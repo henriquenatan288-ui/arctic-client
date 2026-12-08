@@ -155,7 +155,7 @@ public class SpotifyModule extends Module {
 			var path = tracks.get(MusicPlayer.current);
 			String n = MusicPlayer.nameOf(path);
 			int i = n.indexOf(" - ");
-			artist = i > 0 ? n.substring(0, i) : "Arctic Player";
+			artist = i > 0 ? n.substring(0, i) : "Night Player";
 			title = i > 0 ? n.substring(i + 3) : n;
 			isPlaying = MusicPlayer.isPlaying();
 			pos = MusicPlayer.position();

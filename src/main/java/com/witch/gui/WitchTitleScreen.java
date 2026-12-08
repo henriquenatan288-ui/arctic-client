@@ -20,7 +20,7 @@ public class WitchTitleScreen extends Screen {
 	private final float[] hoverAnim = new float[5];
 
 	public WitchTitleScreen() {
-		super(Component.literal("Arctic Client"));
+		super(Component.literal("Night Client"));
 	}
 
 	@Override
@@ -82,7 +82,7 @@ public class WitchTitleScreen extends Screen {
 		}
 
 		float fa = Minimal.easeOut((age - 0.6f) / 0.8f);
-		Minimal.spaced(g, "ARCTIC CLIENT  /  MINECRAFT 26.2", 14, h - 16, 0.62f, 2f, Minimal.faint(), fa, false);
+		Minimal.spaced(g, "NIGHT CLIENT  /  MINECRAFT 1.21.11", 14, h - 16, 0.62f, 2f, Minimal.faint(), fa, false);
 		String credit = "MADE BY BISTECK";
 		Minimal.spaced(g, credit, w - 14 - Minimal.spacedWidth(credit, 0.62f, 2f), h - 16, 0.62f, 2f, Minimal.faint(), fa, false);
 	}

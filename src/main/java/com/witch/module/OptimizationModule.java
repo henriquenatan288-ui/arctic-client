@@ -53,7 +53,7 @@ public class OptimizationModule extends Module {
 		try {
 			r.run();
 		} catch (Throwable t) {
-			System.out.println("[Witch] optimization: " + what + ": " + t);
+			System.out.println("[Night] optimization: " + what + ": " + t);
 		}
 	}
 
@@ -80,7 +80,7 @@ public class OptimizationModule extends Module {
 			orig.store(out, "Valores originais (Witch Optimization)");
 		} catch (Throwable t) {
 			// sem backup em disco os originais so sobrevivem enquanto o jogo estiver aberto
-			System.out.println("[Witch] optimization: nao consegui salvar o backup: " + t);
+			System.out.println("[Night] optimization: nao consegui salvar o backup: " + t);
 		}
 	}
 

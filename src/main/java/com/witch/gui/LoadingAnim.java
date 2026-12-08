@@ -141,7 +141,7 @@ public final class LoadingAnim {
 		// ---- nome e porcentagem
 		float sc = Math.max(2f, Math.min(5f, h / 110f));
 		float ty = h * 0.73f - FontUtil.height() * sc / 2f;
-		Minimal.spaced(g, "ARCTIC", w / 2f, ty, sc, sc * 2.5f, 0xFFFFFFFF, a, true, ti * 1000f / 140f);
+		Minimal.spaced(g, "NIGHT", w / 2f, ty, sc, sc * 2.5f, 0xFFFFFFFF, a, true, ti * 1000f / 140f);
 		float pa = a * ease3((ti - 1.4f) / 0.6f);
 		if (pa > 0.01f && exit <= 0f) {
 			String pct = Math.round(shown * 100f) + "%";

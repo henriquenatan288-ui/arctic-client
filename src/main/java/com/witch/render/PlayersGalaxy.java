@@ -43,7 +43,7 @@ public final class PlayersGalaxy {
 			try {
 				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
-				System.out.println("[Witch] players galaxy: register falhou: " + t);
+				System.out.println("[Night] players galaxy: register falhou: " + t);
 			}
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(pipe);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou neste aparelho");
@@ -58,7 +58,7 @@ public final class PlayersGalaxy {
 			FAILED[key] = true;
 			status = "shader FALHOU (skin normal)";
 			statusOk = false;
-			System.out.println("[Witch] players galaxy: motivo: " + t);
+			System.out.println("[Night] players galaxy: motivo: " + t);
 			t.printStackTrace();
 			return null;
 		}
@@ -92,7 +92,7 @@ public final class PlayersGalaxy {
 			FAILED[key] = true;
 			status = "shader FALHOU (skin normal)";
 			statusOk = false;
-			System.out.println("[Witch] players galaxy: type falhou: " + t);
+			System.out.println("[Night] players galaxy: type falhou: " + t);
 			return null;
 		}
 	}

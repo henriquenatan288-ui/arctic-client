@@ -49,7 +49,7 @@ public class CleanShaderModule extends Module {
 			if (!warned) {
 				warned = true;
 				Toasts.push("Shaders: Clean - nao consegui ativar", false);
-				System.out.println("[Witch] clean shader: " + t);
+				System.out.println("[Night] clean shader: " + t);
 			}
 		}
 	}

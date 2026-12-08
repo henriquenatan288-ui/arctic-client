@@ -34,7 +34,7 @@ public final class GalaxyTools {
 	private static void report(String msg, boolean ok) {
 		statusOk = ok;
 		status = msg;
-		System.out.println("[Witch] galaxia: " + msg);
+		System.out.println("[Night] galaxia: " + msg);
 	}
 
 	/** 1 = textura animada (troca o modelo do item; funciona em qualquer GPU), 2 = shader proprio (experimental). */
@@ -107,7 +107,7 @@ public final class GalaxyTools {
 			if (!swapReported) { swapReported = true; report("animada OK", true); }
 			return c;
 		} catch (Throwable t) {
-			if (!swapReported) { swapReported = true; report("animada FALHOU", false); System.out.println("[Witch] galaxia: motivo: " + t); }
+			if (!swapReported) { swapReported = true; report("animada FALHOU", false); System.out.println("[Night] galaxia: motivo: " + t); }
 			return stack;
 		}
 	}
@@ -143,7 +143,7 @@ public final class GalaxyTools {
 			try {
 				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
-				System.out.println("[Witch] galaxia: register falhou: " + t);
+				System.out.println("[Night] galaxia: register falhou: " + t);
 			}
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(pipe);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou neste aparelho");
@@ -153,7 +153,7 @@ public final class GalaxyTools {
 		} catch (Throwable t) {
 			failedPipes.add(key);
 			report(what + ": shader FALHOU (textura normal)", false);
-			System.out.println("[Witch] galaxia: motivo: " + t);
+			System.out.println("[Night] galaxia: motivo: " + t);
 			t.printStackTrace();
 			return null;
 		}
@@ -184,7 +184,7 @@ public final class GalaxyTools {
 		} catch (Throwable t) {
 			failedPipes.add(kind * 16 + style);
 			report("shader FALHOU (textura normal)", false);
-			System.out.println("[Witch] galaxia: type falhou: " + t);
+			System.out.println("[Night] galaxia: type falhou: " + t);
 			return null;
 		}
 	}

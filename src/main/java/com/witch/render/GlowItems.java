@@ -53,7 +53,7 @@ public final class GlowItems {
 			try {
 				pipe = net.minecraft.client.renderer.RenderPipelines.register(pipe);
 			} catch (Throwable t) {
-				System.out.println("[Witch] glow items: register falhou: " + t);
+				System.out.println("[Night] glow items: register falhou: " + t);
 			}
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(pipe);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou neste aparelho");
@@ -70,7 +70,7 @@ public final class GlowItems {
 			failed = true;
 			status = "shader FALHOU (item normal)";
 			statusOk = false;
-			System.out.println("[Witch] glow items: motivo: " + t);
+			System.out.println("[Night] glow items: motivo: " + t);
 			t.printStackTrace();
 			return null;
 		}

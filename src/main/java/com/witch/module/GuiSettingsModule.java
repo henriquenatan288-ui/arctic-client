@@ -13,7 +13,7 @@ public class GuiSettingsModule extends Module {
 	private final IntSetting opacity = add(new IntSetting("Window opacity", 0, 100, 12, "%"));
 	private final IntSetting menuOpacity = add(new IntSetting("Menu opacity", 5, 100, 100, "%"));
 	private final IntSetting menuTheme = add(new IntSetting("Tema do menu (1 escuro, 2 claro)", 1, 2, 1, ""));
-	private final IntSetting style = add(new IntSetting("Estilo do ClickGUI (1 abas e barras, 2 janelas, 3 Arctic)", 1, 3, 3, ""));
+	private final IntSetting style = add(new IntSetting("Estilo do ClickGUI (1 abas e barras, 2 janelas, 3 Night)", 1, 3, 3, ""));
 	private final IntSetting tooltips = add(new IntSetting("Tooltips (0/1)", 0, 1, 1, ""));
 	private final IntSetting guiShader = add(new IntSetting("Shader do ClickGUI (0/1)", 0, 1, 1, ""));
 	private final IntSetting glass = add(new IntSetting("Liquid glass (0/1)", 0, 1, 0, ""));

@@ -35,7 +35,7 @@ public final class FireItems {
 				reg.setAccessible(true);
 				pipe = (com.mojang.blaze3d.pipeline.RenderPipeline) reg.invoke(null, pipe);
 			} catch (Throwable t) {
-				System.out.println("[Witch] katana fire: register falhou: " + t);
+				System.out.println("[Night] katana fire: register falhou: " + t);
 			}
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(pipe);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou neste aparelho");
@@ -53,7 +53,7 @@ public final class FireItems {
 		} catch (Throwable t) {
 			failed = true;
 			status = "fogo shader FALHOU";
-			System.out.println("[Witch] katana fire: motivo: " + t);
+			System.out.println("[Night] katana fire: motivo: " + t);
 			t.printStackTrace();
 			return null;
 		}

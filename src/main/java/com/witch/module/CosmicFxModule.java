@@ -63,7 +63,7 @@ public class CosmicFxModule extends Module implements EspSource {
 			applied = want;
 		} catch (Throwable t) {
 			applied = null;
-			System.out.println("[Witch] cosmic shader: " + t);
+			System.out.println("[Night] cosmic shader: " + t);
 		}
 	}
 

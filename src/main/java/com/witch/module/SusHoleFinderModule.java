@@ -249,7 +249,7 @@ public class SusHoleFinderModule extends Module implements EspSource {
 			scanTick();
 		} catch (Throwable t) {
 			results = List.of();
-			System.err.println("[Witch] Sus Hole Finder: " + t);
+			System.err.println("[Night] Sus Hole Finder: " + t);
 			t.printStackTrace();
 		}
 	}

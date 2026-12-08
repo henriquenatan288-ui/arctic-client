@@ -47,7 +47,7 @@ public class FilterModule extends Module {
 			if (!warned) {
 				warned = true;
 				Toasts.push("Filter: nao consegui ativar o efeito", false);
-				System.out.println("[Witch] filter: " + t);
+				System.out.println("[Night] filter: " + t);
 			}
 		}
 	}

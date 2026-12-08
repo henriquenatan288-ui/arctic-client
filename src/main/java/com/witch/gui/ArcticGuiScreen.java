@@ -85,7 +85,7 @@ public class ArcticGuiScreen extends Screen {
 	}
 
 	public ArcticGuiScreen(Module openSettings) {
-		super(Component.literal("Arctic Client"));
+		super(Component.literal("Night Client"));
 		if (openSettings != null) {
 			current = openSettings.category;
 			EXPANDED.add(openSettings);
@@ -196,7 +196,7 @@ public class ArcticGuiScreen extends Screen {
 		// marca e nome
 		int lw = 16;
 		WitchLogo.draw(g, wx + 12, wy + (HEAD_H - WitchLogo.height(lw)) / 2, lw, a, 0xFFFFFFFF);
-		Minimal.spaced(g, "ARCTIC", wx + 34, wy + (HEAD_H - fh) / 2f, 1f, 3f, 0xFFFFFFFF, a, false);
+		Minimal.spaced(g, "NIGHT", wx + 34, wy + (HEAD_H - fh) / 2f, 1f, 3f, 0xFFFFFFFF, a, false);
 
 		// busca
 		int sx = searchX(), sy = wy + 5, sw = searchW(), sh = HEAD_H - 10;

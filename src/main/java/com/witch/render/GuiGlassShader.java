@@ -29,7 +29,7 @@ public final class GuiGlassShader {
 			try {
 				p = net.minecraft.client.renderer.RenderPipelines.register(p);
 			} catch (Throwable t) {
-				System.out.println("[Witch] gui glass: register falhou: " + t);
+				System.out.println("[Night] gui glass: register falhou: " + t);
 			}
 			var compiled = RenderSystem.getDevice().precompilePipeline(p);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou");

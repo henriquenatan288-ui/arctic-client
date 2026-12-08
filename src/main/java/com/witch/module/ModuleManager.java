@@ -314,10 +314,10 @@ public final class ModuleManager {
 			m.failStreak = 0;
 		} catch (Throwable t) {
 			m.failStreak++;
-			System.err.println("[Witch] modulo '" + m.name + "' falhou (" + m.failStreak + "/" + MAX_FAILS + "): " + t);
+			System.err.println("[Night] modulo '" + m.name + "' falhou (" + m.failStreak + "/" + MAX_FAILS + "): " + t);
 			t.printStackTrace();
 			if (m.failStreak < MAX_FAILS && !(t instanceof Error)) return;
-			System.err.println("[Witch] modulo '" + m.name + "' desligado");
+			System.err.println("[Night] modulo '" + m.name + "' desligado");
 			m.failStreak = 0;
 			try {
 				m.setEnabled(false);

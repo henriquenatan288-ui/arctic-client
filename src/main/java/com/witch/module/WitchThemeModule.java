@@ -5,7 +5,7 @@ public class WitchThemeModule extends Module {
 	private static final String[] PARTS = {"Filter", "Ambient Dust"};
 
 	public WitchThemeModule() {
-		super("Witch Theme", Category.VISUALS);
+		super("Night Theme", Category.VISUALS);
 	}
 
 	private static void set(boolean on) {

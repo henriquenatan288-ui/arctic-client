@@ -119,14 +119,14 @@ public final class Config {
 								try {
 									if (s.has(st.name)) st.fromNumber(s.get(st.name).getAsDouble());
 								} catch (Exception bad) {
-									System.err.println("[Witch] ajuste invalido ignorado: " + m.name + "/" + st.name);
+									System.err.println("[Night] ajuste invalido ignorado: " + m.name + "/" + st.name);
 								}
 							}
 						}
 						if (o.has("enabled")) m.setEnabled(o.get("enabled").getAsBoolean());
 					}
 				} catch (Throwable bad) {
-					System.err.println("[Witch] config de '" + m.name + "' ignorada: " + bad);
+					System.err.println("[Night] config de '" + m.name + "' ignorada: " + bad);
 				}
 				m.toggleAnim = m.isEnabled() ? 1f : 0f;
 			}

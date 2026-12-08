@@ -62,7 +62,7 @@ public final class PlasmaSky {
 				r.setAccessible(true);
 				p = (RenderPipeline) r.invoke(null, p);
 			} catch (Throwable t) {
-				System.out.println("[Witch] " + v.name + ": register falhou: " + t);
+				System.out.println("[Night] " + v.name + ": register falhou: " + t);
 			}
 			var compiled = RenderSystem.getDevice().precompilePipeline(p);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou");
