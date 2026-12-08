@@ -40,7 +40,76 @@ public final class Minimal {
 		int hx = Math.round(w * (0.80f + 0.05f * (float) Math.cos(sec * 0.08)));
 		int hy = Math.round(h * (0.78f + 0.04f * (float) Math.sin(sec * 0.10)));
 		RenderUtil.glow(g, hx, hy, Math.round(h * 0.8f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF22283A, lt ? 0.45f : 0.16f));
-		if (petals) petals(g, w, h, sec, 1f);
+		if (petals) constellations(g, w, h, sec, 1f);
+	}
+
+	// ---- constelacoes: pontos de estrela ligados por linhas finas, flutuando devagar e cintilando ----
+	private static final int CONS = 5;
+	private static final float[][][] CSTAR = new float[CONS][][]; // [constelacao][estrela] = {x, y, brilho, fase}
+	private static final float[] CX = new float[CONS], CY = new float[CONS], CSC = new float[CONS], CPH = new float[CONS];
+	private static final int[][][] CLINK = new int[CONS][][];
+
+	static {
+		java.util.Random r = new java.util.Random(77);
+		for (int c = 0; c < CONS; c++) {
+			int n = 5 + r.nextInt(3);
+			CSTAR[c] = new float[n][4];
+			float ax = 0f, ay = 0f;
+			for (int i = 0; i < n; i++) {
+				// caminho que anda para o lado com desvio vertical: parece uma figura, nao uma nuvem
+				ax += 0.35f + r.nextFloat() * 0.5f;
+				ay += (r.nextFloat() - 0.5f) * 0.9f;
+				CSTAR[c][i][0] = ax; CSTAR[c][i][1] = ay;
+				CSTAR[c][i][2] = 0.45f + r.nextFloat() * 0.55f;
+				CSTAR[c][i][3] = r.nextFloat() * 6.28f;
+			}
+			// liga em corrente e fecha um ramo
+			CLINK[c] = new int[n][];
+			for (int i = 0; i < n - 1; i++) CLINK[c][i] = new int[] {i, i + 1};
+			CLINK[c][n - 1] = new int[] {Math.max(0, n / 2 - 1), Math.min(n - 1, n / 2 + 1)};
+			CX[c] = (c + 0.5f) / CONS + (r.nextFloat() - 0.5f) * 0.06f;
+			CY[c] = 0.15f + r.nextFloat() * 0.7f;
+			CSC[c] = 0.55f + r.nextFloat() * 0.5f;
+			CPH[c] = r.nextFloat() * 6.28f;
+		}
+	}
+
+	/** Constelacoes tenues no fundo (substituem as petalas): derivam devagar, as estrelas cintilam. */
+	public static void constellations(GuiGraphics g, int w, int h, double sec, float alpha) {
+		boolean lt = light();
+		int col = lt ? 0xFF6E7488 : 0xFFD6E4FF;
+		float unit = Math.min(w, h) * 0.22f;
+		for (int c = 0; c < CONS; c++) {
+			float[][] st = CSTAR[c];
+			float drift = (float) Math.sin(sec * 0.05 + CPH[c]);
+			float ox = w * CX[c] - st[st.length - 1][0] * unit * CSC[c] * 0.5f + drift * 14f;
+			float oy = h * CY[c] + (float) Math.cos(sec * 0.04 + CPH[c]) * 10f;
+			// linhas
+			for (int[] l : CLINK[c]) {
+				float x0 = ox + st[l[0]][0] * unit * CSC[c], y0 = oy + st[l[0]][1] * unit * CSC[c];
+				float x1 = ox + st[l[1]][0] * unit * CSC[c], y1 = oy + st[l[1]][1] * unit * CSC[c];
+				float dx = x1 - x0, dy = y1 - y0;
+				float len = (float) Math.sqrt(dx * dx + dy * dy);
+				if (len < 2f) continue;
+				g.pose().pushMatrix();
+				g.pose().translate(x0, y0);
+				g.pose().rotate((float) Math.atan2(dy, dx));
+				g.fill(0, 0, Math.round(len), 1, RenderUtil.alpha(col, 0.13f * alpha));
+				g.pose().popMatrix();
+			}
+			// estrelas
+			for (float[] s : st) {
+				float tw = 0.55f + 0.45f * (float) Math.sin(sec * (0.9 + s[2]) + s[3]);
+				int x = Math.round(ox + s[0] * unit * CSC[c]), y = Math.round(oy + s[1] * unit * CSC[c]);
+				float a = alpha * s[2] * tw;
+				RenderUtil.glow(g, x, y, 7 + Math.round(5 * s[2]), RenderUtil.alpha(col, 0.07f * a));
+				g.fill(x - 1, y - 1, x + 1, y + 1, RenderUtil.alpha(col, 0.85f * a));
+				if (s[2] > 0.8f) { // as mais brilhantes ganham cruz fina
+					g.fill(x - 4, y, x + 4, y + 1, RenderUtil.alpha(col, 0.28f * a));
+					g.fill(x, y - 4, x + 1, y + 4, RenderUtil.alpha(col, 0.28f * a));
+				}
+			}
+		}
 	}
 
 	private static final Identifier PETAL = Identifier.fromNamespaceAndPath("witch", "textures/gui/petal.png");

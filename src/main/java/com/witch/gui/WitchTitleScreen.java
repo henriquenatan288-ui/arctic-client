@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 /** Tela inicial minimalista do Witch Client: fundo suave, marca fina no topo, menu em texto e o personagem 3D. */
 public class WitchTitleScreen extends Screen {
 	private static final String[] LABELS = {"SINGLEPLAYER", "MULTIPLAYER", "OPTIONS", "CLIENT", "QUIT"};
-	private static final String[] SUBS = {"Your worlds, offline and private", "Servers and LAN games", "Video, audio and controls", "Arctic modules and HUD", "Close the game"};
+	private static final String[] SUBS = {"Your worlds, offline and private", "Servers and LAN games", "Video, audio and controls", "Night modules and HUD", "Close the game"};
 	private long last = 0L;
 	private final long born = System.currentTimeMillis();
 	private int menuX, menuY, itemW = 170, itemH = 32;
@@ -50,6 +50,14 @@ public class WitchTitleScreen extends Screen {
 		menuY = Math.max(86, h / 2 - itemH * 5 / 2 + 12);
 
 		float ia = Minimal.easeOut((age - 0.1f) / 0.7f);
+		// painel liquid glass atras do menu: desliza da esquerda e acende as bordas
+		{
+			float pa = Minimal.easeOut((age - 0.05f) / 0.7f);
+			int px = menuX - 30 - Math.round((1f - pa) * 40f), py = menuY - 74;
+			int pw = itemW + 96, ph = itemH * LABELS.length + 92;
+			float hot = 0.25f + 0.15f * (float) Math.sin(sec * 0.8);
+			ListStyle.panel(g, this, px, py, pw, ph, pa, hot);
+		}
 		Minimal.spaced(g, "WELCOME BACK", menuX, menuY - 58 + (1f - ia) * 6f, 0.7f, 3f, Minimal.dim(), ia, false);
 		g.pose().pushMatrix();
 		g.pose().translate((float) menuX, menuY - 44 + (1f - ia) * 6f);
@@ -197,6 +205,12 @@ public class WitchTitleScreen extends Screen {
 			int cx = x + mw / 2;
 			RenderUtil.softShadow(g, cx - mw / 2, groundY - 3, mw, 6, 12, RenderUtil.alpha(0xFF000000, Minimal.light() ? 0.22f : 0.55f));
 			float fx = (float) Math.min(1.0, Math.max(0.0, (k - 0.6) / 0.4)); // efeitos dos modulos aparecem quando ele chega
+			// vitrine liquid glass atras do personagem, aparece conforme ele chega
+			{
+				float va = (float) Math.min(1.0, Math.max(0.0, (k - 0.15) / 0.5));
+				int vw = (int) (mw * 1.7f), vx = cx - vw / 2, vy = y - 34;
+				ListStyle.panel(g, skinWidget, vx, vy, vw, groundY + 14 - vy, va * 0.9f, 0.2f + 0.2f * fx);
+			}
 			MenuEffects.orbit(g, cx, y + mh / 2, mw, mh, sec, false, fx);
 			Minimal.hairline(g, cx, groundY, mw * 2, 0.9f);
 			double travel = Math.max(1, w - stopX);
