@@ -11,14 +11,13 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Visual das listas "Meus mundos" e "Servidores": cada linha vira um cartao de vidro azul-marinho com contorno que
- * acende no hover, barra lateral e anel pulsante no item selecionado, e entrada deslizando em cascata ao abrir a tela.
+ * Visual das listas "Meus mundos" e "Servidores": cada linha vira um cartao liquid glass preto fosco com luzes
+ * correndo pelas bordas (acendem no hover e no item selecionado) e entrada deslizando em cascata ao abrir a tela.
  * So desenha: nao mexe em posicao, clique, rolagem nem no conteudo da linha (icone, nome, ping...), que continua o do jogo.
  */
 public final class ListStyle {
 	private ListStyle() {}
 
-	private static final int FILL = 0xFF0B1730, FILL_HOT = 0xFF1B3A72, RING = 0xFFE3F1FF, RING_HOT = 0xFF8EC5FF, BAR = 0xFF8EC5FF;
 	private static final long INTRO_MS = 380, STAGGER_MS = 45;
 	private static final int MAX_STAGGER = 10;
 
@@ -59,52 +58,74 @@ public final class ListStyle {
 		return s[0];
 	}
 
-	/** Desenha o cartao de uma linha. p = progresso da entrada (0..1). */
+	private static final int CYAN = 0xFF63D8FF, VIOLET = 0xFFB28CFF;
+	private static final float SEG = 10f;
+
+	/** Cartao liquid glass preto fosco; luzes correm pelas bordas (cometa) e acendem no hover/selecao. p = entrada 0..1. */
 	public static void card(GuiGraphics g, Object entry, int x, int y, int w, int h, boolean hovered, boolean selected, float p) {
 		float hv = hover(entry, hovered);
 		float a = Mth.clamp(p * 1.4f, 0f, 1f);
-		int cx = x - 4, cy = y - 2, cw = w + 8, ch = h;
-		int r = 6;
-		int fill = RenderUtil.mix(FILL, FILL_HOT, selected ? 1f : hv);
-		RenderUtil.roundRect(g, cx, cy, cw, ch, r, RenderUtil.alpha(fill, a * (0.45f + 0.35f * Math.max(hv, selected ? 1f : 0f))));
-		float pulse = selected ? 0.75f + 0.25f * (float) Math.sin(System.nanoTime() / 4.0e8) : 0f;
-		float ring = Math.max(0.16f + 0.5f * hv, pulse);
-		// gradiente vertical (topo mais claro) + brilho fino no topo: da volume de vidro
 		float act = Math.max(hv, selected ? 1f : 0f);
-		g.fillGradient(cx + 3, cy + 2, cx + cw - 3, cy + ch - 2,
-				RenderUtil.alpha(0xFF2A5AA8, a * (0.05f + 0.10f * act)), RenderUtil.alpha(0xFF000000, a * 0.18f));
-		g.fill(cx + 8, cy + 1, cx + cw - 8, cy + 2, RenderUtil.alpha(0xFFFFFFFF, a * (0.10f + 0.12f * act)));
-		// faixa de luz que atravessa o cartao em hover/selecionado
-		if (act > 0.02f) {
-			float t = (System.nanoTime() / 1.0e9f * 0.55f + (System.identityHashCode(entry) & 255) / 255f) % 1.6f - 0.3f;
-			int bx = cx + Math.round(t * cw);
-			g.enableScissor(cx + 2, cy + 1, cx + cw - 2, cy + ch - 1);
-			for (int k = 0; k < 9; k++) {
-				float f = 1f - Math.abs(k - 4) / 4.5f;
-				g.fill(bx + k * 3, cy + 1, bx + k * 3 + 3, cy + ch - 1, RenderUtil.alpha(0xFFBFE0FF, a * act * 0.10f * f));
+		int cx = x - 4, cy = y - 2, cw = w + 8, ch = h;
+		int r = 8;
+		// corpo: preto fosco, quase opaco
+		RenderUtil.roundRect(g, cx, cy, cw, ch, r, RenderUtil.alpha(0xFF08080B, a * (0.80f + 0.10f * act)));
+		// brilho liquido no topo (meia altura), bem sutil: da o aspecto de vidro sem deixar de ser fosco
+		g.fillGradient(cx + 4, cy + 2, cx + cw - 4, cy + ch / 2, RenderUtil.alpha(0xFFFFFFFF, a * (0.05f + 0.05f * act)), 0x00FFFFFF);
+		g.fillGradient(cx + 4, cy + ch - ch / 3, cx + cw - 4, cy + ch - 2, 0x00000000, RenderUtil.alpha(0xFF000000, a * 0.25f));
+		// contorno fino neutro, para as curvas dos cantos
+		RenderUtil.roundRing(g, cx, cy, cw, ch, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.07f + 0.10f * act)));
+		edgeLights(g, entry, cx, cy, cw, ch, r, a, act, selected);
+	}
+
+	/** Luz em cometa correndo pelo perimetro reto do cartao; cor desliza entre ciano e violeta. */
+	private static void edgeLights(GuiGraphics g, Object entry, int cx, int cy, int cw, int ch, int r, float a, float act, boolean selected) {
+		float t = System.nanoTime() / 1.0e9f;
+		float phase = (System.identityHashCode(entry) & 1023) / 1023f;
+		float head = (t * (selected ? 0.24f : 0.15f) + phase) % 1f;
+		float tail = selected ? 0.30f : 0.20f;
+		float horiz = cw - 2 * r, vert = ch - 2 * r;
+		float total = 2 * horiz + 2 * vert;
+		float base = 0.08f + 0.22f * act;
+		float peak = 0.55f + 0.40f * act;
+		for (float d = 0; d < total; d += SEG) {
+			float len = Math.min(SEG, total - d);
+			float u = (d + len / 2f) / total;
+			float behind = ((head - u) % 1f + 1f) % 1f;
+			float i = behind < tail ? (1f - behind / tail) : 0f;
+			i *= i;
+			float al = a * Math.min(1f, base + peak * i);
+			if (al < 0.02f) continue;
+			int col = RenderUtil.alpha(RenderUtil.mix(CYAN, VIOLET, 0.5f + 0.5f * (float) Math.sin((u + t * 0.05f) * 6.2832f)), al);
+			int th = i > 0.45f ? 2 : 1;
+			int l = Math.round(len) + 1;
+			if (d < horiz) { // topo, esquerda -> direita
+				int px = cx + r + Math.round(d);
+				g.fill(px, cy, px + l, cy + th, col);
+			} else if (d < horiz + vert) { // direita, cima -> baixo
+				int py = cy + r + Math.round(d - horiz);
+				g.fill(cx + cw - th, py, cx + cw, py + l, col);
+			} else if (d < 2 * horiz + vert) { // base, direita -> esquerda
+				int px = cx + cw - r - Math.round(d - horiz - vert) - l;
+				g.fill(px, cy + ch - th, px + l, cy + ch, col);
+			} else { // esquerda, baixo -> cima
+				int py = cy + ch - r - Math.round(d - 2 * horiz - vert) - l;
+				g.fill(cx, py, cx + th, py + l, col);
 			}
-			g.disableScissor();
-		}
-		RenderUtil.roundRing(g, cx, cy, cw, ch, r, RenderUtil.alpha(RenderUtil.mix(RING, RING_HOT, Math.max(hv, selected ? 1f : 0f)), a * ring));
-		int tint = 0xFF000000 | Mth.hsvToRgb((System.identityHashCode(entry) & 1023) / 1023f, 0.45f, 1f);
-		RenderUtil.roundRect(g, cx + 3, cy + 6, 2, Math.max(4, ch - 12), 1, RenderUtil.alpha(tint, a * (0.28f + 0.3f * act)));
-		if (selected || hv > 0.02f) {
-			int bh = Math.max(4, Math.round((ch - 12) * (selected ? 1f : hv)));
-			RenderUtil.roundRect(g, cx + 3, cy + (ch - bh) / 2, 2, bh, 1, RenderUtil.alpha(BAR, a));
 		}
 	}
 
 	/** Painel translucido atras da lista, com as bordas de cima e baixo esmaecendo. */
 	public static void backdrop(GuiGraphics g, AbstractSelectionList<?> l) {
 		int x = l.getX(), y = l.getY(), r = l.getRight(), b = l.getBottom();
-		g.fill(x, y, r, b, 0x38000000);
+		g.fill(x, y, r, b, 0x70000000);
 		g.fillGradient(x, y, r, y + 10, 0x50000000, 0x00000000);
 		g.fillGradient(x, b - 10, r, b, 0x00000000, 0x50000000);
 	}
 
 	/** Linhas finas azuis no topo e no pe da lista, no lugar das imagens de separador do jogo. */
 	public static void separators(GuiGraphics g, AbstractSelectionList<?> l) {
-		g.fill(l.getX(), l.getY() - 1, l.getRight(), l.getY(), RenderUtil.alpha(RING_HOT, 0.35f));
-		g.fill(l.getX(), l.getBottom(), l.getRight(), l.getBottom() + 1, RenderUtil.alpha(RING_HOT, 0.35f));
+		g.fill(l.getX(), l.getY() - 1, l.getRight(), l.getY(), RenderUtil.alpha(0xFFFFFFFF, 0.14f));
+		g.fill(l.getX(), l.getBottom(), l.getRight(), l.getBottom() + 1, RenderUtil.alpha(0xFFFFFFFF, 0.14f));
 	}
 }
