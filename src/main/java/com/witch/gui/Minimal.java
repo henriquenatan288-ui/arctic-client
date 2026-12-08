@@ -40,7 +40,7 @@ public final class Minimal {
 		int hx = Math.round(w * (0.80f + 0.05f * (float) Math.cos(sec * 0.08)));
 		int hy = Math.round(h * (0.78f + 0.04f * (float) Math.sin(sec * 0.10)));
 		RenderUtil.glow(g, hx, hy, Math.round(h * 0.8f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF22283A, lt ? 0.45f : 0.16f));
-		if (petals) constellations(g, w, h, sec, 1f);
+		if (petals) constellations(g, w, h, sec, 0.5f);
 	}
 
 	// ---- constelacoes: pontos de estrela ligados por linhas finas, flutuando devagar e cintilando ----
@@ -116,7 +116,7 @@ public final class Minimal {
 			float drift = (float) Math.sin(sec * 0.05 + CPH[c]);
 			float ox = w * gs * CX[c] - st[st.length - 1][0] * unit * CSC[c] * 0.5f + drift * 14f * gs;
 			float oy = h * gs * CY[c] + (float) Math.cos(sec * 0.04 + CPH[c]) * 10f * gs;
-			int lc = RenderUtil.alpha(col, 0.10f * alpha);
+			int lc = RenderUtil.alpha(col, 0.06f * alpha);
 			for (int[] l : CLINK[c]) {
 				devLine(g, Math.round(ox + st[l[0]][0] * unit * CSC[c]), Math.round(oy + st[l[0]][1] * unit * CSC[c]),
 						Math.round(ox + st[l[1]][0] * unit * CSC[c]), Math.round(oy + st[l[1]][1] * unit * CSC[c]), lc);
@@ -126,8 +126,8 @@ public final class Minimal {
 				int x = Math.round(ox + s[0] * unit * CSC[c]), y = Math.round(oy + s[1] * unit * CSC[c]);
 				float a = alpha * s[2] * tw;
 				int r = s[2] > 0.8f ? 1 : 0;
-				g.fill(x - r, y - r, x + 1 + r, y + 1 + r, RenderUtil.alpha(col, 0.8f * a));
-				RenderUtil.glow(g, x, y, Math.round(gs * 5), RenderUtil.alpha(col, 0.05f * a));
+				g.fill(x - r, y - r, x + 1 + r, y + 1 + r, RenderUtil.alpha(col, 0.55f * a));
+				RenderUtil.glow(g, x, y, Math.round(gs * 4), RenderUtil.alpha(col, 0.03f * a));
 				if (s[2] > 0.8f) {
 					int arm = Math.round(gs * 3);
 					g.fill(x - arm, y, x + arm + 1, y + 1, RenderUtil.alpha(col, 0.2f * a));

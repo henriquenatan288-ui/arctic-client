@@ -54,12 +54,15 @@ public abstract class ListStyleMixin {
 		g.pose().translate(-slide, 0f);
 		witch$pushed = true;
 		ListStyle.card(g, e, ex, ey, ew, eh, hov, l.getSelected() == e, p);
+		// o texto da linha (nome, MOTD, ping) nao pode sair do cartao
+		g.enableScissor(ex, ey, ex + ew, ey + eh);
 	}
 
 	@Inject(method = "renderItem", at = @At("RETURN"), require = 0)
 	private void witch$itemTail(GuiGraphics g, int mx, int my, float delta, @Coerce Object e, CallbackInfo ci) {
 		if (!witch$pushed) return;
 		witch$pushed = false;
+		g.disableScissor();
 		g.pose().popMatrix();
 	}
 }
