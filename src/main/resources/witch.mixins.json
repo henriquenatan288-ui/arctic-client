@@ -24,7 +24,7 @@
     "EntityRendererNametagMixin",
     "ItemModelResolverMixin",
     "ItemStackRenderStateMixin",
-		"LayerRenderStateMixin",
+
     "LivingEntityRendererMixin",
     "LivingEntityRenderStateMixin",
     "DissolveRendererMixin",
