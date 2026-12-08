@@ -15,6 +15,8 @@ layout(std140) uniform CleanConfig {
     vec4 A; // x nitidez, y vibrancia, z contraste, w vinheta
     vec4 B; // x brilho suave (bloom), y tom dividido, z exposicao, w clareza
     vec4 C; // reservado
+    vec4 D; // rgb tinta do estilo, w forca da tinta
+    vec4 E; // rgb elevacao das sombras (cor do estilo), w forca
 };
 
 out vec4 fragColor;
@@ -84,6 +86,10 @@ void main() {
 
     float r = length((texCoord - 0.5) * vec2(OutSize.x / OutSize.y, 1.0));
     c *= 1.0 - A.w * smoothstep(0.45, 1.15, r);
+
+    // estilo (Fantasia / Love / Por do sol): tinta global e sombras levemente coloridas; zero nos estilos 1-3
+    c = mix(c, c * D.rgb, D.w);
+    c += E.rgb * E.w * (1.0 - smoothstep(0.2, 0.7, dot(c, LUM)));
 
     fragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }
