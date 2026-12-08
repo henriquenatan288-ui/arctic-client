@@ -12,6 +12,7 @@
     "ScreenBackgroundMixin",
     "PauseScreenMixin",
     "ListStyleMixin",
+    "JoinMultiplayerScreenMixin",
     "ChatComponentMixin",
     "LivingEntityMixin",
     "FogRendererMixin",

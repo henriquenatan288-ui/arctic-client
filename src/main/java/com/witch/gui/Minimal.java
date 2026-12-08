@@ -74,42 +74,68 @@ public final class Minimal {
 		}
 	}
 
-	/** Constelacoes tenues no fundo (substituem as petalas): derivam devagar, as estrelas cintilam. */
+	/** Linha de 1 pixel de TELA (pose ja em escala 1/guiScale) por trechos horizontais/verticais: nitida e barata. */
+	private static void devLine(GuiGraphics g, int x0, int y0, int x1, int y1, int col) {
+		int dx = x1 - x0, dy = y1 - y0;
+		if (Math.abs(dx) >= Math.abs(dy)) {
+			if (dx == 0) return;
+			int sx = dx > 0 ? 1 : -1, n = Math.abs(dx);
+			int runStart = 0, curY = y0;
+			for (int i = 1; i <= n; i++) {
+				int y = y0 + Math.round(dy * (float) i / n);
+				if (y != curY || i == n) {
+					int xa = x0 + sx * runStart, xb = x0 + sx * (i == n && y == curY ? i + 1 : i);
+					g.fill(Math.min(xa, xb), curY, Math.max(xa, xb), curY + 1, col);
+					runStart = i; curY = y;
+				}
+			}
+		} else {
+			int sy = dy > 0 ? 1 : -1, n = Math.abs(dy);
+			int runStart = 0, curX = x0;
+			for (int i = 1; i <= n; i++) {
+				int x = x0 + Math.round(dx * (float) i / n);
+				if (x != curX || i == n) {
+					int ya = y0 + sy * runStart, yb = y0 + sy * (i == n && x == curX ? i + 1 : i);
+					g.fill(curX, Math.min(ya, yb), curX + 1, Math.max(ya, yb), col);
+					runStart = i; curX = x;
+				}
+			}
+		}
+	}
+
+	/** Constelacoes tenues no fundo: desenhadas em pixels de tela (linhas de 1 px, estrelas pequenas), sem serrilhado de escala. */
 	public static void constellations(GuiGraphics g, int w, int h, double sec, float alpha) {
 		boolean lt = light();
 		int col = lt ? 0xFF6E7488 : 0xFFD6E4FF;
-		float unit = Math.min(w, h) * 0.22f;
+		float gs = (float) Math.max(1.0, net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale());
+		float unit = Math.min(w, h) * 0.22f * gs;
+		g.pose().pushMatrix();
+		g.pose().scale(1f / gs, 1f / gs);
 		for (int c = 0; c < CONS; c++) {
 			float[][] st = CSTAR[c];
 			float drift = (float) Math.sin(sec * 0.05 + CPH[c]);
-			float ox = w * CX[c] - st[st.length - 1][0] * unit * CSC[c] * 0.5f + drift * 14f;
-			float oy = h * CY[c] + (float) Math.cos(sec * 0.04 + CPH[c]) * 10f;
-			// linhas
+			float ox = w * gs * CX[c] - st[st.length - 1][0] * unit * CSC[c] * 0.5f + drift * 14f * gs;
+			float oy = h * gs * CY[c] + (float) Math.cos(sec * 0.04 + CPH[c]) * 10f * gs;
+			int lc = RenderUtil.alpha(col, 0.10f * alpha);
 			for (int[] l : CLINK[c]) {
-				float x0 = ox + st[l[0]][0] * unit * CSC[c], y0 = oy + st[l[0]][1] * unit * CSC[c];
-				float x1 = ox + st[l[1]][0] * unit * CSC[c], y1 = oy + st[l[1]][1] * unit * CSC[c];
-				float dx = x1 - x0, dy = y1 - y0;
-				float len = (float) Math.sqrt(dx * dx + dy * dy);
-				if (len < 2f) continue;
-				g.pose().pushMatrix();
-				g.pose().translate(x0, y0);
-				g.pose().rotate((float) Math.atan2(dy, dx));
-				g.fill(0, 0, Math.round(len), 1, RenderUtil.alpha(col, 0.13f * alpha));
-				g.pose().popMatrix();
+				devLine(g, Math.round(ox + st[l[0]][0] * unit * CSC[c]), Math.round(oy + st[l[0]][1] * unit * CSC[c]),
+						Math.round(ox + st[l[1]][0] * unit * CSC[c]), Math.round(oy + st[l[1]][1] * unit * CSC[c]), lc);
 			}
-			// estrelas
 			for (float[] s : st) {
 				float tw = 0.55f + 0.45f * (float) Math.sin(sec * (0.9 + s[2]) + s[3]);
 				int x = Math.round(ox + s[0] * unit * CSC[c]), y = Math.round(oy + s[1] * unit * CSC[c]);
 				float a = alpha * s[2] * tw;
-				RenderUtil.glow(g, x, y, 7 + Math.round(5 * s[2]), RenderUtil.alpha(col, 0.07f * a));
-				g.fill(x - 1, y - 1, x + 1, y + 1, RenderUtil.alpha(col, 0.85f * a));
-				if (s[2] > 0.8f) { // as mais brilhantes ganham cruz fina
-					g.fill(x - 4, y, x + 4, y + 1, RenderUtil.alpha(col, 0.28f * a));
-					g.fill(x, y - 4, x + 1, y + 4, RenderUtil.alpha(col, 0.28f * a));
+				int r = s[2] > 0.8f ? 1 : 0;
+				g.fill(x - r, y - r, x + 1 + r, y + 1 + r, RenderUtil.alpha(col, 0.8f * a));
+				RenderUtil.glow(g, x, y, Math.round(gs * 5), RenderUtil.alpha(col, 0.05f * a));
+				if (s[2] > 0.8f) {
+					int arm = Math.round(gs * 3);
+					g.fill(x - arm, y, x + arm + 1, y + 1, RenderUtil.alpha(col, 0.2f * a));
+					g.fill(x, y - arm, x + 1, y + arm + 1, RenderUtil.alpha(col, 0.2f * a));
 				}
 			}
 		}
+		g.pose().popMatrix();
 	}
 
 	private static final Identifier PETAL = Identifier.fromNamespaceAndPath("witch", "textures/gui/petal.png");
@@ -178,7 +204,7 @@ public final class Minimal {
 				g.pose().pushMatrix();
 				g.pose().translate(x, y);
 				g.pose().scale(scale, scale);
-				FontUtil.draw(g, c, 0, 0, RenderUtil.alpha(color, la));
+				FontUtil.drawHi(g, c, 0, 0, RenderUtil.alpha(color, la));
 				g.pose().popMatrix();
 			}
 			x += cw + spacing;

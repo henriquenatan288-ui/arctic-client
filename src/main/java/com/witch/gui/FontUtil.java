@@ -14,6 +14,15 @@ public final class FontUtil {
 	private static final Style CUSTOM_STYLE =
 			Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("witch", "inter")));
 
+	private static final Style HI_STYLE =
+			Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("witch", "inter_hi")));
+
+	/** Texto ampliado por escala de pose: usa o atlas de alta resolucao (oversample 12) para nao pixelar. */
+	public static void drawHi(GuiGraphics g, String s, int x, int y, int color) {
+		g.drawString(Minecraft.getInstance().font,
+				Component.literal(s).setStyle(custom ? HI_STYLE : Style.EMPTY), x, y, color, false);
+	}
+
 	public static boolean isCustom() {
 		return custom;
 	}

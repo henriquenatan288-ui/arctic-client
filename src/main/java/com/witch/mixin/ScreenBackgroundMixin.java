@@ -39,6 +39,7 @@ public abstract class ScreenBackgroundMixin {
 			com.witch.gui.Minimal.wordmark(g, 44f, 14f, 0.62f, 5f, 0.9f, 999f);
 			com.witch.gui.WitchLogo.draw(g, this.width - 34, 5, 26, 0.9f);
 		}
+		if (self instanceof JoinMultiplayerScreen) com.witch.gui.ServerSidePanel.draw(g, this.width);
 		ci.cancel();
 	}
 }

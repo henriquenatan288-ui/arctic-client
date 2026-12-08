@@ -29,7 +29,7 @@ public final class MenuEffects {
 		double spd = pm.menuSpeed() * 0.4;
 		float R = mw * 0.80f;
 		int trail = Math.min(6, pm.menuTrail());
-		float sz = 1.5f + pm.menuSize() * 0.45f;
+		float sz = 1.2f + pm.menuSize() * 0.3f;
 		for (int i = 0; i < n; i++) {
 			int col = pm.menuColor(i, n, sec);
 			for (int k = trail; k >= 0; k--) {
@@ -39,9 +39,9 @@ public final class MenuEffects {
 				float x = cx + (float) Math.cos(ang) * R;
 				float y = cy + (float) dep * R * 0.28f + (float) Math.sin(sec * 1.3 + i * 2.1) * mh * 0.12f;
 				float sc = 0.75f + 0.25f * (float) dep;
-				float a = alpha * (k == 0 ? 0.95f : 0.35f * (1f - k / (float) (trail + 1)));
+				float a = alpha * (k == 0 ? 0.6f : 0.18f * (1f - k / (float) (trail + 1)));
 				int d = Math.max(2, Math.round(sz * sc * (k == 0 ? 1f : 0.7f)));
-				if (k == 0) RenderUtil.glow(g, Math.round(x), Math.round(y), d * 4, RenderUtil.alpha(col, a * 0.5f));
+				if (k == 0) RenderUtil.glow(g, Math.round(x), Math.round(y), d * 4, RenderUtil.alpha(col, a * 0.25f));
 				RenderUtil.roundRect(g, Math.round(x) - d / 2, Math.round(y) - d / 2, d, d, d / 2, RenderUtil.alpha(col, a));
 			}
 		}
@@ -52,11 +52,11 @@ public final class MenuEffects {
 		CardParticlesModule cm = on("Particles 2D", CardParticlesModule.class);
 		if (cm == null) return;
 		int n = Math.max(4, Math.min(14, cm.menuAmount() + 3));
-		int base = 12 + cm.menuSize() * 3;
+		int base = 10 + cm.menuSize() * 2;
 		var pipe = RenderPipelines.GUI_TEXTURED;
 		for (int i = 0; i < n; i++) {
 			double ph = (sec * 0.16 + i / (double) n) % 1.0;
-			float a = (float) Math.sin(ph * Math.PI) * alpha;
+			float a = (float) Math.sin(ph * Math.PI) * alpha * 0.45f;
 			if (a <= 0.02f) continue;
 			float x = cx + (float) Math.sin(sec * 0.9 + i * 1.7) * mw * 0.62f;
 			float y = groundY - (float) ph * mh * 1.05f;
