@@ -80,12 +80,17 @@ public final class ListStyle {
 
 	/** Painel liquid glass (mesmo visual dos cartoes) para outras telas. act 0..1 = quanto as luzes estao acesas. */
 	public static void panel(GuiGraphics g, Object key, int x, int y, int w, int h, float a, float act) {
+		panel(g, key, x, y, w, h, a, act, true);
+	}
+
+	/** Mesmo painel; lights=false tira o cometa da borda (fica so o vidro e o contorno). */
+	public static void panel(GuiGraphics g, Object key, int x, int y, int w, int h, float a, float act, boolean lights) {
 		int r = 10;
 		RenderUtil.roundRect(g, x, y, w, h, r, RenderUtil.alpha(0xFF07070A, a * 0.78f));
 		g.fillGradient(x + 4, y + 2, x + w - 4, y + h / 3, RenderUtil.alpha(0xFFFFFFFF, a * (0.045f + 0.04f * act)), 0x00FFFFFF);
 		g.fillGradient(x + 4, y + h - h / 4, x + w - 4, y + h - 2, 0x00000000, RenderUtil.alpha(0xFF000000, a * 0.25f));
 		RenderUtil.roundRing(g, x, y, w, h, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.06f + 0.08f * act)));
-		edgeLights(g, key, x, y, w, h, r, a, act, false);
+		if (lights) edgeLights(g, key, x, y, w, h, r, a, act, false);
 	}
 
 	/** Luz em cometa correndo pelo perimetro reto do cartao; cor desliza entre ciano e violeta. */
