@@ -14,6 +14,24 @@ public class WitchGametest implements FabricClientGameTest {
 			context.waitTicks(60);
 			context.waitTicks(20);
 			context.takeScreenshot("03-world");
+			// dia + shaders Clean nos 3 estilos novos (Fantasia, Love, Por do sol)
+			sp.getServer().runCommand("time set day");
+			context.runOnClient(mc -> {
+				var cl = com.witch.module.ModuleManager.byName("Shaders: Clean");
+				if (cl == null) return;
+				if (!cl.isEnabled()) cl.toggle();
+				for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Estilo")) i.set(4);
+			});
+			context.waitTicks(30);
+			context.takeScreenshot("03a-clean-fantasia");
+			context.runOnClient(mc -> { var cl = com.witch.module.ModuleManager.byName("Shaders: Clean"); if (cl != null) for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Estilo")) i.set(5); });
+			context.waitTicks(30);
+			context.takeScreenshot("03b-clean-love");
+			context.runOnClient(mc -> { var cl = com.witch.module.ModuleManager.byName("Shaders: Clean"); if (cl != null) for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Estilo")) i.set(6); });
+			context.waitTicks(30);
+			context.takeScreenshot("03c-clean-porDoSol");
+			context.runOnClient(mc -> { var cl = com.witch.module.ModuleManager.byName("Shaders: Clean"); if (cl != null && cl.isEnabled()) cl.toggle(); });
+			context.waitTicks(10);
 			context.runOnClient(mc -> {
 				for (var m : com.witch.module.ModuleManager.all()) {
 					if (m.name.equals("Fullbright") || m.name.equals("Tracers") || m.name.equals("Player ESP") || m.name.equals("Fly") || m.name.equals("Crosshair") || m.name.equals("Sky") || m.name.equals("Fog") || m.name.equals("Glow Players") || m.name.equals("Jump Circles") || m.name.equals("Card Particles") || m.name.equals("Filter")) m.toggle();
