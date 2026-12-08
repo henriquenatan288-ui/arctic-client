@@ -59,7 +59,7 @@ public final class ListStyle {
 	}
 
 	private static final int CYAN = 0xFF63D8FF, VIOLET = 0xFFB28CFF;
-	private static final float SEG = 10f;
+	private static final float SEG = 3f;
 
 	/** Cartao liquid glass preto fosco; luzes correm pelas bordas (cometa) e acendem no hover/selecao. p = entrada 0..1. */
 	public static void card(GuiGraphics g, Object entry, int x, int y, int w, int h, boolean hovered, boolean selected, float p) {
@@ -67,14 +67,14 @@ public final class ListStyle {
 		float a = Mth.clamp(p * 1.4f, 0f, 1f);
 		float act = Math.max(hv, selected ? 1f : 0f);
 		int cx = x - 4, cy = y - 2, cw = w + 8, ch = h;
-		int r = 8;
+		int r = 12;
 		// corpo: preto fosco, quase opaco
 		RenderUtil.roundRect(g, cx, cy, cw, ch, r, RenderUtil.alpha(0xFF08080B, a * (0.80f + 0.10f * act)));
 		// brilho liquido no topo (meia altura), bem sutil: da o aspecto de vidro sem deixar de ser fosco
 		g.fillGradient(cx + 4, cy + 2, cx + cw - 4, cy + ch / 2, RenderUtil.alpha(0xFFFFFFFF, a * (0.05f + 0.05f * act)), 0x00FFFFFF);
 		g.fillGradient(cx + 4, cy + ch - ch / 3, cx + cw - 4, cy + ch - 2, 0x00000000, RenderUtil.alpha(0xFF000000, a * 0.25f));
 		// contorno fino neutro, para as curvas dos cantos
-		RenderUtil.roundRing(g, cx, cy, cw, ch, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.07f + 0.10f * act)));
+		RenderUtil.roundRing(g, cx, cy, cw, ch, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.05f + 0.07f * act)));
 		edgeLights(g, entry, cx, cy, cw, ch, r, a, act, selected);
 	}
 
@@ -85,11 +85,11 @@ public final class ListStyle {
 
 	/** Mesmo painel; lights=false tira o cometa da borda (fica so o vidro e o contorno). */
 	public static void panel(GuiGraphics g, Object key, int x, int y, int w, int h, float a, float act, boolean lights) {
-		int r = 10;
+		int r = 14;
 		RenderUtil.roundRect(g, x, y, w, h, r, RenderUtil.alpha(0xFF07070A, a * 0.78f));
 		g.fillGradient(x + 4, y + 2, x + w - 4, y + h / 3, RenderUtil.alpha(0xFFFFFFFF, a * (0.045f + 0.04f * act)), 0x00FFFFFF);
 		g.fillGradient(x + 4, y + h - h / 4, x + w - 4, y + h - 2, 0x00000000, RenderUtil.alpha(0xFF000000, a * 0.25f));
-		RenderUtil.roundRing(g, x, y, w, h, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.06f + 0.08f * act)));
+		RenderUtil.roundRing(g, x, y, w, h, r, RenderUtil.alpha(0xFFFFFFFF, a * (0.04f + 0.06f * act)));
 		if (lights) edgeLights(g, key, x, y, w, h, r, a, act, false);
 	}
 
@@ -101,8 +101,8 @@ public final class ListStyle {
 		float tail = selected ? 0.30f : 0.20f;
 		float horiz = cw - 2 * r, vert = ch - 2 * r;
 		float total = 2 * horiz + 2 * vert;
-		float base = 0.08f + 0.22f * act;
-		float peak = 0.55f + 0.40f * act;
+		float base = 0.06f + 0.16f * act;
+		float peak = 0.40f + 0.30f * act;
 		for (float d = 0; d < total; d += SEG) {
 			float len = Math.min(SEG, total - d);
 			float u = (d + len / 2f) / total;
@@ -112,7 +112,7 @@ public final class ListStyle {
 			float al = a * Math.min(1f, base + peak * i);
 			if (al < 0.02f) continue;
 			int col = RenderUtil.alpha(RenderUtil.mix(CYAN, VIOLET, 0.5f + 0.5f * (float) Math.sin((u + t * 0.05f) * 6.2832f)), al);
-			int th = i > 0.45f ? 2 : 1;
+			int th = 1;
 			int l = Math.round(len) + 1;
 			if (d < horiz) { // topo, esquerda -> direita
 				int px = cx + r + Math.round(d);
