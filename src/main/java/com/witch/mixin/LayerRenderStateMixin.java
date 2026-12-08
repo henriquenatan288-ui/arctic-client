@@ -50,13 +50,15 @@ public class LayerRenderStateMixin implements GalaxyTools.Flag {
 						for (int i = 0; i < COPIES; i++) {
 							double a = i * (Math.PI * 2.0 / COPIES);
 							pose.pushPose();
-							pose.translate((float) Math.cos(a) * r, (float) Math.sin(a) * r, -0.07f);
+							pose.translate((float) Math.cos(a) * r, (float) Math.sin(a) * r, 0f);
 							collector.submitItem(pose, ctx, light, overlay, outline, tint, q, gt, ItemStackRenderState.FoilType.NONE);
 							pose.popPose();
 						}
+						GlowItems.hits++;
 					}
 				}
-			} catch (Throwable ignored) {
+			} catch (Throwable t) {
+				GlowItems.lastError = t.toString();
 			}
 		}
 		collector.submitItem(pose, ctx, light, overlay, outline, tint, q, rt, foil);

@@ -21,6 +21,10 @@ public final class GlowItems {
 		return 0.018f * (m == null ? 2 : m.thickness.get());
 	}
 
+	/** Diagnostico (mostrado em toast pelo modulo): copias desenhadas e ultimo erro do contorno. */
+	public static volatile int hits;
+	public static volatile String lastError;
+
 	public static boolean wants(ItemStack stack) {
 		return com.witch.module.GlowItemsModule.on && !failed && stack != null && !stack.isEmpty();
 	}
@@ -43,6 +47,7 @@ public final class GlowItems {
 					.withShaderDefine("GLOW_G", g)
 					.withShaderDefine("GLOW_B", b)
 					.withSampler("Sampler1")
+					.withDepthBias(1.0f, 2.0f) // empurra a silhueta para tras: o item sempre ganha onde se sobrepoem
 					.withCull(false)
 					.build();
 			try {
