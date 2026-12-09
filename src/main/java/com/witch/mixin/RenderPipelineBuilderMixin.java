@@ -16,7 +16,7 @@ import java.util.Optional;
 public abstract class RenderPipelineBuilderMixin {
 	@Shadow private Optional<Identifier> vertexShader;
 
-	@Inject(method = "build", at = @At("HEAD"), require = 0)
+	@Inject(method = "build()Lcom/mojang/blaze3d/pipeline/RenderPipeline;", at = @At("HEAD"), require = 0)
 	private void witch$heldLightUbo(CallbackInfoReturnable<RenderPipeline> cir) {
 		if (vertexShader == null || vertexShader.isEmpty()) return;
 		if (!"minecraft:core/terrain".equals(vertexShader.get().toString())) return;
