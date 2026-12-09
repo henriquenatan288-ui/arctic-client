@@ -201,26 +201,61 @@ public final class MoveModules {
 		}
 	}
 
+	/**
+	 * Impulso LEGAL: usa fogos de artificio de verdade (do inventario) quando a velocidade cai, no lugar de injetar
+	 * velocidade. Anticheats simulam a fisica da elytra e acusam qualquer aceleracao fora dela; o foguete e a unica
+	 * fonte de impulso que o servidor aceita. Ainda assim, nao ha garantia contra anticheats que limitam o ritmo.
+	 */
 	public static final class ElytraBoost extends Mv {
-		private final IntSetting b = add(new IntSetting("Boost", 1, 10, 3, ""));
+		private final IntSetting minSpeed = add(new IntSetting("Vel. minima (b/s)", 5, 60, 22, ""));
+		private final IntSetting interval = add(new IntSetting("Intervalo (ticks)", 20, 120, 45, ""));
+		private int cd;
 		public ElytraBoost() { super("Elytra Boost"); }
 		@Override public void onTick() {
-			var p = me(); if (p == null || !p.isFallFlying() || !mc().options.keyUp.isDown()) return;
-			Vec3 l = p.getLookAngle(), v = p.getDeltaMovement();
-			if (v.length() > 3.0) return;
-			double k = 0.01 * b.get();
-			vel(p, v.x + l.x * k, v.y + l.y * k, v.z + l.z * k);
+			var p = me(); if (p == null || !p.isFallFlying()) { cd = 0; return; }
+			if (cd > 0) { cd--; return; }
+			if (!mc().options.keyUp.isDown()) return;
+			Vec3 v = p.getDeltaMovement();
+			double bps = Math.sqrt(v.x * v.x + v.z * v.z) * 20.0; // b/s horizontal
+			if (bps >= minSpeed.get()) return;
+			var inv = p.getInventory();
+			var gm = mc().gameMode;
+			if (gm == null) return;
+			if (p.getOffhandItem().is(net.minecraft.world.item.Items.FIREWORK_ROCKET)) {
+				gm.useItem(p, net.minecraft.world.InteractionHand.OFF_HAND);
+				cd = interval.get();
+				return;
+			}
+			int slot = -1;
+			for (int i = 0; i < 9; i++) if (inv.getItem(i).is(net.minecraft.world.item.Items.FIREWORK_ROCKET)) { slot = i; break; }
+			if (slot < 0) return;
+			int back = inv.getSelectedSlot();
+			if (slot != back) inv.setSelectedSlot(slot);
+			gm.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+			if (slot != back) inv.setSelectedSlot(back);
+			cd = interval.get();
 		}
 	}
 
+	/**
+	 * Piloto de planeio LEGAL: so gira a camera (pitch) ao segurar W, alternando mergulho e subida para manter a
+	 * velocidade e a altitude. Sem alterar velocidade: o servidor ve exatamente a fisica normal da elytra.
+	 */
 	public static final class ElytraControl extends Mv {
 		private final IntSetting s = add(new IntSetting("Speed", 1, 5, 2, ""));
+		private boolean diving;
 		public ElytraControl() { super("Elytra Control"); }
 		@Override public void onTick() {
-			var p = me(); if (p == null || !p.isFallFlying()) return;
-			Vec3 l = p.getLookAngle();
-			if (mc().options.keyUp.isDown()) vel(p, l.x * 0.6 * s.get(), l.y * 0.6 * s.get(), l.z * 0.6 * s.get());
-			else if (sneakHeld()) vel(p, 0, 0, 0);
+			var p = me(); if (p == null || !p.isFallFlying() || !mc().options.keyUp.isDown()) { diving = false; return; }
+			Vec3 v = p.getDeltaMovement();
+			double h = Math.sqrt(v.x * v.x + v.z * v.z); // blocos/tick
+			double lo = 0.55 + 0.15 * s.get(), hi = lo + 0.45;
+			if (h < lo) diving = true; else if (h > hi) diving = false;
+			float target = diving ? 38f : -35f;
+			float cur = p.getXRot();
+			float step = 3.5f;
+			float next = cur + Math.max(-step, Math.min(step, target - cur));
+			p.setXRot(next);
 		}
 	}
 
