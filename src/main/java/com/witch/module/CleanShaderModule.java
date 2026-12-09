@@ -12,6 +12,8 @@ import net.minecraft.resources.Identifier;
 public class CleanShaderModule extends Module {
 	public final IntSetting style = add(new IntSetting("Estilo (1 natural 2 vivo 3 cinema 4 fantasia 5 love 6 por do sol)", 1, 6, 2, ""));
 	public final IntSetting level = add(new IntSetting("Intensidade (1 leve ... 3 forte)", 1, 3, 2, ""));
+	/** Luz do bloco segurado na mao ilumina o terreno ao redor (ver HeldLight). */
+	public final IntSetting heldLight = add(new IntSetting("Luz na mao (0/1)", 0, 1, 1, ""));
 
 	private Identifier applied;
 	private boolean warned;

@@ -13,6 +13,8 @@
     "PauseScreenMixin",
     "ListStyleMixin",
     "JoinMultiplayerScreenMixin",
+    "RenderPipelineBuilderMixin",
+    "ChunkSectionsToRenderMixin",
     "ChatComponentMixin",
     "LivingEntityMixin",
     "FogRendererMixin",
