@@ -63,6 +63,7 @@ jobs:
           javap -p -cp "$M" net.minecraft.world.item.BlockItem net.minecraft.world.item.ItemStack net.minecraft.world.level.block.Block net.minecraft.world.level.block.state.BlockBehaviour net.minecraft.world.level.block.state.BlockBehaviour\$BlockStateBase net.minecraft.client.renderer.PostChain net.minecraft.client.renderer.PostPass net.minecraft.client.renderer.PostChainConfig net.minecraft.client.renderer.UniformValue > out/extra_sigs.txt 2>&1
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.PostChain > out/PostChain_c.txt 2>&1
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.PostPass > out/PostPass_c.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.LightTexture > out/LightTexture_c.txt 2>&1
           ls -la out | tail -3
       - name: Publish
         run: |
