@@ -69,6 +69,8 @@ jobs:
           javap -p -cp "$M" net.minecraft.client.renderer.SectionRenderDispatcher\$RenderSection net.minecraft.client.renderer.chunk.SectionRenderDispatcher > out/section_sigs.txt 2>&1
           javap -p -cp "$M" net.minecraft.client.renderer.RenderPipelines net.minecraft.client.renderer.chunk.ChunkSectionLayer net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup net.minecraft.client.renderer.rendertype.RenderType net.minecraft.client.renderer.rendertype.RenderTypes >> out/section_sigs.txt 2>&1
           javap -p -cp "$M" com.mojang.blaze3d.systems.RenderPass com.mojang.blaze3d.systems.CommandEncoder com.mojang.blaze3d.pipeline.RenderPipeline >> out/section_sigs.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.chunk.ChunkSectionsToRender > out/ChunkSectionsToRender_c.txt 2>&1
+          javap -p -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$Builder' 'com.mojang.blaze3d.pipeline.RenderPipeline' > out/pipeline_builder_sigs.txt 2>&1
           ls -la out | tail -3
       - name: Publish
         run: |
