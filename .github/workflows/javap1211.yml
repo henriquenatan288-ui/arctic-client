@@ -77,6 +77,19 @@ jobs:
           javap -p -c -constants -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription' > out/UniformDescription_c.txt 2>&1
           javap -p -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription' > out/UniformDescription_sigs.txt 2>&1
           ls -la out | tail -3
+      - name: Dump extra2 (pipelines, post json, depth)
+        shell: bash
+        run: |
+          set +e +o pipefail
+          M=$(cat out/jar.txt)
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.RenderPipelines > out/RenderPipelines_c.txt 2>&1
+          javap -p -c -constants -cp "$M" 'net.minecraft.client.renderer.PostChainConfig$TargetInput' > out/TargetInput_c.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.item.ItemModelResolver > out/ItemModelResolver_c.txt 2>&1
+          javap -p -c -constants -cp "$M" 'net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState' > out/LayerRenderState_c2.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.GameRenderer > out/GameRenderer_c.txt 2>&1
+          javap -p -c -constants -cp "$M" com.mojang.blaze3d.systems.RenderSystem > out/RenderSystem_c.txt 2>&1
+          mkdir -p out/post_json && unzip -q -o "$M" 'assets/minecraft/post_effect/*' 'assets/minecraft/shaders/include/*' -d out/post_json 2>/dev/null
+          ls out/post_json/assets/minecraft/post_effect 2>/dev/null | head -30
       - name: Publish
         run: |
           cd out
