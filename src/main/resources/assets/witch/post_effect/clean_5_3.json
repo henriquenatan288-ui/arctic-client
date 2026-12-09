@@ -10,6 +10,11 @@
         {
           "sampler_name": "In",
           "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Depth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
         }
       ],
       "output": "swap",
@@ -39,10 +44,10 @@
             "name": "C",
             "type": "vec4",
             "value": [
-              0.0,
-              0.0,
-              0.0,
-              0.0
+              1.15,
+              0.8,
+              1.4,
+              1.1
             ]
           },
           {

@@ -20,6 +20,7 @@ public abstract class RenderPipelineBuilderMixin {
 	private void witch$heldLightUbo(CallbackInfoReturnable<RenderPipeline> cir) {
 		if (vertexShader == null || vertexShader.isEmpty()) return;
 		if (!"minecraft:core/terrain".equals(vertexShader.get().toString())) return;
+		com.witch.render.HeldLight.builderHits++;
 		((RenderPipeline.Builder) (Object) this).withUniform(com.witch.render.HeldLight.UBO, UniformType.UNIFORM_BUFFER);
 	}
 }

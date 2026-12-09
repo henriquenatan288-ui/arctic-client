@@ -25,6 +25,8 @@ public final class HeldLight {
 	public static final String UBO = "WitchHeldLight";
 	private static final long SIZE = 32L; // 2 x vec4 (std140)
 	private static GpuBufferSlice slice;
+	public static volatile int builderHits, bindCalls;
+	private static boolean toasted;
 
 	private HeldLight() {}
 
@@ -61,6 +63,11 @@ public final class HeldLight {
 			slice = buf.slice();
 		}
 		int emit = enabled() ? heldEmission(mc) : 0;
+		if (emit > 0 && !toasted) {
+			toasted = true;
+			com.witch.gui.Toasts.push("Luz na mao: pipelines=" + builderHits + " binds=" + bindCalls + (builderHits == 0 ? " (mixin do terreno NAO entrou)" : ""), builderHits > 0);
+		}
+		if (emit == 0) toasted = false;
 		float cx = 0, cy = 0, cz = 0, radius = 0, r = 0, g = 0, b = 0, strength = 0;
 		if (emit > 0) {
 			Vec3 cam = mc.gameRenderer.getMainCamera().position();
@@ -81,6 +88,7 @@ public final class HeldLight {
 
 	/** Liga o UBO ao pass de terreno (so liga; a escrita e feita no tick, fora do render pass). */
 	public static void bind(RenderPass pass) {
+		bindCalls++;
 		if (slice != null) pass.setUniform(UBO, slice);
 	}
 }
