@@ -104,6 +104,7 @@ public final class ModuleManager {
 		MODULES.add(new GuiAnimationModule());
 		MODULES.add(new NoHurtCamModule());
 		MODULES.add(new AutoTotemModule());
+		MODULES.add(new PotatoTotemModule());
 		MODULES.add(new HideNameModule());
 		MODULES.add(new ForceSkinModule());
 		MODULES.add(new WaypointsModule());
@@ -212,7 +213,7 @@ public final class ModuleManager {
 						"FOV Changer", "Render Distance"},
 				// efeitos
 				{"EFFECTS", "Particles 3D", "Cosmic FX", "Particles 2D", "Block Outline"},
-				{"AVATAR", "Players Galaxy", "China Hat", "Wings", "Straight Swing", "Katana 3D", "No Legs", "Fire Head"},
+				{"AVATAR", "Players Galaxy", "China Hat", "Wings", "Potato Totem", "Straight Swing", "Katana 3D", "No Legs", "Fire Head"},
 				{"SHADERS", "Galaxy", "Elytra Shader", "Glow Items", "Filter", "Mirror Floor", "Better Rain"},
 				// HUD: o que so mostra informacao na tela
 				{"HUD", "Mob Counter", "Nearby Players", "Weather HUD", "Armor HUD", "Coords HUD", "Inventory Counter", "Item Count",

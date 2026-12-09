@@ -20,6 +20,8 @@ public class ItemModelResolverMixin {
 	private ItemStack witch$swap(ItemStack stack) {
 		ItemStack k = com.witch.module.KatanaModule.swap(stack);
 		if (k != null) return k;
+		ItemStack pt = com.witch.module.PotatoTotemModule.swap(stack);
+		if (pt != null) return pt;
 		return GalaxyTools.swap(stack);
 	}
 

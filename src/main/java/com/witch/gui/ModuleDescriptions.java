@@ -10,6 +10,7 @@ public final class ModuleDescriptions {
 			case "Ancient Finder" -> "Procura blocos/estruturas antigas nas chunks carregadas.";
 			case "Anti Vanish" -> "Mostra jogadores que ficaram invisiveis por vanish.";
 			case "Auto Miner" -> "Bot: voce escolhe o minerio, ele acha o mais proximo, traça um caminho seguro (sem lava/agua/quedas), cava ate la e minera. Mata monstros que chegam perto e para se a vida ficar baixa.";
+			case "Potato Totem" -> "O totem aparece como uma batata encantada (brilho) na sua mao, inventario e no chao. So no seu cliente.";
 			case "Auto Eat" -> "Come sozinho quando a fome baixa.";
 			case "Auto Tool" -> "Troca para a melhor ferramenta ao quebrar um bloco.";
 			case "Auto Totem" -> "Mantem um totem na mao secundaria.";
