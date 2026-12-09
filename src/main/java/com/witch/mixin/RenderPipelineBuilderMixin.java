@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 
 /** Declara o UBO da luz da mao em toda pipeline de terreno (shader minecraft:core/terrain). require = 0. */
-@Mixin(RenderPipeline.Builder.class)
+@Mixin(value = RenderPipeline.Builder.class, remap = false)
 public abstract class RenderPipelineBuilderMixin {
 	@Shadow private Optional<Identifier> vertexShader;
 
-	@Inject(method = "build()Lcom/mojang/blaze3d/pipeline/RenderPipeline;", at = @At("HEAD"), require = 0)
+	@Inject(method = "build", at = @At("HEAD"), require = 0)
 	private void witch$heldLightUbo(CallbackInfoReturnable<RenderPipeline> cir) {
 		if (vertexShader == null || vertexShader.isEmpty()) return;
 		if (!"minecraft:core/terrain".equals(vertexShader.get().toString())) return;
