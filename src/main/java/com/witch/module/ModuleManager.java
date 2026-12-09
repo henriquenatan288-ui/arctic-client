@@ -220,7 +220,7 @@ public final class ModuleManager {
 				// combate
 				{"COMBAT", "Auto Anchor", "Auto Crystal", "Auto Mace", "Auto Totem", "Auto Armor", "Surround", "Trigger Bot", "Velocity"},
 				// utilidade
-				{"UTILITY", "Optimization", "Frame Fix", "Auto Mine", "Auto Torch"},
+				{"UTILITY", "Optimization", "Frame Fix", "Auto Mine", "Auto Miner", "Auto Torch"},
 		};
 		for (String[] row : map) {
 			Category c = Category.valueOf(row[0]);
