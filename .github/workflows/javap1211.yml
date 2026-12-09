@@ -65,6 +65,10 @@ jobs:
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.PostPass > out/PostPass_c.txt 2>&1
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.LightTexture > out/LightTexture_c.txt 2>&1
           mkdir -p out/shaders && unzip -q -o "$M" 'assets/minecraft/shaders/*' -d out/shaders_raw 2>/dev/null; find out/shaders_raw -path "*shaders/*" -type f | sed 's#out/shaders_raw/##' > out/shader_list.txt; cp -r out/shaders_raw/assets/minecraft/shaders out/shaders 2>/dev/null; ls out/shaders/core 2>/dev/null | grep -i "terrain\|lightmap\|entity\|block" > out/shader_core_hits.txt
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.SectionRenderDispatcher > out/SectionRenderDispatcher_c.txt 2>&1
+          javap -p -cp "$M" net.minecraft.client.renderer.SectionRenderDispatcher\$RenderSection net.minecraft.client.renderer.chunk.SectionRenderDispatcher > out/section_sigs.txt 2>&1
+          javap -p -cp "$M" net.minecraft.client.renderer.RenderPipelines net.minecraft.client.renderer.chunk.ChunkSectionLayer net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup net.minecraft.client.renderer.rendertype.RenderType net.minecraft.client.renderer.rendertype.RenderTypes >> out/section_sigs.txt 2>&1
+          javap -p -cp "$M" com.mojang.blaze3d.systems.RenderPass com.mojang.blaze3d.systems.CommandEncoder com.mojang.blaze3d.pipeline.RenderPipeline >> out/section_sigs.txt 2>&1
           ls -la out | tail -3
       - name: Publish
         run: |
