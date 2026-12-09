@@ -9,6 +9,7 @@ public final class ModuleDescriptions {
 			case "Ambient Dust" -> "Particulas brancas flutuando no ar em volta de voce.";
 			case "Ancient Finder" -> "Procura blocos/estruturas antigas nas chunks carregadas.";
 			case "Anti Vanish" -> "Mostra jogadores que ficaram invisiveis por vanish.";
+			case "Auto Mine" -> "Bot: voce escolhe o minerio, ele acha o mais proximo, traça um caminho seguro (sem lava/agua/quedas), cava ate la e minera. Mata monstros que chegam perto e para se a vida ficar baixa.";
 			case "Auto Eat" -> "Come sozinho quando a fome baixa.";
 			case "Auto Tool" -> "Troca para a melhor ferramenta ao quebrar um bloco.";
 			case "Auto Totem" -> "Mantem um totem na mao secundaria.";
