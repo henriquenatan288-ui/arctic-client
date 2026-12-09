@@ -73,6 +73,9 @@ jobs:
           javap -p -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$Builder' 'com.mojang.blaze3d.pipeline.RenderPipeline' > out/pipeline_builder_sigs.txt 2>&1
           javap -p -cp "$M" com.mojang.blaze3d.shaders.UniformType com.mojang.blaze3d.systems.RenderPass com.mojang.blaze3d.systems.CommandEncoder com.mojang.blaze3d.systems.GpuDevice com.mojang.blaze3d.buffers.GpuBuffer > out/gpu_uniform_sigs.txt 2>&1
           javap -p -c -constants -cp "$M" net.minecraft.client.renderer.chunk.ChunkSectionsToRender > out/ChunkSectionsToRender_c2.txt 2>&1
+          javap -p -c -constants -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$Builder' > out/RenderPipelineBuilder_c.txt 2>&1
+          javap -p -c -constants -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription' > out/UniformDescription_c.txt 2>&1
+          javap -p -cp "$M" 'com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription' > out/UniformDescription_sigs.txt 2>&1
           ls -la out | tail -3
       - name: Publish
         run: |
