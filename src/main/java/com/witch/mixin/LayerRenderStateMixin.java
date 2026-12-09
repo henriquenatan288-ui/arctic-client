@@ -43,8 +43,8 @@ public class LayerRenderStateMixin implements GalaxyTools.Flag {
 			int outline, int[] tint, List<BakedQuad> q, RenderType rt, ItemStackRenderState.FoilType foil) {
 		if (witch$glow) {
 			try {
-				if (q != null && !q.isEmpty() && TextureAtlas.LOCATION_ITEMS.equals(q.get(0).sprite().atlasLocation())) {
-					RenderType gt = GlowItems.type();
+				if (q != null && !q.isEmpty()) {
+					RenderType gt = GlowItems.type(q.get(0).sprite().atlasLocation());
 					if (gt != null) {
 						float r = GlowItems.radius();
 						for (int i = 0; i < COPIES; i++) {

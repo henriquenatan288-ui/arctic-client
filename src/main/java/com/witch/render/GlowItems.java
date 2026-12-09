@@ -31,10 +31,16 @@ public final class GlowItems {
 
 	/** RenderType da cor atual do modulo, ou null se o shader nao funcionar (vale o item normal). */
 	public static RenderType type() {
+		return type(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_ITEMS);
+	}
+
+	/** Idem, usando o atlas do proprio modelo (pacotes de textura com modelos 3D usam o atlas de blocos). */
+	public static RenderType type(Identifier atlas) {
 		if (failed) return null;
 		var m = com.witch.module.GlowItemsModule.instance;
 		int rgb = m == null ? 0x22D3EE : m.color.get() & 0xFFFFFF;
-		int q = (((rgb >> 16) & 0xFF) >> 5) << 6 | (((rgb >> 8) & 0xFF) >> 5) << 3 | ((rgb & 0xFF) >> 5);
+		boolean items = net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_ITEMS.equals(atlas);
+		int q = (items ? 0 : 1 << 9) | (((rgb >> 16) & 0xFF) >> 5) << 6 | (((rgb >> 8) & 0xFF) >> 5) << 3 | ((rgb & 0xFF) >> 5);
 		RenderType c = CACHE.get(q);
 		if (c != null) return c;
 		try {
@@ -58,7 +64,7 @@ public final class GlowItems {
 			var compiled = com.mojang.blaze3d.systems.RenderSystem.getDevice().precompilePipeline(pipe);
 			if (compiled == null || !compiled.isValid()) throw new IllegalStateException("shader nao compilou neste aparelho");
 			var setup = net.minecraft.client.renderer.rendertype.RenderSetup.builder(pipe)
-					.withTexture("Sampler0", net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_ITEMS)
+					.withTexture("Sampler0", atlas)
 					.useLightmap().useOverlay().affectsCrumbling()
 					.createRenderSetup();
 			c = net.minecraft.client.renderer.rendertype.RenderType.create("witch_glow_item_" + q, setup);

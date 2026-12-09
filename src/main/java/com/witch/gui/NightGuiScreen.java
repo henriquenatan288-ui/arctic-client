@@ -35,6 +35,8 @@ public class NightGuiScreen extends Screen {
 	private static final int SIDE_W = 112, ROW_H = 18, GAP = 2, PAD = 8, R = 10, SEARCH_H = 18, CAT_H = 20, CAT_GAP = 2;
 	private static final int BODY = 0xFF0C0D10, WHITE = 0xFFFFFFFF;
 
+	private static final float SC = 0.8f; // texto menor (fonte de alta resolucao: escala sem pixelar)
+
 	private static final Category[] CATS = Category.values();
 	private static Category current = CATS[0];
 	private static final Set<Module> EXPANDED = new HashSet<>();
@@ -118,6 +120,24 @@ public class NightGuiScreen extends Screen {
 		scroll = Mth.clamp(scroll, 0, Math.max(0, contentH() - listH()));
 	}
 
+	/** Texto reduzido com a fonte hi-res, com y = topo da caixa e h = altura da caixa onde centraliza. */
+	private static void txt(GuiGraphics g, String t, int x, int y, int h, int color) {
+		float ty = y + (h - FontUtil.height() * SC) / 2f;
+		g.pose().pushMatrix();
+		g.pose().translate(x, ty);
+		g.pose().scale(SC, SC);
+		FontUtil.drawHi(g, t, 0, 0, color);
+		g.pose().popMatrix();
+	}
+
+	private static int tw(String t) {
+		return Math.round(FontUtil.width(t) * SC);
+	}
+
+	private static String fitS(String t, int maxW) {
+		return ModuleRow.fit(t, Math.round(maxW / SC));
+	}
+
 	// ---------- desenho ----------
 
 	@Override
@@ -165,7 +185,7 @@ public class NightGuiScreen extends Screen {
 			else if (hov) RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.07f * a));
 			int col = sel ? WHITE : (hov ? Theme.TXT_HI : Theme.TXT_MID);
 			CategoryIcons.drawSized(g, CATS[i], wx + 13, iy + (CAT_H - 13) / 2, 13, RenderUtil.alpha(col, a));
-			FontUtil.draw(g, ModuleRow.fit(CATS[i].label, SIDE_W - 44), wx + 32, iy + (CAT_H - fh) / 2, RenderUtil.alpha(col, a));
+			txt(g, fitS(CATS[i].label, SIDE_W - 44), wx + 32, iy, CAT_H, RenderUtil.alpha(col, a));
 		}
 		g.fill(wx + SIDE_W, wy + 10, wx + SIDE_W + 1, wy + wh - 10, RenderUtil.alpha(WHITE, 0.16f * a));
 
@@ -183,7 +203,7 @@ public class NightGuiScreen extends Screen {
 			shown = search + (searchFocused && (System.currentTimeMillis() / 500) % 2 == 0 ? "|" : "");
 			scol = WHITE;
 		}
-		FontUtil.draw(g, ModuleRow.fit(shown, cw - 28), cx + 20, sy + (SEARCH_H - fh) / 2, RenderUtil.alpha(scol, a));
+		txt(g, fitS(shown, cw - 28), cx + 20, sy, SEARCH_H, RenderUtil.alpha(scol, a));
 
 		// modulos
 		int ly = listY() + dy, lh = listH();
@@ -198,7 +218,7 @@ public class NightGuiScreen extends Screen {
 		}
 		if (mods.isEmpty()) {
 			String none = "No modules";
-			FontUtil.draw(g, none, cx + (cw - FontUtil.width(none)) / 2, ly + 20, RenderUtil.alpha(Theme.TXT_LOW, a));
+			txt(g, none, cx + (cw - tw(none)) / 2, ly + 14, 12, RenderUtil.alpha(Theme.TXT_LOW, a));
 		}
 		g.disableScissor();
 		int total = contentH();
@@ -238,12 +258,12 @@ public class NightGuiScreen extends Screen {
 			RenderUtil.roundRing(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, Math.max(0.32f * t, 0.10f * m.hoverAnim) * a));
 		}
 		int col = RenderUtil.mix(Theme.TXT_MID, WHITE, Math.max(t, m.hoverAnim * 0.7f));
-		FontUtil.draw(g, ModuleRow.fit(m.name, w - 34), x + 9, ry + (ROW_H - fh) / 2, RenderUtil.alpha(col, a));
+		txt(g, fitS(m.name, w - 34), x + 9, ry, ROW_H, RenderUtil.alpha(col, a));
 		boolean has = !m.settings().isEmpty();
 		if (has) {
 			boolean open = EXPANDED.contains(m);
 			String arrow = open ? "v" : ">";
-			FontUtil.draw(g, arrow, x + w - 13 - FontUtil.width(arrow) / 2, ry + (ROW_H - fh) / 2, RenderUtil.alpha(Theme.TXT_LOW, a));
+			txt(g, arrow, x + w - 13 - tw(arrow) / 2, ry, ROW_H, RenderUtil.alpha(Theme.TXT_LOW, a));
 		}
 		if (hover) tipNow = m;
 
