@@ -75,15 +75,4 @@ public abstract class CameraMixin {
 			cir.setReturnValue(FreeLookModule.distance());
 		}
 	}
-
-	/** Smart-culling: trata como spectator pra nao ficar preto dentro de bloco. */
-	@Redirect(
-			method = "render",
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSpectator()Z"),
-			require = 0
-	)
-	private boolean witch$spectatorForCull(LocalPlayer player) {
-		return player.isSpectator() || FreecamModule.active() || FreeLookModule.active();
-	}
-
 }

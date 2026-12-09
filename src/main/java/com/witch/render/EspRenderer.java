@@ -50,27 +50,23 @@ public final class EspRenderer {
 					.build()
 	);
 
-	/** Laser angelical: quads com UV (u = largura -1..1, v = altura 0..1) e shader proprio, soma luz (aditivo), com teste de profundidade. */
-	private static final RenderPipeline PIPELINE_BEAM = RenderPipelines.register(
+	/** Solido com teste de profundidade (modelos 3D no mundo, ex.: katana do Sus Solo). */
+	private static final RenderPipeline PIPELINE_SOLID = RenderPipelines.register(
 			RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
-					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/esp_angel_beam"))
-					.withVertexShader(Identifier.withDefaultNamespace("core/position_tex_color"))
-					.withFragmentShader(Identifier.fromNamespaceAndPath("witch", "core/witch_angel_beam"))
-					.withUniform("Globals", com.mojang.blaze3d.shaders.UniformType.UNIFORM_BUFFER)
-					.withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
-					.withBlend(com.mojang.blaze3d.pipeline.BlendFunction.ADDITIVE)
+					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/esp_solid"))
+					.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
 					.withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
-					.withDepthWrite(false)
+					.withDepthWrite(true)
 					.withCull(false)
 					.build()
 	);
 
-	private static RenderType typeFilled, typeLines, typeBeam;
+	private static RenderType typeFilled, typeLines, typeSolid;
 
-	private static RenderType typeBeam() {
-		if (typeBeam == null) typeBeam = RenderType.create("witch_esp_angel_beam",
-				RenderSetup.builder(PIPELINE_BEAM).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
-		return typeBeam;
+	private static RenderType typeSolid() {
+		if (typeSolid == null) typeSolid = RenderType.create("witch_esp_solid",
+				RenderSetup.builder(PIPELINE_SOLID).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
+		return typeSolid;
 	}
 
 	private static RenderType typeFilled() {
@@ -302,22 +298,35 @@ public final class EspRenderer {
 		}
 
 		/**
-		 * Laser angelical: coluna de luz (3 planos cruzados) subindo de (x,y,z), desenhada pelo shader witch_angel_beam
-		 * (nucleo fino, halo, faixas de luz subindo e brilhos), em soma de luz. argb = cor da chance; o shader mistura com dourado/branco.
+		 * Katana 3D no mundo: usa as pecas (cubos) do modelo katana_diamond_sword do Katana 3D, de ponta-cabeca (lamina
+		 * cravada no chao em (x, y, z)), girando devagar. scale = blocos por unidade de modelo * 16 (5 = ~8.5 blocos de altura).
+		 * Fio da lamina na cor da chance; resto nas cores do modelo.
 		 */
-		public void beam(double x, double y, double z, double height, double radius, int argb, float alpha) {
-			VertexConsumer vb = consumers.getBuffer(typeBeam());
-			float[] c = rgba(argb, alpha);
-			for (int k = 0; k < 3; k++) {
-				double a = Math.toRadians(k * 60.0);
-				double dx = Math.cos(a) * radius, dz = Math.sin(a) * radius;
-				float[][] v = {{-1f, 0f, 0f}, {1f, 0f, 0f}, {1f, 1f, 1f}, {-1f, 1f, 1f}};
-				// u = -1..1 (largura), v = 0..1 (altura)
-				double[][] pos = {{x - dx, y, z - dz}, {x + dx, y, z + dz}, {x + dx, y + height, z + dz}, {x - dx, y + height, z - dz}};
-				for (int i = 0; i < 4; i++) {
-					vb.addVertex(m, (float) pos[i][0], (float) pos[i][1], (float) pos[i][2])
-							.setUv(v[i][0], v[i][2] == 1f ? 1f : 0f)
-							.setColor(c[0], c[1], c[2], c[3]);
+		public void katana(double x, double y, double z, float scale, float yawDeg, int edgeArgb, float glow) {
+			VertexConsumer vb = consumers.getBuffer(typeSolid());
+			float k = scale / 16f;
+			double yr = Math.toRadians(yawDeg);
+			float cs = (float) Math.cos(yr), sn = (float) Math.sin(yr);
+			for (float[] e : KatanaModelData.parts()) {
+				int col = KatanaModelData.color((int) e[6], edgeArgb, glow);
+				// coordenadas do modelo -> mundo: centra em x/z=8, inverte o eixo Y (ponta para baixo)
+				float[][] c = new float[8][];
+				for (int i = 0; i < 8; i++) {
+					float px = ((i & 1) == 0 ? e[0] : e[3]) - 8f;
+					float py = KatanaModelData.TOP - ((i & 2) == 0 ? e[1] : e[4]);
+					float pz = ((i & 4) == 0 ? e[2] : e[5]) - 8f;
+					float rx = (px * cs - pz * sn) * k, rz = (px * sn + pz * cs) * k;
+					c[i] = new float[] {(float) x + rx, (float) y + py * k, (float) z + rz};
+				}
+				// faces (indices dos cantos) com brilho por direcao para dar volume
+				int[][] faces = {{0, 1, 3, 2}, {4, 5, 7, 6}, {0, 1, 5, 4}, {2, 3, 7, 6}, {0, 2, 6, 4}, {1, 3, 7, 5}};
+				float[] shade = {0.85f, 0.65f, 0.55f, 1.0f, 0.75f, 0.70f};
+				for (int f = 0; f < 6; f++) {
+					float sh = shade[f];
+					float r = ((col >> 16) & 255) / 255f * sh, g = ((col >> 8) & 255) / 255f * sh, b = (col & 255) / 255f * sh;
+					for (int idx : faces[f]) {
+						vb.addVertex(m, c[idx][0], c[idx][1], c[idx][2]).setColor(Math.min(1f, r), Math.min(1f, g), Math.min(1f, b), 1f);
+					}
 				}
 			}
 		}

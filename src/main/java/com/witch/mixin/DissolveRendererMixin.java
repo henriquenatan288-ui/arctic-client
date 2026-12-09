@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Kill Effect "po": o mob morto fica transparente (translucido + tint com alpha) enquanto vira po. */
 @Mixin(LivingEntityRenderer.class)
 public abstract class DissolveRendererMixin {
-	@Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
+	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
 			at = @At("RETURN"), require = 0)
 	private void witch$dissolveExtract(LivingEntity entity, LivingEntityRenderState state, float pt, CallbackInfo ci) {
 		try {
