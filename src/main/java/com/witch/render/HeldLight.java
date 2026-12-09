@@ -46,7 +46,7 @@ public final class HeldLight {
 		return bi.getBlock().defaultBlockState().getLightEmission();
 	}
 
-	/** Atualiza o UBO com o estado deste frame. Chamado antes do draw do terreno, na thread de render. */
+	/** Atualiza o UBO com o estado atual. Chamado no tick do cliente (fora de render pass). */
 	private static int logs = 0;
 
 	public static void update() {
@@ -79,9 +79,8 @@ public final class HeldLight {
 		RenderSystem.getDevice().createCommandEncoder().writeToBuffer(slice, bb);
 	}
 
-	/** Liga o UBO ao pass de terreno. Chame depois do bindDefaultUniforms. */
+	/** Liga o UBO ao pass de terreno (so liga; a escrita e feita no tick, fora do render pass). */
 	public static void bind(RenderPass pass) {
-		update();
 		if (slice != null) pass.setUniform(UBO, slice);
 	}
 }
