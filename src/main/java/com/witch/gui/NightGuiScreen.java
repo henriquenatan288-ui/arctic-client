@@ -131,7 +131,7 @@ public class NightGuiScreen extends Screen {
 			this.renderBlurredBackground(g);
 		} catch (Throwable ignored) {
 		}
-		g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF000000, 0.32f * a));
+		g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF000000, 0.10f * a));
 		tipNow = null;
 		int fh = FontUtil.height();
 		int accent = Theme.accent() | 0xFF000000;
@@ -146,9 +146,9 @@ public class NightGuiScreen extends Screen {
 		int dy = wy - wy();
 
 		// janela: preto translucido, contorno fino e uma faixa mais escura na lateral
-		RenderUtil.roundRect(g, wx, wy, ww, wh, R, RenderUtil.alpha(BODY, 0.84f * a));
-		RenderUtil.roundRect(g, wx + 4, wy + 4, SIDE_W - 8, wh - 8, R - 2, RenderUtil.alpha(WHITE, 0.035f * a));
-		RenderUtil.roundRing(g, wx, wy, ww, wh, R, RenderUtil.alpha(WHITE, 0.10f * a));
+		RenderUtil.roundRect(g, wx, wy, ww, wh, R, RenderUtil.alpha(BODY, 0.46f * a));
+		RenderUtil.roundRect(g, wx + 4, wy + 4, SIDE_W - 8, wh - 8, R - 2, RenderUtil.alpha(WHITE, 0.03f * a));
+		RenderUtil.roundRing(g, wx, wy, ww, wh, R, RenderUtil.alpha(WHITE, 0.22f * a));
 
 		// marca
 		Minimal.spaced(g, "NIGHT", wx + 14, wy + 13, 0.8f, 2.5f, WHITE, 0.92f * a, false);
@@ -158,18 +158,21 @@ public class NightGuiScreen extends Screen {
 			int iy = catY(i) + dy;
 			boolean sel = search.isEmpty() && CATS[i] == current;
 			boolean hov = RenderUtil.inside(mx, my, wx + 6, iy, SIDE_W - 12, CAT_H);
-			if (sel) RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.17f * a));
+			if (sel) {
+				RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.14f * a));
+				RenderUtil.roundRing(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.30f * a));
+			}
 			else if (hov) RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.07f * a));
 			int col = sel ? WHITE : (hov ? Theme.TXT_HI : Theme.TXT_MID);
 			CategoryIcons.drawSized(g, CATS[i], wx + 13, iy + (CAT_H - 13) / 2, 13, RenderUtil.alpha(col, a));
 			FontUtil.draw(g, ModuleRow.fit(CATS[i].label, SIDE_W - 44), wx + 32, iy + (CAT_H - fh) / 2, RenderUtil.alpha(col, a));
 		}
-		g.fill(wx + SIDE_W, wy + 10, wx + SIDE_W + 1, wy + wh - 10, RenderUtil.alpha(WHITE, 0.07f * a));
+		g.fill(wx + SIDE_W, wy + 10, wx + SIDE_W + 1, wy + wh - 10, RenderUtil.alpha(WHITE, 0.16f * a));
 
 		// busca
 		int cx = cx(), cw = cw(), sy = searchY() + dy;
 		RenderUtil.roundRect(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(WHITE, 0.08f * a));
-		if (searchFocused) RenderUtil.roundRing(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(WHITE, 0.35f * a));
+		RenderUtil.roundRing(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(WHITE, (searchFocused ? 0.45f : 0.18f) * a));
 		CategoryIcons.blit(g, CategoryIcons.SEARCH, cx + 7, sy + (SEARCH_H - 9) / 2, 9, RenderUtil.alpha(Theme.TXT_LOW, a));
 		String shown;
 		int scol;
@@ -229,8 +232,11 @@ public class NightGuiScreen extends Screen {
 		m.hoverAnim = Mth.lerp(Math.min(1f, speed * 0.3f), m.hoverAnim, hover ? 1f : 0f);
 		float t = m.toggleAnim;
 		// ligado: barra clara (como na referencia); passar o mouse: barra bem leve
-		float bar = Math.max(0.24f * t, 0.07f * m.hoverAnim);
-		if (bar > 0.005f) RenderUtil.roundRect(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, bar * a));
+		float bar = Math.max(0.16f * t, 0.06f * m.hoverAnim);
+		if (bar > 0.005f) {
+			RenderUtil.roundRect(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, bar * a));
+			RenderUtil.roundRing(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, Math.max(0.32f * t, 0.10f * m.hoverAnim) * a));
+		}
 		int col = RenderUtil.mix(Theme.TXT_MID, WHITE, Math.max(t, m.hoverAnim * 0.7f));
 		FontUtil.draw(g, ModuleRow.fit(m.name, w - 34), x + 9, ry + (ROW_H - fh) / 2, RenderUtil.alpha(col, a));
 		boolean has = !m.settings().isEmpty();
