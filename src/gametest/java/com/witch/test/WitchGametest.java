@@ -23,6 +23,10 @@ public class WitchGametest implements FabricClientGameTest {
 				for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Estilo")) i.set(4);
 			});
 			context.waitTicks(30);
+			context.runOnClient(mc -> { var cl = com.witch.module.ModuleManager.byName("Shaders: Clean"); if (cl != null && !cl.isEnabled()) cl.toggle(); if (cl != null) for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Luz na mao")) i.set(1); mc.player.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TORCH)); mc.player.getInventory().setSelectedSlot(0); });
+			sp.getServer().runCommand("time set midnight");
+			context.waitTicks(40);
+			context.takeScreenshot("03z-torch-night");
 			context.takeScreenshot("03a-clean-fantasia");
 			context.runOnClient(mc -> { var cl = com.witch.module.ModuleManager.byName("Shaders: Clean"); if (cl != null) for (var q : cl.settings()) if (q instanceof com.witch.setting.IntSetting i && i.name.startsWith("Estilo")) i.set(5); });
 			context.waitTicks(30);

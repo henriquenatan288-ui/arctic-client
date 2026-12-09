@@ -47,8 +47,14 @@ public final class HeldLight {
 	}
 
 	/** Atualiza o UBO com o estado deste frame. Chamado antes do draw do terreno, na thread de render. */
+	private static int logs = 0;
+
 	public static void update() {
 		Minecraft mc = Minecraft.getInstance();
+		if (logs++ % 120 == 0 && logs < 600) {
+			System.out.println("WHELD enabled=" + enabled() + " emit=" + (mc.player == null ? -1 : heldEmission(mc))
+					+ " item=" + (mc.player == null ? "-" : mc.player.getMainHandItem().getItem()));
+		}
 		if (mc.player == null || mc.level == null || mc.gameRenderer == null) return;
 		if (slice == null) {
 			GpuBuffer buf = RenderSystem.getDevice().createBuffer(() -> "witch held light", GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, SIZE);
