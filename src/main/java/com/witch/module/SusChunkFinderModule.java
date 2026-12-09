@@ -203,7 +203,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 			int x0 = v[0] * 16;
 			int z0 = v[1] * 16;
 			int argb = v[5] == 2 ? RAIDED_COLOR : v[5] == 1 ? RAID_COLOR : normal;
-			esp.box(x0, v[2], z0, x0 + 16, v[3] + 1, z0 + 16, argb, 0f);
+			esp.roundBox(x0, v[2], z0, x0 + 16, v[3] + 1, z0 + 16, 3.0, argb, 0f);
 		}
 	}
 

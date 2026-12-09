@@ -50,7 +50,28 @@ public final class EspRenderer {
 					.build()
 	);
 
-	private static RenderType typeFilled, typeLines;
+	/** Laser angelical: quads com UV (u = largura -1..1, v = altura 0..1) e shader proprio, soma luz (aditivo), com teste de profundidade. */
+	private static final RenderPipeline PIPELINE_BEAM = RenderPipelines.register(
+			RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+					.withLocation(Identifier.fromNamespaceAndPath("witch", "pipeline/esp_angel_beam"))
+					.withVertexShader(Identifier.withDefaultNamespace("core/position_tex_color"))
+					.withFragmentShader(Identifier.fromNamespaceAndPath("witch", "core/witch_angel_beam"))
+					.withUniform("Globals", com.mojang.blaze3d.shaders.UniformType.UNIFORM_BUFFER)
+					.withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
+					.withBlend(com.mojang.blaze3d.pipeline.BlendFunction.ADDITIVE)
+					.withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST)
+					.withDepthWrite(false)
+					.withCull(false)
+					.build()
+	);
+
+	private static RenderType typeFilled, typeLines, typeBeam;
+
+	private static RenderType typeBeam() {
+		if (typeBeam == null) typeBeam = RenderType.create("witch_esp_angel_beam",
+				RenderSetup.builder(PIPELINE_BEAM).bufferSize(RenderType.SMALL_BUFFER_SIZE).createRenderSetup());
+		return typeBeam;
+	}
 
 	private static RenderType typeFilled() {
 		if (typeFilled == null) typeFilled = RenderType.create("witch_esp_filled",
@@ -232,6 +253,73 @@ public final class EspRenderer {
 						rgba(argb, fillA));
 			}
 			outline(vb, m, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, line, h);
+		}
+
+		// ---------- caixas de cantos arredondados ----------
+
+		/** Contorno do retangulo (x0..x1, z0..z1) com cantos arredondados de raio r: pontos em ordem, seg por canto. */
+		private static double[][] roundLoop(double x0, double z0, double x1, double z1, double r, int seg) {
+			r = Math.max(0.0, Math.min(r, Math.min(x1 - x0, z1 - z0) * 0.5));
+			double[][] cs = {{x1 - r, z1 - r, 0}, {x0 + r, z1 - r, 90}, {x0 + r, z0 + r, 180}, {x1 - r, z0 + r, 270}};
+			double[][] pts = new double[4 * (seg + 1)][];
+			int k = 0;
+			for (double[] c : cs) {
+				for (int i = 0; i <= seg; i++) {
+					double a = Math.toRadians(c[2] + 90.0 * i / seg);
+					pts[k++] = new double[]{c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r};
+				}
+			}
+			return pts;
+		}
+
+		/** Placa plana de cantos arredondados no plano y (preenchimento + contorno). */
+		public void roundPlate(double x0, double y, double z0, double x1, double z1, double r, int argb, float fillA, float lineA) {
+			double[][] p = roundLoop(x0, z0, x1, z1, r, 6);
+			double cx = (x0 + x1) * 0.5, cz = (z0 + z1) * 0.5;
+			float fa = fillA * 0.55f;
+			for (int i = 0; i < p.length; i++) {
+				double[] a = p[i], b = p[(i + 1) % p.length];
+				if (fa > 0f) gradQuad(cx, y, cz, a[0], y, a[1], b[0], y, b[1], b[0], y, b[1], argb, fa, fa, fa, fa);
+				if (lineA > 0f) ribbon(a[0], y, a[1], b[0], y, b[1], argb, lineA, 0.7f * K, 0.011f, true);
+			}
+		}
+
+		/** Caixa vertical de cantos arredondados: contorno em cima e embaixo, 4 arestas nos cantos, lado opcional. */
+		public void roundBox(double x0, double y0, double z0, double x1, double y1, double z1, double r, int argb, float fillA) {
+			int seg = 6;
+			double[][] p = roundLoop(x0, z0, x1, z1, r, seg);
+			float fa = fillA * 0.55f;
+			for (int i = 0; i < p.length; i++) {
+				double[] a = p[i], b = p[(i + 1) % p.length];
+				ribbon(a[0], y1, a[1], b[0], y1, b[1], argb, 0.9f, 0.7f * K, 0.011f, true);
+				ribbon(a[0], y0, a[1], b[0], y0, b[1], argb, 0.9f, 0.7f * K, 0.011f, true);
+				if (fa > 0f) gradQuad(a[0], y0, a[1], b[0], y0, b[1], b[0], y1, b[1], a[0], y1, a[1], argb, fa, fa, fa, fa);
+			}
+			for (int c = 0; c < 4; c++) { // aresta no meio de cada canto arredondado
+				double[] m2 = p[c * (seg + 1) + seg / 2];
+				ribbon(m2[0], y0, m2[1], m2[0], y1, m2[1], argb, 0.9f, 0.7f * K, 0.011f, true);
+			}
+		}
+
+		/**
+		 * Laser angelical: coluna de luz (3 planos cruzados) subindo de (x,y,z), desenhada pelo shader witch_angel_beam
+		 * (nucleo fino, halo, faixas de luz subindo e brilhos), em soma de luz. argb = cor da chance; o shader mistura com dourado/branco.
+		 */
+		public void beam(double x, double y, double z, double height, double radius, int argb, float alpha) {
+			VertexConsumer vb = consumers.getBuffer(typeBeam());
+			float[] c = rgba(argb, alpha);
+			for (int k = 0; k < 3; k++) {
+				double a = Math.toRadians(k * 60.0);
+				double dx = Math.cos(a) * radius, dz = Math.sin(a) * radius;
+				float[][] v = {{-1f, 0f, 0f}, {1f, 0f, 0f}, {1f, 1f, 1f}, {-1f, 1f, 1f}};
+				// u = -1..1 (largura), v = 0..1 (altura)
+				double[][] pos = {{x - dx, y, z - dz}, {x + dx, y, z + dz}, {x + dx, y + height, z + dz}, {x - dx, y + height, z - dz}};
+				for (int i = 0; i < 4; i++) {
+					vb.addVertex(m, (float) pos[i][0], (float) pos[i][1], (float) pos[i][2])
+							.setUv(v[i][0], v[i][2] == 1f ? 1f : 0f)
+							.setColor(c[0], c[1], c[2], c[3]);
+				}
+			}
 		}
 
 		public void tracer(double tx, double ty, double tz, int argb) {

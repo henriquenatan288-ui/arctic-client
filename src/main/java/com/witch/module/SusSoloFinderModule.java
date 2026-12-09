@@ -38,6 +38,7 @@ public class SusSoloFinderModule extends Module implements EspSource {
 	/** score/(score+K): K=40 -> 25% ~ 13 pts, 50% = 40, 75% = 120, 81% ~ 170. */
 	private static final double K = 40.0;
 
+	private static final double PLATE_R = 3.0;
 	private static final int RED = 0xFFFF1F4B;
 	private static final int YELLOW = 0xFFFFF01F;
 	private static final int GREEN = 0xFF39FF14;
@@ -55,6 +56,9 @@ public class SusSoloFinderModule extends Module implements EspSource {
 	private final IntSetting plateOn = add(new IntSetting("Imagem na placa (0/1) - pasta 'placas' do jogo", 0, 1, 0, ""));
 	private final IntSetting plateRes = add(new IntSetting("Resolucao da imagem (1 16x16, 2 32x32)", 1, 2, 1, ""));
 	private final IntSetting plateTint = add(new IntSetting("Cor da chance sobre a imagem", 0, 50, 15, "%"));
+	private final IntSetting laserOn = add(new IntSetting("Laser angelical (0/1)", 0, 1, 1, ""));
+	private final IntSetting laserH = add(new IntSetting("Altura do laser", 10, 150, 48, ""));
+	private final IntSetting laserI = add(new IntSetting("Brilho do laser", 10, 100, 70, "%"));
 	private final KeybindSetting reloadKey = add(new KeybindSetting("Reload chunks"));
 
 	private final Map<Block, Integer> weights = SusChunkFinderModule.buildWeights();
@@ -123,10 +127,12 @@ public class SusSoloFinderModule extends Module implements EspSource {
 			if (img != null && used < budget) {
 				used++;
 				drawImage(esp, img, n, x0, gy, z0, argb, fa);
-				esp.box(x0, gy, z0, x0 + 16, gy + 0.25, z0 + 16, argb, 0f); // contorno na cor da chance
+				esp.roundBox(x0, gy, z0, x0 + 16, gy + 0.25, z0 + 16, PLATE_R, argb, 0f); // contorno na cor da chance
 			} else {
-				esp.box(x0, gy, z0, x0 + 16, gy + 0.25, z0 + 16, argb, fa);
+				esp.roundPlate(x0, gy + 0.12, z0, x0 + 16, z0 + 16, PLATE_R, argb, fa, 0f);
+				esp.roundBox(x0, gy, z0, x0 + 16, gy + 0.25, z0 + 16, PLATE_R, argb, fa);
 			}
+			if (laserOn.get() == 1) esp.beam(x0 + 8, gy + 0.2, z0 + 8, laserH.get(), 1.6, argb, laserI.get() / 100f);
 		}
 	}
 
@@ -142,6 +148,7 @@ public class SusSoloFinderModule extends Module implements EspSource {
 				int c = img[j * n + i];
 				int a = c >>> 24;
 				if (a < 10) continue;
+				if (outsideRound(i, j, n, cs)) continue;
 				int r = Math.round(((c >> 16) & 255) * (1f - t) + cr * t);
 				int g = Math.round(((c >> 8) & 255) * (1f - t) + cg * t);
 				int b = Math.round((c & 255) * (1f - t) + cb * t);
@@ -151,6 +158,13 @@ public class SusSoloFinderModule extends Module implements EspSource {
 						0xFF000000 | (r << 16) | (g << 8) | b, al, al, al, al);
 			}
 		}
+	}
+
+	/** Celula (i,j) da imagem fora do canto arredondado da placa? */
+	private static boolean outsideRound(int i, int j, int n, double cs) {
+		double cx = (i + 0.5) * cs, cz = (j + 0.5) * cs;
+		double ex = Math.max(PLATE_R - cx, cx - (16.0 - PLATE_R)), ez = Math.max(PLATE_R - cz, cz - (16.0 - PLATE_R));
+		return ex > 0 && ez > 0 && ex * ex + ez * ez > PLATE_R * PLATE_R;
 	}
 
 	private void refreshPlate() {
