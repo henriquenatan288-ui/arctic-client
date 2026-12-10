@@ -7,7 +7,7 @@ in vec4 vertexColor;
 
 out vec4 fragColor;
 
-// Shader do ClickGUI Arctic: plasma azul suave + reflexo de vidro + brilho na borda, mascarado em retangulo arredondado.
+// Shader do ClickGUI Card Client: plasma azul suave + reflexo de vidro + brilho na borda, mascarado em retangulo arredondado.
 // Parametros vem na cor do vertice: r + nibble alto de g = fase (12 bits, loop); nibble baixo de g = intensidade (0..15); b = matiz (0..254; 255 = branco); a = proporcao largura/altura * 60.
 
 float hash(vec3 p) {

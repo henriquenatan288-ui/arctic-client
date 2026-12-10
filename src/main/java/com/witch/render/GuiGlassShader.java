@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /**
- * Shader do ClickGUI Arctic (plasma suave + reflexo de vidro + brilho de borda). Desenhado como um blit
+ * Shader do ClickGUI Card Client (plasma suave + reflexo de vidro + brilho de borda). Desenhado como um blit
  * com pipeline proprio; os parametros vao na cor do vertice. Se o shader nao compilar, devolve false
  * e o ClickGUI usa o reflexo simples feito em codigo.
  */

@@ -7,7 +7,7 @@ in vec3 pos;
 
 out vec4 fragColor;
 
-// Ceu de plasma do Arctic. ColorModulator.rgb = cor do plasma, .a = intensidade.
+// Ceu de plasma do Card Client. ColorModulator.rgb = cor do plasma, .a = intensidade.
 // GameTime volta ao zero a cada dia do jogo, entao toda animacao e periodica em GameTime (sem pulo).
 
 float hash(vec3 p) {

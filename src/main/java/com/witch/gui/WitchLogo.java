@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-/** Marca do Arctic: a imagem do mod (estrela com maos), em 3 tamanhos de textura. */
+/** Marca do Card Client: a imagem do mod (estrela com maos), em 3 tamanhos de textura. */
 public final class WitchLogo {
 	private WitchLogo() {}
 

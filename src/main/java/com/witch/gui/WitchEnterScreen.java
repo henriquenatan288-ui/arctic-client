@@ -29,7 +29,7 @@ public class WitchEnterScreen extends Screen {
 	private boolean done = false;
 
 	public WitchEnterScreen() {
-		super(Component.literal("Night Client"));
+		super(Component.literal("Card Client"));
 		shown = true;
 	}
 

@@ -90,7 +90,7 @@ public class MeteorGuiScreen extends Screen {
 	}
 
 	public MeteorGuiScreen(Module openSettings) {
-		super(Component.literal("Night Client"));
+		super(Component.literal("Card Client"));
 		if (openSettings != null) {
 			EXPANDED.add(openSettings);
 			EXP.put(openSettings, 1f);

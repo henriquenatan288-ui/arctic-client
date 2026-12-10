@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
- * Estrela do Arctic em texturas renderizadas com antialias, uma por tamanho. O GUI amostra sem filtro,
+ * Estrela do Card Client em texturas renderizadas com antialias, uma por tamanho. O GUI amostra sem filtro,
  * entao a textura mais proxima do tamanho REAL na tela e escolhida a cada quadro: sem serrilhado nem pixel
  * mesmo durante a animacao de escala.
  */

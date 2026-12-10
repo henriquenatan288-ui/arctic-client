@@ -37,7 +37,7 @@ jobs:
           grep -E "error:|\.java:[0-9]+|symbol:|location:|required:|found:|reason:" build.log | head -20 | while IFS= read -r l; do echo "::error::$l"; done
       - uses: actions/upload-artifact@v4
         with:
-          name: night-client
+          name: card-client
           path: build/libs/*.jar
       - name: Publicar Release (so branch integracao)
         if: (github.ref == 'refs/heads/integracao' || github.ref == 'refs/heads/mc-1.21.11') && success()
@@ -47,7 +47,7 @@ jobs:
         run: |
           TAG=${GITHUB_REF_NAME//\//-}-latest
           gh release delete "$TAG" --cleanup-tag -y || true
-          (cd build/libs && zip -q "../../night-client-${GITHUB_SHA::7}.zip" *.jar)
-          gh release create "$TAG" "night-client-${GITHUB_SHA::7}.zip" --target "$GITHUB_SHA" --prerelease \
-            --title "Night Client (${GITHUB_REF_NAME}) ${GITHUB_SHA::7}" \
+          (cd build/libs && zip -q "../../card-client-${GITHUB_SHA::7}.zip" *.jar)
+          gh release create "$TAG" "card-client-${GITHUB_SHA::7}.zip" --target "$GITHUB_SHA" --prerelease \
+            --title "Card Client (${GITHUB_REF_NAME}) ${GITHUB_SHA::7}" \
             --notes "Build automatico da branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA}. Contem o client e o sources."

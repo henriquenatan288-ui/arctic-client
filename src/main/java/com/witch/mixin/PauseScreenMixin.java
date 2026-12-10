@@ -30,7 +30,7 @@ public abstract class PauseScreenMixin extends Screen {
 		com.witch.gui.Minimal.petals(g, this.width, this.height, t, 0.8f);
 		int mw = 30;
 		com.witch.gui.WitchLogo.draw(g, 10, this.height - mw - 8, mw, 0.95f);
-		com.witch.gui.Minimal.spaced(g, "NIGHT", 46f, this.height - 34f, 0.9f, 4f, 0xFFFFFFFF, 0.9f, false);
+		com.witch.gui.Minimal.spaced(g, "CARD", 46f, this.height - 34f, 0.9f, 4f, 0xFFFFFFFF, 0.9f, false);
 		com.witch.gui.Minimal.spaced(g, "PAUSED", 46f, this.height - 20f, 0.6f, 3f, 0xFFB6CCEB, 0.8f, false);
 	}
 }

@@ -219,7 +219,7 @@ public final class Minimal {
 	/** Marca "A R C T I C" centrada em (cx, cy). */
 	public static void wordmark(GuiGraphics g, float cx, float cy, float scale, float spacing, float alpha, float reveal) {
 		float y = cy - FontUtil.height() * scale / 2f;
-		spaced(g, "NIGHT", cx, y, scale, spacing, fg(), alpha, true, reveal);
+		spaced(g, "CARD", cx, y, scale, spacing, fg(), alpha, true, reveal);
 	}
 
 	/** Linha de 1px centrada, com as pontas esmaecendo. */

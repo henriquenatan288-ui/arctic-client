@@ -7,7 +7,7 @@ in vec3 pos;
 
 out vec4 fragColor;
 
-// Slim Sky do Arctic: ceu quase preto (as estrelas continuam sendo as do jogo) com uma faixa suave de brilho acima do
+// Slim Sky do Card Client: ceu quase preto (as estrelas continuam sendo as do jogo) com uma faixa suave de brilho acima do
 // horizonte, mais forte num lado e quase sumindo no outro. ColorModulator.rgb = cor da faixa, .a = intensidade;
 // a < 0 = passe de baixo do horizonte (mesmo vertex shader do plasma). Mesma convencao do witch_plasma.fsh:
 // GameTime volta ao zero a cada dia do jogo, entao a animacao e periodica em GameTime (sem pulo).

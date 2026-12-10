@@ -43,7 +43,7 @@ public class BlockOutlineModule extends Module {
 		return (Math.round(Math.max(0f, Math.min(1f, a)) * 255f) << 24) | (base & 0xFFFFFF);
 	}
 
-	/** Cor do tema; se o destaque for branco puro, usa o azul bebe do Arctic (branco some no gramado). */
+	/** Cor do tema; se o destaque for branco puro, usa o azul bebe do Card Client (branco some no gramado). */
 	private static int theme() {
 		int c = com.witch.gui.Theme.accent() & 0xFFFFFF;
 		return c == 0xFFFFFF ? 0x8EC5FF : c;

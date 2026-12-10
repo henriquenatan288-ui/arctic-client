@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 
-/** Estilo Arctic dos botoes/controles do jogo nas telas de pausa e de opcoes (vidro azul-marinho, contorno azul-bebe). */
+/** Estilo Card Client dos botoes/controles do jogo nas telas de pausa e de opcoes (vidro azul-marinho, contorno azul-bebe). */
 public final class WidgetStyle {
 	private WidgetStyle() {}
 

@@ -12,7 +12,7 @@ public class GuiSettingsModule extends Module {
 	private final IntSetting opacity = add(new IntSetting("Window opacity", 0, 100, 12, "%"));
 	private final IntSetting menuOpacity = add(new IntSetting("Menu opacity", 5, 100, 100, "%"));
 	private final IntSetting menuTheme = add(new IntSetting("Tema do menu (1 escuro, 2 claro)", 1, 2, 1, ""));
-	private final IntSetting style = add(new IntSetting("Estilo do ClickGUI (1 abas e barras, 2 janelas, 3 Night)", 1, 3, 3, ""));
+	private final IntSetting style = add(new IntSetting("Estilo do ClickGUI (1 abas e barras, 2 janelas, 3 Card)", 1, 3, 3, ""));
 	private final IntSetting tooltips = add(new IntSetting("Tooltips (0/1)", 0, 1, 1, ""));
 	private final IntSetting guiShader = add(new IntSetting("Shader do ClickGUI (0/1)", 0, 1, 1, ""));
 	private final IntSetting glass = add(new IntSetting("Liquid glass (0/1)", 0, 1, 0, ""));
@@ -23,7 +23,8 @@ public class GuiSettingsModule extends Module {
 	public GuiSettingsModule() {
 		super("GUI Settings", Category.UTILITY);
 		instance = this;
-		guiColor.setHsv(0.60f, 0.62f, 1f);
+		guiColor.setHsv(0.0f, 0.92f, 0.88f);
+		accent.setHsv(0.0f, 0.92f, 0.88f);
 	}
 
 	/** Segundos que o personagem leva para andar ate a posicao na tela inicial. */
@@ -31,9 +32,9 @@ public class GuiSettingsModule extends Module {
 		return 3.0;
 	}
 
-	/** Cor escolhida para o ClickGUI Arctic (padrao azul bebe). */
+	/** Cor escolhida para o ClickGUI Card Client (padrao vermelho). */
 	public static int guiColor() {
-		return instance == null ? 0xFF6FA8FF : instance.guiColor.get();
+		return instance == null ? 0xFFE01418 : instance.guiColor.get();
 	}
 
 	/** 0.1 a 1.0: opacidade do fundo das janelas. */
@@ -46,9 +47,9 @@ public class GuiSettingsModule extends Module {
 		return instance == null ? 1f : instance.menuOpacity.get() / 100f;
 	}
 
-	/** Cor de destaque (padrao branco). */
+	/** Cor de destaque (padrao vermelho). */
 	public static int accent() {
-		return instance == null ? 0xFFFFFFFF : instance.accent.get();
+		return instance == null ? 0xFFE01418 : instance.accent.get();
 	}
 
 	/** true = telas de inicio/carregamento no tema claro. */

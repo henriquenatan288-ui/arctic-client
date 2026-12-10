@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 /**
- * Animacao da tela de carregamento do Arctic: aurora e estrelas ao fundo, a estrela acende (faiscas, onda de choque, raios),
+ * Animacao da tela de carregamento do Card Client: aurora e estrelas ao fundo, a estrela acende (faiscas, onda de choque, raios),
  * anel de marcas que enche com o progresso real, faiscas orbitando, nome letra por letra e saida com zoom.
  * Fica numa classe so para o teste visual poder desenhar em qualquer instante.
  */
@@ -141,7 +141,7 @@ public final class LoadingAnim {
 		// ---- nome e porcentagem
 		float sc = Math.max(2f, Math.min(5f, h / 110f));
 		float ty = h * 0.73f - FontUtil.height() * sc / 2f;
-		Minimal.spaced(g, "NIGHT", w / 2f, ty, sc, sc * 2.5f, 0xFFFFFFFF, a, true, ti * 1000f / 140f);
+		Minimal.spaced(g, "CARD", w / 2f, ty, sc, sc * 2.5f, 0xFFFFFFFF, a, true, ti * 1000f / 140f);
 		float pa = a * ease3((ti - 1.4f) / 0.6f);
 		if (pa > 0.01f && exit <= 0f) {
 			String pct = Math.round(shown * 100f) + "%";

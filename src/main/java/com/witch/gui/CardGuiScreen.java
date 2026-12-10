@@ -24,16 +24,16 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * ClickGUI do Night Client: janela escura translucida sobre o mundo desfocado, barra lateral de categorias com
+ * ClickGUI do Card Client: janela escura translucida sobre o mundo desfocado, barra lateral de categorias com
  * icones, busca no topo e lista de modulos em texto limpo (os ligados ganham uma barra clara). Toque no modulo liga
  * ou desliga; a seta (ou botao direito) abre os ajustes.
  *
  * Tudo e desenhado na escala nativa do GUI (sem pose.scale): foi a escala fracionada do ClickGUI anterior que
  * deixava o texto pixelado.
  */
-public class NightGuiScreen extends Screen {
+public class CardGuiScreen extends Screen {
 	private static final int SIDE_W = 112, ROW_H = 18, GAP = 2, PAD = 8, R = 10, SEARCH_H = 18, CAT_H = 20, CAT_GAP = 2;
-	private static final int BODY = 0xFF0C0D10, WHITE = 0xFFFFFFFF;
+	private static final int BODY = 0xFF0C0808, WHITE = 0xFFFFFFFF;
 
 	private static final float SC = 0.8f; // texto menor (fonte de alta resolucao: escala sem pixelar)
 
@@ -57,12 +57,12 @@ public class NightGuiScreen extends Screen {
 	private IntSetting dragInt;
 	private int dragIx, dragIw;
 
-	public NightGuiScreen() {
+	public CardGuiScreen() {
 		this(null);
 	}
 
-	public NightGuiScreen(Module openSettings) {
-		super(Component.literal("Night Client"));
+	public CardGuiScreen(Module openSettings) {
+		super(Component.literal("Card Client"));
 		if (openSettings != null) {
 			current = openSettings.category;
 			EXPANDED.add(openSettings);
@@ -171,7 +171,7 @@ public class NightGuiScreen extends Screen {
 		RenderUtil.roundRing(g, wx, wy, ww, wh, R, RenderUtil.alpha(WHITE, 0.22f * a));
 
 		// marca
-		Minimal.spaced(g, "NIGHT", wx + 14, wy + 13, 0.8f, 2.5f, WHITE, 0.92f * a, false);
+		Minimal.spaced(g, "CARD", wx + 14, wy + 13, 0.8f, 2.5f, WHITE, 0.92f * a, false);
 
 		// categorias
 		for (int i = 0; i < CATS.length; i++) {
