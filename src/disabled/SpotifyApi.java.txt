@@ -1,0 +1,327 @@
+package com.witch.music;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Base64;
+
+/**
+ * Spotify pela Web API (funciona no PC e no celular: le/controla a reproducao da SUA conta, em qualquer aparelho).
+ * Login: OAuth com PKCE; o jogo abre um servidor local em 127.0.0.1:8888 so durante o login para receber o retorno.
+ * Requer um app gratis em developer.spotify.com/dashboard (Client ID) com o Redirect URI http://127.0.0.1:8888/callback.
+ * Ler o que toca funciona em qualquer conta; play/pause/proxima/anterior exigem Spotify Premium (regra do Spotify).
+ * So java.base (HttpURLConnection e ServerSocket): roda em runtimes de launcher de celular.
+ */
+public final class SpotifyApi {
+	private SpotifyApi() {}
+
+	public static final String REDIRECT = "http://127.0.0.1:8888/callback";
+	private static final String SCOPES = "user-read-playback-state user-modify-playback-state";
+
+	private static String clientId = "";
+	private static String refresh = "";
+	private static String access = "";
+	private static long accessUntil;
+	private static volatile boolean loginRunning;
+
+	private static volatile String artist, title, device;
+	private static volatile boolean playing;
+	private static volatile long progressMs, durationMs, fetchedAt;
+	private static volatile boolean hasTrack;
+	private static volatile long pausedUntil; // espera apos 429/erro
+	private static volatile boolean premiumWarned;
+
+	static { load(); }
+
+	// ---------- estado para o HUD ----------
+
+	/** Logado (tem token de renovacao). */
+	public static boolean connected() { return !refresh.isEmpty() && !clientId.isEmpty(); }
+	public static boolean hasClientId() { return !clientId.isEmpty(); }
+	public static boolean hasTrack() { return connected() && hasTrack; }
+	public static boolean playing() { return playing; }
+	public static String artist() { return artist == null ? "" : artist; }
+	public static String title() { return title == null ? "" : title; }
+	public static String device() { return device == null ? "" : device; }
+	public static float duration() { return durationMs / 1000f; }
+	public static float position() {
+		long p = progressMs + (playing ? System.currentTimeMillis() - fetchedAt : 0L);
+		return Math.max(0L, Math.min(p, durationMs)) / 1000f;
+	}
+
+	// ---------- config ----------
+
+	private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("night-spotify.json"); }
+
+	private static synchronized void load() {
+		try {
+			Path f = file();
+			if (!Files.exists(f)) return;
+			JsonObject j = JsonParser.parseString(Files.readString(f)).getAsJsonObject();
+			clientId = str(j, "clientId");
+			refresh = str(j, "refreshToken");
+		} catch (Throwable ignored) {
+		}
+	}
+
+	private static synchronized void save() {
+		try {
+			JsonObject j = new JsonObject();
+			j.addProperty("clientId", clientId);
+			j.addProperty("refreshToken", refresh);
+			Files.writeString(file(), j.toString());
+		} catch (Throwable ignored) {
+		}
+	}
+
+	private static String str(JsonObject j, String k) {
+		JsonElement e = j.get(k);
+		return e == null || e.isJsonNull() ? "" : e.getAsString();
+	}
+
+	public static void setClientId(String id) {
+		clientId = id.trim();
+		refresh = "";
+		access = "";
+		save();
+	}
+
+	public static void logout() {
+		refresh = "";
+		access = "";
+		hasTrack = false;
+		save();
+	}
+
+	static void say(String s) {
+		Minecraft mc = Minecraft.getInstance();
+		mc.execute(() -> {
+			if (mc.player != null) mc.player.displayClientMessage(Component.literal("[Spotify] " + s), false);
+		});
+	}
+
+	// ---------- login (PKCE) ----------
+
+	private static String b64(byte[] b) { return Base64.getUrlEncoder().withoutPadding().encodeToString(b); }
+
+	private static String enc(String s) { return URLEncoder.encode(s, StandardCharsets.UTF_8); }
+
+	/** Inicia o login: abre o navegador (ou mostra o link) e espera o retorno em segundo plano. */
+	public static void login() {
+		if (clientId.isEmpty()) { say("primeiro use /spotify id <Client ID> (developer.spotify.com/dashboard)"); return; }
+		if (loginRunning) { say("login ja em andamento, abra o link de novo: /spotify link"); return; }
+		loginRunning = true;
+		Thread t = new Thread(() -> {
+			try (ServerSocket ss = new ServerSocket(8888, 1, InetAddress.getByName("127.0.0.1"))) {
+				ss.setSoTimeout(240_000);
+				byte[] raw = new byte[64];
+				new SecureRandom().nextBytes(raw);
+				String verifier = b64(raw);
+				String challenge = b64(MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII)));
+				String state = b64(Long.toString(System.nanoTime()).getBytes(StandardCharsets.US_ASCII));
+				lastLink = "https://accounts.spotify.com/authorize?client_id=" + enc(clientId) + "&response_type=code&redirect_uri=" + enc(REDIRECT)
+						+ "&scope=" + enc(SCOPES) + "&code_challenge_method=S256&code_challenge=" + challenge + "&state=" + state;
+				open(lastLink);
+				say("abra este link no navegador e aceite (copie se nao abrir):");
+				say(lastLink);
+				String code = null;
+				while (code == null) {
+					try (Socket s = ss.accept()) {
+						s.setSoTimeout(5000);
+						String line = new java.io.BufferedReader(new java.io.InputStreamReader(s.getInputStream(), StandardCharsets.US_ASCII)).readLine();
+						OutputStream o = s.getOutputStream();
+						String body = "<html><body style='font-family:sans-serif;text-align:center;margin-top:20vh'><h2>Spotify conectado ao Card Client</h2>Pode voltar ao jogo.</body></html>";
+						o.write(("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + body.getBytes(StandardCharsets.UTF_8).length
+								+ "\r\nConnection: close\r\n\r\n" + body).getBytes(StandardCharsets.UTF_8));
+						o.flush();
+						if (line != null && line.contains("code=")) {
+							String q = line.substring(line.indexOf('?') + 1, line.lastIndexOf(' '));
+							String c = null, st = null;
+							for (String kv : q.split("&")) {
+								int i = kv.indexOf('=');
+								if (i < 0) continue;
+								String k = kv.substring(0, i), v = URLDecoder.decode(kv.substring(i + 1), StandardCharsets.UTF_8);
+								if (k.equals("code")) c = v; else if (k.equals("state")) st = v;
+							}
+							if (c != null && state.equals(st)) code = c;
+						} else if (line != null && line.contains("error=")) {
+							say("login recusado.");
+							return;
+						}
+					}
+				}
+				String resp = post("https://accounts.spotify.com/api/token",
+						"grant_type=authorization_code&code=" + enc(code) + "&redirect_uri=" + enc(REDIRECT) + "&client_id=" + enc(clientId) + "&code_verifier=" + enc(verifier));
+				applyToken(JsonParser.parseString(resp).getAsJsonObject());
+				say("conectado! Ligue o modulo Spotify (HUD).");
+			} catch (java.net.BindException e) {
+				say("porta 8888 ocupada; feche o que a usa e tente de novo.");
+			} catch (java.net.SocketTimeoutException e) {
+				say("login expirou (4 min). Use /spotify login de novo.");
+			} catch (Throwable e) {
+				say("falha no login: " + e);
+			} finally {
+				loginRunning = false;
+			}
+		}, "witch-spotify-login");
+		t.setDaemon(true);
+		t.start();
+	}
+
+	private static volatile String lastLink = "";
+
+	public static String lastLink() { return lastLink; }
+
+	private static void open(String url) {
+		try {
+			net.minecraft.util.Util.getPlatform().openUri(url);
+		} catch (Throwable ignored) {
+		}
+	}
+
+	private static void applyToken(JsonObject j) {
+		if (j.has("access_token")) {
+			access = j.get("access_token").getAsString();
+			accessUntil = System.currentTimeMillis() + (j.has("expires_in") ? j.get("expires_in").getAsLong() : 3600L) * 1000L - 60_000L;
+		}
+		if (j.has("refresh_token")) refresh = j.get("refresh_token").getAsString();
+		save();
+	}
+
+	private static boolean ensureToken() {
+		if (!connected()) return false;
+		if (!access.isEmpty() && System.currentTimeMillis() < accessUntil) return true;
+		try {
+			String resp = post("https://accounts.spotify.com/api/token",
+					"grant_type=refresh_token&refresh_token=" + enc(refresh) + "&client_id=" + enc(clientId));
+			applyToken(JsonParser.parseString(resp).getAsJsonObject());
+			return !access.isEmpty();
+		} catch (Throwable e) {
+			return false;
+		}
+	}
+
+	// ---------- HTTP ----------
+
+	private static String post(String url, String form) throws Exception {
+		HttpURLConnection c = (HttpURLConnection) URI.create(url).toURL().openConnection();
+		c.setConnectTimeout(8000);
+		c.setReadTimeout(8000);
+		c.setRequestMethod("POST");
+		c.setDoOutput(true);
+		c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+		try (OutputStream o = c.getOutputStream()) { o.write(form.getBytes(StandardCharsets.UTF_8)); }
+		int code = c.getResponseCode();
+		String body = read(code >= 400 ? c.getErrorStream() : c.getInputStream());
+		if (code >= 400) throw new IllegalStateException("HTTP " + code + " " + body);
+		return body;
+	}
+
+	private static String read(InputStream in) throws Exception {
+		if (in == null) return "";
+		try (in) {
+			ByteArrayOutputStream b = new ByteArrayOutputStream();
+			in.transferTo(b);
+			return b.toString(StandardCharsets.UTF_8);
+		}
+	}
+
+	/** Chamada autenticada. Devolve {codigo, corpo}. */
+	private static Object[] api(String method, String path) throws Exception {
+		HttpURLConnection c = (HttpURLConnection) URI.create("https://api.spotify.com/v1" + path).toURL().openConnection();
+		c.setConnectTimeout(8000);
+		c.setReadTimeout(8000);
+		c.setRequestMethod(method);
+		c.setRequestProperty("Authorization", "Bearer " + access);
+		if (!method.equals("GET")) {
+			c.setDoOutput(true);
+			c.getOutputStream().close(); // Content-Length: 0
+		}
+		int code = c.getResponseCode();
+		if (code == 429) {
+			String ra = c.getHeaderField("Retry-After");
+			pausedUntil = System.currentTimeMillis() + (ra == null ? 5 : Math.min(60, Integer.parseInt(ra.trim()))) * 1000L;
+		}
+		String body = code == 204 ? "" : read(code >= 400 ? c.getErrorStream() : c.getInputStream());
+		return new Object[] {code, body};
+	}
+
+	// ---------- polling e controle ----------
+
+	/** Chamado a cada ~3 s pelo modulo (thread propria). */
+	public static void poll() {
+		if (System.currentTimeMillis() < pausedUntil || !ensureToken()) return;
+		try {
+			Object[] r = api("GET", "/me/player");
+			int code = (Integer) r[0];
+			if (code == 401) { access = ""; return; }
+			if (code != 200) { // 204: nada tocando em nenhum aparelho
+				if (code == 204) { hasTrack = false; playing = false; }
+				return;
+			}
+			JsonObject j = JsonParser.parseString((String) r[1]).getAsJsonObject();
+			JsonElement item = j.get("item");
+			if (item == null || item.isJsonNull()) { hasTrack = false; return; }
+			JsonObject it = item.getAsJsonObject();
+			StringBuilder a = new StringBuilder();
+			JsonArray arr = it.has("artists") ? it.getAsJsonArray("artists") : new JsonArray();
+			for (JsonElement e : arr) {
+				if (a.length() > 0) a.append(", ");
+				a.append(e.getAsJsonObject().get("name").getAsString());
+			}
+			artist = a.length() == 0 ? "Spotify" : a.toString();
+			title = it.has("name") ? it.get("name").getAsString() : "";
+			durationMs = it.has("duration_ms") ? it.get("duration_ms").getAsLong() : 0L;
+			progressMs = j.has("progress_ms") && !j.get("progress_ms").isJsonNull() ? j.get("progress_ms").getAsLong() : 0L;
+			playing = j.has("is_playing") && j.get("is_playing").getAsBoolean();
+			JsonElement dv = j.get("device");
+			device = dv != null && dv.isJsonObject() && dv.getAsJsonObject().has("name") ? dv.getAsJsonObject().get("name").getAsString() : "";
+			fetchedAt = System.currentTimeMillis();
+			hasTrack = true;
+		} catch (Throwable ignored) {
+		}
+	}
+
+	/** play (alterna play/pause), next ou prev. Assincrono. */
+	public static void control(String action) {
+		Thread t = new Thread(() -> {
+			try {
+				if (!ensureToken()) { say("nao conectado. Use /spotify login"); return; }
+				Object[] r;
+				switch (action) {
+					case "next" -> r = api("POST", "/me/player/next");
+					case "prev" -> r = api("POST", "/me/player/previous");
+					default -> r = api("PUT", playing ? "/me/player/pause" : "/me/player/play");
+				}
+				int code = (Integer) r[0];
+				if (code == 403 && !premiumWarned) { premiumWarned = true; say("o Spotify so deixa controlar a reproducao com conta Premium."); }
+				else if (code == 404) say("nenhum aparelho ativo: abra o Spotify e toque algo uma vez.");
+				else if (code >= 200 && code < 300) { playing = action.equals("play") ? !playing : playing; poll(); }
+			} catch (Throwable e) {
+				say("erro: " + e);
+			}
+		}, "witch-spotify-ctl");
+		t.setDaemon(true);
+		t.start();
+	}
+}
