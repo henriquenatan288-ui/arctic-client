@@ -32,16 +32,27 @@ public final class CardLoading {
 		int cx = w / 2, cy = h / 2 - 10;
 		RenderUtil.glow(g, cx, cy, Math.max(70, h / 3), RenderUtil.alpha(RED, 0.10f * a));
 
-		// carta girando 360 graus (rotacao suave, com uma pequena pausa entre voltas)
+		// carta girando de verdade: vira em torno do eixo vertical (largura = cos do angulo), frente e verso
 		float s = Mth.clamp(h * 0.26f, 44f, 96f);
 		float ph = (age % CYCLE_SECONDS) / TURN_SECONDS;
 		float e = ph >= 1f ? 1f : ph * ph * (3f - 2f * ph);
 		float ang = e * (float) (Math.PI * 2.0);
 		float in = Minimal.easeOut(age / 0.6f);
+		float c = (float) Math.cos(ang);
+		float ac = Math.abs(c);
+		float lift = (float) Math.sin(e * Math.PI) * 0.10f; // a carta "sobe" um pouco no meio da virada
+		float sh = 0.50f + 0.50f * ac;                       // escurece de lado, como luz sobre uma carta
+		int g8 = Math.round(255f * sh);
+		int tint = (g8 << 16) | (g8 << 8) | g8;
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy);
-		g.pose().rotate(ang);
-		WitchLogo.draw(g, -Math.round(s / 2f), -Math.round(s / 2f), Math.round(s), a * in);
+		g.pose().scale(Math.max(0.02f, ac) * (1f + lift), 1f + lift);
+		int half = Math.round(s / 2f);
+		if (c >= 0f) {
+			WitchLogo.draw(g, -half, -half, Math.round(s), a * in, tint);
+		} else {
+			back(g, s, a * in, sh);
+		}
 		g.pose().popMatrix();
 
 		// porcentagem em vermelho
@@ -56,5 +67,28 @@ public final class CardLoading {
 	private static String dots(long now) {
 		int n = (int) ((now / 400L) % 4L);
 		return ".".repeat(n) + " ".repeat(3 - n);
+	}
+
+	/** Verso da carta: vermelho escuro com moldura e losangos. */
+	private static void back(GuiGraphics g, float s, float a, float sh) {
+		int w = Math.round(s * 0.60f), h = Math.round(s * 0.80f);
+		int x = -w / 2, y = -h / 2;
+		int dark = RenderUtil.mix(0xFF000000, 0xFF3A0508, sh);
+		int mid = RenderUtil.mix(0xFF000000, 0xFFB01218, sh);
+		RenderUtil.roundRect(g, x, y, w, h, 4, RenderUtil.alpha(0xFF0A0204, a));
+		RenderUtil.roundRing(g, x, y, w, h, 4, RenderUtil.alpha(mid, a));
+		int m = Math.max(3, w / 9);
+		RenderUtil.roundRect(g, x + m, y + m, w - 2 * m, h - 2 * m, 2, RenderUtil.alpha(dark, a));
+		RenderUtil.roundRing(g, x + m, y + m, w - 2 * m, h - 2 * m, 2, RenderUtil.alpha(mid, 0.8f * a));
+		// losango central
+		int cxm = 0, cym = 0, d = Math.max(6, w / 3);
+		for (int i = -d; i <= d; i++) {
+			int k = d - Math.abs(i);
+			g.fill(cxm + i, cym - k, cxm + i + 1, cym + k + 1, RenderUtil.alpha(mid, 0.9f * a));
+		}
+		for (int i = -d + 2; i <= d - 2; i++) {
+			int k = d - 2 - Math.abs(i);
+			if (k >= 0) g.fill(cxm + i, cym - k, cxm + i + 1, cym + k + 1, RenderUtil.alpha(dark, a));
+		}
 	}
 }
