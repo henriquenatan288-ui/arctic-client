@@ -36,7 +36,7 @@ public final class Minimal {
 		boolean lt = light();
 		int gx = Math.round(w * (0.22f + 0.06f * (float) Math.sin(sec * 0.11)));
 		int gy = Math.round(h * (0.30f + 0.05f * (float) Math.cos(sec * 0.09)));
-		RenderUtil.glow(g, gx, gy, Math.round(h * 0.95f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF2A4C8C, lt ? 0.55f : 0.10f));
+		RenderUtil.glow(g, gx, gy, Math.round(h * 0.95f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF7A1216, lt ? 0.55f : 0.10f));
 		int hx = Math.round(w * (0.80f + 0.05f * (float) Math.cos(sec * 0.08)));
 		int hy = Math.round(h * (0.78f + 0.04f * (float) Math.sin(sec * 0.10)));
 		RenderUtil.glow(g, hx, hy, Math.round(h * 0.8f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF22283A, lt ? 0.45f : 0.16f));
@@ -106,7 +106,7 @@ public final class Minimal {
 	/** Constelacoes tenues no fundo: desenhadas em pixels de tela (linhas de 1 px, estrelas pequenas), sem serrilhado de escala. */
 	public static void constellations(GuiGraphics g, int w, int h, double sec, float alpha) {
 		boolean lt = light();
-		int col = lt ? 0xFF6E7488 : 0xFFD6E4FF;
+		int col = lt ? 0xFF6E7488 : 0xFFFFD6D8;
 		float gs = (float) Math.max(1.0, net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale());
 		float unit = Math.min(w, h) * 0.22f * gs;
 		g.pose().pushMatrix();

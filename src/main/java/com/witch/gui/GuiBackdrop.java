@@ -6,8 +6,8 @@ import net.minecraft.client.gui.GuiGraphics;
 public final class GuiBackdrop {
 	private GuiBackdrop() {}
 
-	public static final int RED = 0xFF8EC5FF;
-	public static final int RED_DEEP = 0xFF3F6FB5;
+	public static final int RED = 0xFFE0262B;
+	public static final int RED_DEEP = 0xFF7A1216;
 
 	private static void band(GuiGraphics g, int w, int h, float off, float bw, int a1, int a2) {
 		float cx = w / 2f, cy = h / 2f, len = w + h;

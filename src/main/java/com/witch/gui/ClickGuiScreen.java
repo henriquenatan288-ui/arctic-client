@@ -29,7 +29,6 @@ public class ClickGuiScreen extends Screen {
 	private static Category selected = Category.values()[0];
 	private static float scroll = 0f;
 
-	private static final int RED = GuiBackdrop.RED;
 	private static final int NAV_Y = 10, NAV_H = 26;
 	private static final int ROW_H = 26, GAP = 6, PAD_X = 14;
 	private static final float SMALL = 0.72f;
@@ -231,7 +230,7 @@ public class ClickGuiScreen extends Screen {
 		if (total > lh) {
 			int th = Math.max(14, Math.round(lh * (lh / (float) total)));
 			float f = scroll / Math.max(1, total - lh);
-			RenderUtil.roundRect(g, lx + lw + 6, ly + Math.round((lh - th) * f), 2, th, 1, RenderUtil.alpha(RED, 0.8f * a));
+			RenderUtil.roundRect(g, lx + lw + 6, ly + Math.round((lh - th) * f), 2, th, 1, RenderUtil.alpha(Theme.main(), 0.8f * a));
 		}
 
 		small(g, Minecraft.getInstance().getFps() + " FPS   RSHIFT fecha", 12, vh() - 10, RenderUtil.alpha(0xFF6F686B, a));
@@ -257,7 +256,7 @@ public class ClickGuiScreen extends Screen {
 		String nick = TitleSkin.nick();
 		int ux = 12, uy = NAV_Y, uw = userW(), uh = NAV_H;
 		RenderUtil.roundRect(g, ux, uy, uw, uh, 8, RenderUtil.alpha(0xFF050507, 0.30f * a));
-		RenderUtil.roundRing(g, ux, uy, uw, uh, 8, RenderUtil.alpha(0x50FFFFFF, a));
+		Theme.ring(g, ux, uy, uw, uh, 8, RenderUtil.alpha(0x50FFFFFF, a));
 		int hs = uh - 8;
 		try {
 			PlayerFaceRenderer.draw(g, TitleSkin.skin(), ux + 4, uy + 4, hs, RenderUtil.alpha(0xFFFFFFFF, a));
@@ -265,7 +264,7 @@ public class ClickGuiScreen extends Screen {
 			// sem cabeca
 		}
 		FontUtil.draw(g, ModuleRow.fit(nick, uw - hs - 14), ux + hs + 9, uy + 4, RenderUtil.alpha(0xFFF2EEEF, a));
-		small(g, "Card Client", ux + hs + 9, uy + uh - 7, RenderUtil.alpha(RED, a));
+		small(g, "Card Client", ux + hs + 9, uy + uh - 7, RenderUtil.alpha(Theme.main(), a));
 
 		// abas
 		Category[] cs = Category.values();
@@ -277,9 +276,9 @@ public class ClickGuiScreen extends Screen {
 			if (sel) {
 				// selecao fina: linha de 1px + brilho bem leve
 				for (int k = 0; k < 3; k++) {
-					g.fill(tx + 8, NAV_Y + NAV_H - 2 - k, tx + tw - 8, NAV_Y + NAV_H - 1 - k, RenderUtil.alpha(RED, 0.07f * (1f - k / 3f) * a));
+					g.fill(tx + 8, NAV_Y + NAV_H - 2 - k, tx + tw - 8, NAV_Y + NAV_H - 1 - k, RenderUtil.alpha(Theme.main(), 0.07f * (1f - k / 3f) * a));
 				}
-				g.fill(tx + 8, NAV_Y + NAV_H - 2, tx + tw - 8, NAV_Y + NAV_H - 1, RenderUtil.alpha(RED, a));
+				g.fill(tx + 8, NAV_Y + NAV_H - 2, tx + tw - 8, NAV_Y + NAV_H - 1, RenderUtil.alpha(Theme.main(), a));
 			}
 			int col = sel ? 0xFFFFFFFF : (hov ? 0xFFE0DADC : 0xFF9A9395);
 			if (compactTabs()) {
@@ -298,7 +297,7 @@ public class ClickGuiScreen extends Screen {
 		// busca
 		int sx = searchX(), sy = NAV_Y + 2, sw = searchW(), sh = NAV_H - 4;
 		RenderUtil.roundRect(g, sx, sy, sw, sh, 8, RenderUtil.alpha(0xFF050507, 0.30f * a));
-		RenderUtil.roundRing(g, sx, sy, sw, sh, 8, RenderUtil.alpha(searchFocused ? RenderUtil.alpha(RED, 0.9f) : 0x50FFFFFF, a));
+		Theme.ring(g, sx, sy, sw, sh, 8, RenderUtil.alpha(searchFocused ? RenderUtil.alpha(Theme.main(), 0.9f) : 0x50FFFFFF, a));
 		CategoryIcons.blit(g, CategoryIcons.SEARCH, sx + sw - 15, sy + (sh - 9) / 2, 9, RenderUtil.alpha(searchFocused ? 0xFFFFFFFF : 0xFFA39C9E, a));
 		String shown;
 		int scol;
@@ -322,17 +321,17 @@ public class ClickGuiScreen extends Screen {
 		float t = m.toggleAnim;
 		int h = ROW_H;
 		// vidro preto quase transparente com borda fina
-		int border = RenderUtil.mix(RenderUtil.mix(0x5CFFFFFF, 0x8CFFFFFF, m.hoverAnim), RenderUtil.alpha(RED, 0.95f), t * 0.75f);
-		RenderUtil.roundRect(g, rx, ry, rw, h, 7, RenderUtil.alpha(RenderUtil.mix(0xFF050507, 0xFF0C1830, t), (0.20f + 0.16f * t) * a));
-		RenderUtil.roundRing(g, rx, ry, rw, h, 7, RenderUtil.alpha(border, a));
+		int border = RenderUtil.mix(RenderUtil.mix(0x5CFFFFFF, 0x8CFFFFFF, m.hoverAnim), RenderUtil.alpha(Theme.main(), 0.95f), t * 0.75f);
+		RenderUtil.roundRect(g, rx, ry, rw, h, 7, RenderUtil.alpha(RenderUtil.mix(0xFF050507, 0xFF2A0A0C, t), (0.20f + 0.16f * t) * a));
+		Theme.ring(g, rx, ry, rw, h, 7, RenderUtil.alpha(border, a));
 		// cantos com luz vermelha (sempre sutil; mais forte ligado)
-		RenderUtil.glow(g, rx + 5, ry + 4, 18, RenderUtil.alpha(RED, (0.10f + 0.28f * t) * a));
-		RenderUtil.glow(g, rx + rw - 5, ry + h - 4, 18, RenderUtil.alpha(RED, (0.10f + 0.26f * t) * a));
+		RenderUtil.glow(g, rx + 5, ry + 4, 18, RenderUtil.alpha(Theme.main(), (0.10f + 0.28f * t) * a));
+		RenderUtil.glow(g, rx + rw - 5, ry + h - 4, 18, RenderUtil.alpha(Theme.main(), (0.10f + 0.26f * t) * a));
 		if (m.hoverAnim > 0.02f) {
 			RenderUtil.roundRect(g, rx + 1, ry + 1, Math.max(10, Math.round((rw - 2) * m.hoverAnim)), h - 2, 6, RenderUtil.alpha(0x0AFFFFFF, a));
 		}
 		// icone + divisoria
-		CategoryIcons.draw(g, m.category, rx + 9, ry + (h - 7) / 2, RenderUtil.alpha(RenderUtil.mix(0xFF9A9294, 0xFF9CCBFF, t), a));
+		CategoryIcons.draw(g, m.category, rx + 9, ry + (h - 7) / 2, RenderUtil.alpha(RenderUtil.mix(0xFF9A9294, 0xFFFF8A8C, t), a));
 		g.fill(rx + 26, ry + 6, rx + 27, ry + h - 6, RenderUtil.alpha(0xFFFFFFFF, 0.12f * a));
 		boolean plus = hasPlus(m);
 		int px = plusX(rx);
@@ -345,7 +344,7 @@ public class ClickGuiScreen extends Screen {
 			int kw = pillW(m), kx = pillX(rx, m), kh = 14, ky = ry + (h - kh) / 2;
 			boolean lis = m.keybind.listening;
 			RenderUtil.roundRect(g, kx, ky, kw, kh, 7, RenderUtil.alpha(0xFF030304, 0.28f * a));
-			RenderUtil.roundRing(g, kx, ky, kw, kh, 7, RenderUtil.alpha(lis ? RenderUtil.alpha(RED, 0.95f) : 0x70FFFFFF, a));
+			Theme.ring(g, kx, ky, kw, kh, 7, RenderUtil.alpha(lis ? RenderUtil.alpha(Theme.main(), 0.95f) : 0x70FFFFFF, a));
 			String kl = keyLabel(m);
 			int tw = Math.round(FontUtil.width(kl) * SMALL);
 			small(g, kl, kx + (kw - tw) / 2, ky + kh / 2f, RenderUtil.alpha(m.keybind.key() == 0 && !lis ? 0xFF9A9294 : 0xFFEDE8E9, a));

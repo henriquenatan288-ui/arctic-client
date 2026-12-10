@@ -43,9 +43,7 @@ public class MeteorGuiScreen extends Screen {
 		}
 	}
 	/** Vermelho escuro (destaques) e preto fosco (paineis), sem vidro nem desfoque. */
-	private static final int RED = 0xFF5B9BF0;
-	private static final int RED_DK = 0xFF23406E;
-	private static final int BODY = 0xFF0B0B0C, HEADER = 0xFF0C1424, SETTINGS = 0xFF070708;
+	private static final int BODY = 0xFF0B0B0C, HEADER = 0xFF140808, SETTINGS = 0xFF070708;
 
 	private static final class Win {
 		float x, y, scroll;
@@ -178,7 +176,7 @@ public class MeteorGuiScreen extends Screen {
 				this.renderBlurredBackground(g); // desfoque nativo do jogo atras das janelas
 			} catch (Throwable ignored) {
 			}
-			g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF0A0F1A, 0.22f * a));
+			g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF0A0505, 0.22f * a));
 		} else {
 			g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF000000, 0.62f * a));
 		}
@@ -209,7 +207,7 @@ public class MeteorGuiScreen extends Screen {
 				RenderUtil.roundRect(g, x, y, W, HEAD + bh, 5, RenderUtil.alpha(BODY, a));
 				RenderUtil.roundRect(g, x, y, W, HEAD, 5, RenderUtil.alpha(HEADER, a));
 				if (bh > 0) g.fill(x, y + HEAD / 2, x + W, y + HEAD, RenderUtil.alpha(HEADER, a));
-				g.fill(x + 6, y + HEAD - 1, x + W - 6, y + HEAD, RenderUtil.alpha(RED, a));
+				g.fill(x + 6, y + HEAD - 1, x + W - 6, y + HEAD, RenderUtil.alpha(Theme.main(), a));
 			}
 			FontUtil.draw(g, CATS[ci].label, glass ? x + 6 : x + 8, y + (HEAD - fh) / 2, RenderUtil.alpha(0xFFFFFFFF, a));
 			String tog = w.open ? "-" : "+";
@@ -230,7 +228,7 @@ public class MeteorGuiScreen extends Screen {
 			if (total > bh) {
 				int th = Math.max(12, Math.round(bh * (bh / (float) total)));
 				float f = w.scroll / Math.max(1, total - bh);
-				RenderUtil.roundRect(g, x + W - 3, y + HEAD + Math.round((bh - th) * f), 2, th, 1, RenderUtil.alpha(RED, 0.8f * a));
+				RenderUtil.roundRect(g, x + W - 3, y + HEAD + Math.round((bh - th) * f), 2, th, 1, RenderUtil.alpha(Theme.main(), 0.8f * a));
 			}
 		}
 
@@ -256,10 +254,10 @@ public class MeteorGuiScreen extends Screen {
 	/** Janela em vidro liquido, sem borda: base translucida, degrade, gloss, cabecalho mais claro e um reflexo que passa. */
 	private static void glassWindow(GuiGraphics g, int x, int y, int w, int h, float a) {
 		int r = 2;
-		RenderUtil.roundRect(g, x, y, w, h, r, RenderUtil.alpha(0xFF070B16, 0.66f * a)); // base: escurece o fundo borrado
+		RenderUtil.roundRect(g, x, y, w, h, r, RenderUtil.alpha(0xFF0A0506, Math.min(0.95f, 0.2f + com.witch.module.GuiSettingsModule.opacity() * 0.9f) * a)); // base: escurece o fundo borrado
 		for (int yy = y; yy < y + h; yy++) { // degrade vertical sem escapar dos cantos
 			float k = (yy - y) / (float) h;
-			int c = RenderUtil.alpha(RenderUtil.mix(0xFFBFD6FF, 0xFF6C7BFF, k), (0.13f - 0.07f * k) * a);
+			int c = RenderUtil.alpha(RenderUtil.mix(0xFFFFB4B6, 0xFFB01018, k), (0.13f - 0.07f * k) * a);
 			int dy = Math.min(yy - y, y + h - 1 - yy);
 			int inset = 0;
 			if (dy < r) {
@@ -288,11 +286,11 @@ public class MeteorGuiScreen extends Screen {
 		float t = m.toggleAnim;
 		if (t > 0.01f) {
 			if (com.witch.module.GuiSettingsModule.glass()) {
-				g.fill(x + 3, ry + 1, x + W - 3, ry + ROWH - 1, RenderUtil.alpha(0xFF5B9BF0, 0.30f * t * a));
-				RenderUtil.roundRect(g, x + 3, ry + 3, 2, ROWH - 6, 1, RenderUtil.alpha(0xFF8EC5FF, t * a));
+				g.fill(x + 3, ry + 1, x + W - 3, ry + ROWH - 1, RenderUtil.alpha(0xFFE0262B, 0.30f * t * a));
+				RenderUtil.roundRect(g, x + 3, ry + 3, 2, ROWH - 6, 1, RenderUtil.alpha(0xFFFF5A5E, t * a));
 			} else {
-				g.fill(x + 1, ry, x + W - 1, ry + ROWH, RenderUtil.alpha(RED_DK, 0.85f * t * a));
-				g.fill(x + 1, ry + 2, x + 3, ry + ROWH - 2, RenderUtil.alpha(RED, t * a));
+				g.fill(x + 1, ry, x + W - 1, ry + ROWH, RenderUtil.alpha(Theme.mainDark(), 0.85f * t * a));
+				g.fill(x + 1, ry + 2, x + 3, ry + ROWH - 2, RenderUtil.alpha(Theme.main(), t * a));
 			}
 		}
 		if (m.hoverAnim > 0.01f) g.fill(x + 1, ry, x + W - 1, ry + ROWH, RenderUtil.alpha(0xFFFFFFFF, 0.07f * m.hoverAnim * a));
@@ -315,7 +313,7 @@ public class MeteorGuiScreen extends Screen {
 			for (Setting s : m.settings()) {
 				int sh = SettingRenderer.height(s, W);
 				SettingRenderer.shortLabels = true;
-				SettingRenderer.accentColor = RED;
+				SettingRenderer.accentColor = Theme.main();
 				SettingRenderer.flat = true;
 				try {
 					SettingRenderer.draw(g, s, x, sy, W, sh, a, 0f);

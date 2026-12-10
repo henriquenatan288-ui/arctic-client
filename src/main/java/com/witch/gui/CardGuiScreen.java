@@ -166,8 +166,7 @@ public class CardGuiScreen extends Screen {
 		int dy = wy - wy();
 
 		// janela: preto translucido com contorno fino, tom unico (sem faixa nem linha na lateral)
-		RenderUtil.roundRect(g, wx, wy, ww, wh, R, RenderUtil.alpha(BODY, 0.46f * a));
-		RenderUtil.roundRing(g, wx, wy, ww, wh, R, RenderUtil.alpha(WHITE, 0.22f * a));
+		RenderUtil.roundRect(g, wx, wy, ww, wh, R, RenderUtil.alpha(BODY, com.witch.module.GuiSettingsModule.opacity() * a));
 
 		// marca
 		Minimal.spaced(g, "CARD", wx + 14, wy + 13, 0.8f, 2.5f, WHITE, 0.92f * a, false);
@@ -179,7 +178,7 @@ public class CardGuiScreen extends Screen {
 			boolean hov = RenderUtil.inside(mx, my, wx + 6, iy, SIDE_W - 12, CAT_H);
 			if (sel) {
 				RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.14f * a));
-				RenderUtil.roundRing(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.30f * a));
+				Theme.ring(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(Theme.main(), 0.75f * a));
 			}
 			else if (hov) RenderUtil.roundRect(g, wx + 6, iy, SIDE_W - 12, CAT_H, 7, RenderUtil.alpha(WHITE, 0.07f * a));
 			int col = sel ? WHITE : (hov ? Theme.TXT_HI : Theme.TXT_MID);
@@ -190,7 +189,7 @@ public class CardGuiScreen extends Screen {
 		// busca
 		int cx = cx(), cw = cw(), sy = searchY() + dy;
 		RenderUtil.roundRect(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(WHITE, 0.08f * a));
-		RenderUtil.roundRing(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(WHITE, (searchFocused ? 0.45f : 0.18f) * a));
+		Theme.ring(g, cx, sy, cw, SEARCH_H, 7, RenderUtil.alpha(Theme.main(), (searchFocused ? 0.9f : 0.40f) * a));
 		CategoryIcons.blit(g, CategoryIcons.SEARCH, cx + 7, sy + (SEARCH_H - 9) / 2, 9, RenderUtil.alpha(Theme.TXT_LOW, a));
 		String shown;
 		int scol;
@@ -237,7 +236,7 @@ public class CardGuiScreen extends Screen {
 				int tx = Mth.clamp(mx + 10, 6, this.width - tw - 6);
 				int ty = Mth.clamp(my + 12, 6, this.height - th - 6);
 				RenderUtil.roundRect(g, tx, ty, tw, th, 5, RenderUtil.alpha(0xFF0A0B0E, 0.96f * a));
-				RenderUtil.roundRing(g, tx, ty, tw, th, 5, RenderUtil.alpha(WHITE, 0.12f * a));
+				Theme.ring(g, tx, ty, tw, th, 5, RenderUtil.alpha(WHITE, 0.12f * a));
 				FontUtil.draw(g, ModuleRow.fit(d, tw - 10), tx + 6, ty + 4, RenderUtil.alpha(Theme.TXT_HI, a));
 			}
 		}
@@ -253,7 +252,7 @@ public class CardGuiScreen extends Screen {
 		float bar = Math.max(0.16f * t, 0.06f * m.hoverAnim);
 		if (bar > 0.005f) {
 			RenderUtil.roundRect(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, bar * a));
-			RenderUtil.roundRing(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(WHITE, Math.max(0.32f * t, 0.10f * m.hoverAnim) * a));
+			Theme.ring(g, x, ry, w, ROW_H, 6, RenderUtil.alpha(Theme.main(), Math.max(0.7f * t, 0.22f * m.hoverAnim) * a));
 		}
 		int col = RenderUtil.mix(Theme.TXT_MID, WHITE, Math.max(t, m.hoverAnim * 0.7f));
 		txt(g, fitS(m.name, w - 34), x + 9, ry, ROW_H, RenderUtil.alpha(col, a));
