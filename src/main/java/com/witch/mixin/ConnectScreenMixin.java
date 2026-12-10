@@ -21,11 +21,10 @@ public abstract class ConnectScreenMixin extends Screen {
 		super(null);
 	}
 
-	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
+	@Inject(method = "render", at = @At("TAIL"), require = 0)
 	private void witch$render(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		String sub = status == null ? "" : status.getString();
 		WitchLoading.draw(g, this.width, this.height, "Entrando no servidor", sub, -1f, "Esc para cancelar");
-		ci.cancel();
 	}
 }

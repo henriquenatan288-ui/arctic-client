@@ -5,6 +5,9 @@
   "client": [
     "CameraMixin",
     "PacketSendMixin",
+    "LoadingOverlayMixin",
+    "LevelLoadingScreenMixin",
+    "ConnectScreenMixin",
     "PostPassMixin",
     "KatanaSlashMixin",
     "BlockOutlineMixin",

@@ -23,7 +23,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 		super(null);
 	}
 
-	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
+	@Inject(method = "render", at = @At("TAIL"), require = 0)
 	private void witch$render(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
 		if (!com.witch.Edition.visuals()) return;
 		String title = switch (reason) {
@@ -34,12 +34,5 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 		float p = smoothedProgress;
 		String sub = p >= 0.99f ? "Pronto" : "Gerando e baixando terreno";
 		WitchLoading.draw(g, this.width, this.height, title, sub, p, null);
-		ci.cancel();
-	}
-
-	@Inject(method = "renderBackground", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bg(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
-		if (!com.witch.Edition.visuals()) return;
-		ci.cancel();
 	}
 }

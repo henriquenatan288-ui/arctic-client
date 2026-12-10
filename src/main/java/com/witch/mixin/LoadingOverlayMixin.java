@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.function.IntSupplier;
 
 /**
  * Tela inicial de carregamento do jogo (logo da Mojang): mantem a logo, troca o fundo vermelho pelo grafite do Witch,
@@ -27,29 +24,6 @@ public abstract class LoadingOverlayMixin {
 	private float currentProgress;
 
 	private long witch$t0 = 0L;
-
-	@Redirect(method = "render",
-			at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"), require = 0)
-	private int witch$bg(IntSupplier original) {
-		return com.witch.Edition.visuals() ? 0xFF0A0A0C : original.getAsInt();
-	}
-
-	/** Some a logo da Mojang (as duas metades): no lugar dela o Witch escreve o proprio nome. */
-	@Redirect(method = "render",
-			at = @At(value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"),
-			require = 0)
-	private void witch$noMojang(GuiGraphics g, com.mojang.blaze3d.pipeline.RenderPipeline pipe,
-			net.minecraft.resources.Identifier tex, int x, int y, float u, float v, int w, int h, int rw, int rh, int tw, int th, int color) {
-		if (com.witch.Edition.visuals()) return;
-		g.blit(pipe, tex, x, y, u, v, w, h, rw, rh, tw, th, color);
-	}
-
-	@Inject(method = "extractProgressBar", at = @At("HEAD"), cancellable = true, require = 0)
-	private void witch$bar(GuiGraphics g, int minX, int minY, int maxX, int maxY, float alpha, CallbackInfo ci) {
-		if (!com.witch.Edition.visuals()) return;
-		ci.cancel();
-	}
 
 	@Inject(method = "render", at = @At("TAIL"), require = 0)
 	private void witch$brand(GuiGraphics g, int mx, int my, float delta, CallbackInfo ci) {
