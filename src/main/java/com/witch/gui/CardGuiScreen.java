@@ -165,9 +165,8 @@ public class CardGuiScreen extends Screen {
 		int wx = wx(), wy = wy() + Math.round((1f - a) * 6f), ww = ww(), wh = wh();
 		int dy = wy - wy();
 
-		// janela: preto translucido, contorno fino e uma faixa mais escura na lateral
+		// janela: preto translucido com contorno fino, tom unico (sem faixa nem linha na lateral)
 		RenderUtil.roundRect(g, wx, wy, ww, wh, R, RenderUtil.alpha(BODY, 0.46f * a));
-		RenderUtil.roundRect(g, wx + 4, wy + 4, SIDE_W - 8, wh - 8, R - 2, RenderUtil.alpha(WHITE, 0.03f * a));
 		RenderUtil.roundRing(g, wx, wy, ww, wh, R, RenderUtil.alpha(WHITE, 0.22f * a));
 
 		// marca
@@ -187,7 +186,6 @@ public class CardGuiScreen extends Screen {
 			CategoryIcons.drawSized(g, CATS[i], wx + 13, iy + (CAT_H - 13) / 2, 13, RenderUtil.alpha(col, a));
 			txt(g, fitS(CATS[i].label, SIDE_W - 44), wx + 32, iy, CAT_H, RenderUtil.alpha(col, a));
 		}
-		g.fill(wx + SIDE_W, wy + 10, wx + SIDE_W + 1, wy + wh - 10, RenderUtil.alpha(WHITE, 0.16f * a));
 
 		// busca
 		int cx = cx(), cw = cw(), sy = searchY() + dy;

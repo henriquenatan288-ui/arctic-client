@@ -121,6 +121,7 @@ public final class ModuleManager {
 		MODULES.add(new AutoReconnectModule());
 		MODULES.add(new ChatTimestampsModule());
 		MODULES.add(new NoFallModule());
+		MODULES.add(new LagHandlerModule());
 		MODULES.add(new StepModule());
 		MODULES.add(new SpiderModule());
 		MODULES.add(new CrosshairModule());

@@ -33,6 +33,7 @@ public final class ModuleDescriptions {
 			case "No Ghost Blocks" -> "Evita blocos fantasma ao quebrar/colocar.";
 			case "No Hurt Cam" -> "Tira o tranco da camera ao tomar dano.";
 			case "Particles 3D" -> "Formas 3D girando em volta de voce, com rastro e brilho. Shape: forma; Path: caminho (anel, giro, espiral, coroa na cabeca); Trail: tamanho do rastro.";
+			case "Lag Handler" -> "Segura os pacotes de movimento que voce envia e solta de uma vez (modo segurar ou pulsos), para acoes que so funcionam com lag. Sem keep-alive retido, nao desconecta. Anticheats podem detectar o burst.";
 			case "Fire Head" -> "Cabeca em chamas (particulas de fogo). So quem usa o Card Client ve.";
 			case "No Legs" -> "Tira as pernas do seu personagem (as duas, so a esquerda ou so a direita). So voce ve.";
 			case "Mirror Floor" -> "Reflexo no chao parecendo espelho.";
