@@ -13,8 +13,8 @@ public class ParticlesModule extends Module implements EspSource {
 	private static final double A = 0.28;   // tamanho do simbolo infinito
 	private static final double D = 0.012;  // tamanho de cada pontinho
 
-	private final IntSetting shape = add(new IntSetting("Shape (1 infinito 2 cubo 3 diamante 4 aneis 5 tetraedro 6 estrela 7 esfera)", 1, 7, 2, ""));
-	private final IntSetting path = add(new IntSetting("Path (1 anel 2 giro 3 espiral 4 coroa)", 1, 4, 1, ""));
+	private final IntSetting shape = add(new IntSetting("Shape (1 infinito 2 cubo 3 diamante 4 aneis 5 tetraedro 6 estrela 7 esfera 8 espada 9 atomo)", 1, 9, 8, ""));
+	private final IntSetting path = add(new IntSetting("Path (1 anel 2 giro 3 espiral 4 coroa 5 onda 6 helice)", 1, 6, 1, ""));
 	private final IntSetting size = add(new IntSetting("Size", 1, 10, 4, ""));
 	private final IntSetting speed = add(new IntSetting("Speed", 1, 10, 4, ""));
 	private final IntSetting distance = add(new IntSetting("Distance", 1, 8, 3, ""));
@@ -22,7 +22,19 @@ public class ParticlesModule extends Module implements EspSource {
 	private final IntSetting trail = add(new IntSetting("Trail", 0, 8, 6, ""));
 	private final IntSetting glow = add(new IntSetting("Fill and glow (0/1)", 0, 1, 1, ""));
 	private final IntSetting rainbow = add(new IntSetting("Rainbow (0/1)", 0, 1, 0, ""));
-	private final ColorSetting color = add(new ColorSetting("Color", 0));
+	private final IntSetting grad = add(new IntSetting("Gradient to black (0/1)", 0, 1, 1, ""));
+	private final IntSetting react = add(new IntSetting("React to game (0/1)", 0, 1, 1, ""));
+	private final ColorSetting color = add(new ColorSetting("Color", 5));
+
+	/** Escurece a cor ate quase preto (f 0..1) mantendo o vermelho no inicio. */
+	private int shade(int argb, double f) {
+		if (grad.get() == 0) return argb;
+		f = Math.max(0, Math.min(1, f));
+		int r = (int) (((argb >> 16) & 255) * (1 - f) + 0x16 * f);
+		int g = (int) (((argb >> 8) & 255) * (1 - f) + 0x00 * f);
+		int b = (int) ((argb & 255) * (1 - f) + 0x06 * f);
+		return 0xFF000000 | (r << 16) | (g << 8) | b;
+	}
 
 	public int menuAmount() { return amount.get(); }
 	public int menuSpeed() { return speed.get(); }
@@ -65,6 +77,14 @@ public class ParticlesModule extends Module implements EspSource {
 				double r2 = 0.3 + distance.get() * 0.08;
 				return new double[] {c * r2, h * 0.5 + 0.35 + Math.sin(tt * 2.0 + i) * 0.05, s * r2};
 			}
+			case 5 -> { // onda: anel com ondulacao vertical rapida
+				return new double[] {c * radius, Math.sin(ang * 3.0 + tt * 2.0) * 0.35, s * radius};
+			}
+			case 6 -> { // helice dupla subindo e descendo pelo corpo
+				double yy = ((tt * 0.35 * speed.get() * 0.25 + i / (double) n) % 1.0) * h * 1.2 - h * 0.1;
+				double a2 = yy * 5.0 + (i % 2) * Math.PI;
+				return new double[] {Math.cos(a2) * radius, yy - h * 0.5, Math.sin(a2) * radius};
+			}
 			default -> {
 				return new double[] {c * radius, Math.sin(tt * 1.3 + i * 2.1) * 0.25, s * radius};
 			}
@@ -84,14 +104,25 @@ public class ParticlesModule extends Module implements EspSource {
 
 		double t = System.nanoTime() / 1.0e9;
 		double radius = 0.5 + distance.get() * 0.4;
+		double boost = 1.0; // reacao: sprint acelera, golpe/dano expandem
+		if (react.get() == 1) {
+			var v = me.getDeltaMovement();
+			double sp = Math.min(1.0, Math.hypot(v.x, v.z) / 0.28);
+			boost += sp * 0.6 + (me.isSprinting() ? 0.3 : 0);
+			if (me.swinging) radius *= 1.25;
+			if (me.hurtTime > 0) { radius *= 1.0 + 0.5 * (me.hurtTime / 10.0); boost += 1.0; }
+			t = t * boost;
+		}
 		int n = amount.get();
 		int tr = trail.get();
 		boolean fx = glow.get() == 1;
 
 		for (int i = 0; i < n; i++) {
-			int argb = rainbow.get() == 1
+			int base = rainbow.get() == 1
 					? ColorSetting.hsvToRgb((float) (((t * 0.12) + i / (double) n) % 1.0), 0.72f, 1f)
 					: color.get();
+			if (react.get() == 1 && me.hurtTime > 0) base = 0xFFFF2A2A;
+			int argb = base;
 			double[] p = pos(i, n, t, radius, h);
 			double px = cx + p[0], py = cy + p[1], pz = cz + p[2];
 
@@ -102,10 +133,11 @@ public class ParticlesModule extends Module implements EspSource {
 					double[] q = pos(i, n, t - k * 0.07, radius, h);
 					float a = 0.9f * (1f - (k - 1f) / tr);
 					float w = 1.0f + 2.4f * (1f - k / (tr + 1f));
-					esp.thinLine(cx + prev[0], cy + prev[1], cz + prev[2], cx + q[0], cy + q[1], cz + q[2], argb, a, w);
+					int tc = shade(argb, k / (tr + 1.0));
+					esp.thinLine(cx + prev[0], cy + prev[1], cz + prev[2], cx + q[0], cy + q[1], cz + q[2], tc, a, w);
 					// pontinhos de luz que diminuem: cauda de cometa
 					double ds = 0.04 * size.get() * 0.38 * (1.0 - k / (tr + 1.0));
-					esp.solid(cx + q[0] - ds, cy + q[1] - ds, cz + q[2] - ds, cx + q[0] + ds, cy + q[1] + ds, cz + q[2] + ds, argb, 0.55f * (1f - (k - 1f) / tr));
+					esp.solid(cx + q[0] - ds, cy + q[1] - ds, cz + q[2] - ds, cx + q[0] + ds, cy + q[1] + ds, cz + q[2] + ds, tc, 0.55f * (1f - (k - 1f) / tr));
 					prev = q;
 				}
 			}
@@ -194,6 +226,49 @@ public class ParticlesModule extends Module implements EspSource {
 		double ax = t * 0.9 + i * 1.7, ay = t * 1.3 + i * 0.9, az = t * 0.6 + i * 2.3;
 		float alpha = 0.95f;
 		int sh = shape.get();
+		if (sh == 8) { // espada de baralho: contorno de coracao invertido + haste, girando em Y
+			double sc2 = s * 1.3 / 16.0, ry = t * 1.6 + i;
+			int seg = 28;
+			for (int layer = -1; layer <= 1; layer += 2) {
+				double[] prev = null;
+				for (int k = 0; k <= seg; k++) {
+					double u = Math.PI * 2.0 * k / seg;
+					double hx = 16 * Math.pow(Math.sin(u), 3);
+					double hy = 13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u);
+					double[] pt = rot(hx * sc2, -hy * sc2 + s * 0.2, layer * s * 0.18, 0, ry, 0);
+					if (prev != null) esp.thinLine(cx + prev[0], cy + prev[1], cz + prev[2], cx + pt[0], cy + pt[1], cz + pt[2],
+							shade(argb, 0.5 - pt[1] / (s * 2.4)), alpha, 1.4f);
+					prev = pt;
+				}
+				double[] a1 = rot(0, -s * 0.2, layer * s * 0.18, 0, ry, 0), a2 = rot(-s * 0.35, -s * 0.95, layer * s * 0.18, 0, ry, 0), a3 = rot(s * 0.35, -s * 0.95, layer * s * 0.18, 0, ry, 0);
+				int dk = shade(argb, 0.7);
+				esp.thinLine(cx + a1[0], cy + a1[1], cz + a1[2], cx + a2[0], cy + a2[1], cz + a2[2], dk, alpha, 1.4f);
+				esp.thinLine(cx + a1[0], cy + a1[1], cz + a1[2], cx + a3[0], cy + a3[1], cz + a3[2], dk, alpha, 1.4f);
+				esp.thinLine(cx + a2[0], cy + a2[1], cz + a2[2], cx + a3[0], cy + a3[1], cz + a3[2], dk, alpha, 1.4f);
+			}
+			return;
+		}
+		if (sh == 9) { // atomo: 3 orbitas inclinadas + eletron correndo em cada
+			int seg = 24;
+			double rad = s * 1.4;
+			for (int ring = 0; ring < 3; ring++) {
+				double tilt = ring * Math.PI / 3.0;
+				double[] prev = null;
+				for (int k = 0; k <= seg; k++) {
+					double a = Math.PI * 2.0 * k / seg;
+					double[] pt = rot(Math.cos(a) * rad, Math.sin(a) * rad * 0.45, 0, 0, tilt, t * 0.5);
+					if (prev != null) esp.thinLine(cx + prev[0], cy + prev[1], cz + prev[2], cx + pt[0], cy + pt[1], cz + pt[2], shade(argb, ring / 3.0 * 0.7), 0.8f, 1.2f);
+					prev = pt;
+				}
+				double ea = t * 2.2 + ring * 2.1;
+				double[] e1 = rot(Math.cos(ea) * rad, Math.sin(ea) * rad * 0.45, 0, 0, tilt, t * 0.5);
+				double d = s * 0.14;
+				esp.solid(cx + e1[0] - d, cy + e1[1] - d, cz + e1[2] - d, cx + e1[0] + d, cy + e1[1] + d, cz + e1[2] + d, 0xFFFFFFFF, 0.9f);
+			}
+			double n2 = s * 0.28;
+			esp.solid(cx - n2, cy - n2, cz - n2, cx + n2, cy + n2, cz + n2, argb, 0.85f);
+			return;
+		}
 		if (sh == 4 || sh == 7) {
 			int seg = 24;
 			int rings = sh == 4 ? 2 : 3;
@@ -232,7 +307,7 @@ public class ParticlesModule extends Module implements EspSource {
 		}
 		for (int[] ed : e) {
 			double[] a = rv[ed[0]], b = rv[ed[1]];
-			esp.thinLine(cx + a[0], cy + a[1], cz + a[2], cx + b[0], cy + b[1], cz + b[2], argb, alpha, 1.4f);
+			esp.thinLine(cx + a[0], cy + a[1], cz + a[2], cx + b[0], cy + b[1], cz + b[2], shade(argb, 0.5 - (a[1] + b[1]) / (4.0 * sc)), alpha, 1.4f);
 		}
 	}
 
