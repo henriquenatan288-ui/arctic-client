@@ -6,6 +6,7 @@
     "CameraMixin",
     "PacketSendMixin",
     "SkyColorMixin",
+    "SkyShaderMixin",
     "LoadingOverlayMixin",
     "LevelLoadingScreenMixin",
     "ConnectScreenMixin",

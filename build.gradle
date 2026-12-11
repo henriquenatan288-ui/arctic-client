@@ -76,6 +76,4 @@ java {
 sourceSets.main.java.exclude(
 		'com/witch/mixin/TridentSpecialRendererMixin.java',
 		'com/witch/mixin/ItemFeatureRendererMixin.java',
-		'com/witch/mixin/SkyRendererMixin.java',
-		'com/witch/render/PlasmaSky.java',
 		'com/witch/render/FireItems.java')
