@@ -58,6 +58,7 @@ public class SelectScreen extends Screen {
 		g.fill(0, 0, this.width, this.height, RenderUtil.alpha(0xFF000000, 0.25f * a));
 
 		int t = tile();
+		int cw = Math.round(t * 0.45f), ch = cw;
 		int main = Theme.main();
 		int rise = Math.round((1f - a) * 8f);
 		for (int i = 0; i < 4; i++) {
@@ -67,7 +68,7 @@ public class SelectScreen extends Screen {
 			float h = hover[i];
 			// bloco com o canto interno recortado (o cartao central encaixa ali): uniao de duas faixas arredondadas
 			int fill = RenderUtil.alpha(RenderUtil.mix(0xFF0E0A0A, 0xFF1C1012, h), 0.94f * a);
-			int n = 46;
+			int n = cw / 2 + 6 + GAP / 2;
 			boolean top = i < 2, left = i % 2 == 0;
 			RenderUtil.roundRect(g, x, top ? y : y + n, t, t - n, R, fill);
 			RenderUtil.roundRect(g, left ? x : x + n, y, t - n, t, R, fill);
@@ -80,18 +81,18 @@ public class SelectScreen extends Screen {
 		}
 
 		// cartao central (recorte escuro em volta para "encaixar" nos blocos)
-		int cw = 70, ch = 70;
 		int ccx = this.width / 2, ccy = this.height / 2 + rise;
 		RenderUtil.roundRect(g, ccx - cw / 2, ccy - ch / 2, cw, ch, 12, RenderUtil.alpha(0xFF181212, 0.97f * a));
+		int fs = Math.max(16, cw / 2);
 		try {
-			PlayerFaceRenderer.draw(g, TitleSkin.skin(), ccx - 16, ccy - 26, 32, RenderUtil.alpha(0xFFFFFFFF, a));
+			PlayerFaceRenderer.draw(g, TitleSkin.skin(), ccx - fs / 2, ccy - ch / 2 + 5, fs, RenderUtil.alpha(0xFFFFFFFF, a));
 		} catch (Throwable ignored) {
 			// sem cabeca
 		}
-		String nick = ModuleRow.fit(TitleSkin.nick(), cw - 8);
-		FontUtil.draw(g, nick, ccx - FontUtil.width(nick) / 2, ccy + 12, RenderUtil.alpha(0xFFF2EEEF, a));
+		String nick = ModuleRow.fit(TitleSkin.nick(), Math.round((cw - 6) / Hud.S));
+		Hud.text(g, nick, ccx - Hud.tw(nick) / 2, ccy + ch / 2 - 2 * Hud.th() - 4, RenderUtil.alpha(0xFFF2EEEF, a));
 		String sub = "Card Client";
-		FontUtil.draw(g, sub, ccx - FontUtil.width(sub) / 2, ccy + 24, RenderUtil.alpha(main, a));
+		if (Hud.tw(sub) <= cw - 4) Hud.text(g, sub, ccx - Hud.tw(sub) / 2, ccy + ch / 2 - Hud.th() - 2, RenderUtil.alpha(main, a));
 	}
 
 	@Override
