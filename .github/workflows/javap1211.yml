@@ -90,6 +90,15 @@ jobs:
           javap -p -c -constants -cp "$M" com.mojang.blaze3d.systems.RenderSystem > out/RenderSystem_c.txt 2>&1
           mkdir -p out/post_json && unzip -q -o "$M" 'assets/minecraft/post_effect/*' 'assets/minecraft/shaders/include/*' -d out/post_json 2>/dev/null
           ls out/post_json/assets/minecraft/post_effect 2>/dev/null | head -30
+      - name: Dump extra3 (entity, server listener)
+        shell: bash
+        run: |
+          set +e +o pipefail
+          M=$(cat out/jar.txt)
+          for c in net.minecraft.world.entity.Entity net.minecraft.world.entity.LivingEntity net.minecraft.server.network.ServerGamePacketListenerImpl net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket net.minecraft.network.protocol.common.ServerboundKeepAlivePacket net.minecraft.network.Connection net.minecraft.world.entity.player.Player net.minecraft.client.player.LocalPlayer net.minecraft.client.multiplayer.MultiPlayerGameMode net.minecraft.client.player.KeyboardInput net.minecraft.client.player.ClientInput; do
+            javap -p -cp "$M" "$c" >> out/entity_sigs.txt 2>&1
+          done
+          wc -l out/entity_sigs.txt
       - name: Publish
         run: |
           cd out
