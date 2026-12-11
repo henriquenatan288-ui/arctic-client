@@ -239,16 +239,19 @@ public final class EspRenderer {
 			return (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
 		}
 
+		/** Caixa padrao de todos os ESP: cantos arredondados, preenchimento que esmaece para cima e halo suave que pulsa. */
 		public void box(double x0, double y0, double z0, double x1, double y1, double z1, int argb, float fillA) {
-			VertexConsumer vb = filled();
-			float h = Math.max(0.011f, 0.7f * K * dist((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5));
-			float[] line = rgba(argb, 0.9f);
-			fillA *= 0.55f;
-			if (fillA > 0f) {
-				fillBox(vb, m, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1,
-						rgba(argb, fillA));
+			double sx = x1 - x0, sz = z1 - z0;
+			float d = dist((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5);
+			if (sx < 0.06 || sz < 0.06 || y1 - y0 < 0.06 || d > 140f) { // muito fino ou muito longe: caixa simples e barata
+				VertexConsumer vb = filled();
+				float h = Math.max(0.011f, 0.7f * K * d);
+				if (fillA > 0f) fillBox(vb, m, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, rgba(argb, fillA * 0.55f));
+				outline(vb, m, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, rgba(argb, 0.9f), h);
+				return;
 			}
-			outline(vb, m, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, line, h);
+			double r = Math.max(0.03, Math.min(0.2, Math.min(sx, sz) * 0.22));
+			roundBoxLod(x0, y0, z0, x1, y1, z1, r, argb, fillA, d < 20f ? 4 : 2, d < 48f);
 		}
 
 		// ---------- caixas de cantos arredondados ----------
@@ -282,18 +285,31 @@ public final class EspRenderer {
 
 		/** Caixa vertical de cantos arredondados: contorno em cima e embaixo, 4 arestas nos cantos, lado opcional. */
 		public void roundBox(double x0, double y0, double z0, double x1, double y1, double z1, double r, int argb, float fillA) {
-			int seg = 6;
+			float d = dist((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5);
+			roundBoxLod(x0, y0, z0, x1, y1, z1, r, argb, fillA, 6, d < 96f);
+		}
+
+		/** seg = segmentos por canto; halo = brilho suave em volta (pulsa devagar), so de perto. */
+		private void roundBoxLod(double x0, double y0, double z0, double x1, double y1, double z1, double r, int argb, float fillA, int seg, boolean halo) {
 			double[][] p = roundLoop(x0, z0, x1, z1, r, seg);
 			float fa = fillA * 0.55f;
+			float pulse = 0.5f + 0.5f * (float) Math.sin(System.nanoTime() / 1.0e9 * 1.5);
 			for (int i = 0; i < p.length; i++) {
 				double[] a = p[i], b = p[(i + 1) % p.length];
 				ribbon(a[0], y1, a[1], b[0], y1, b[1], argb, 0.9f, 0.7f * K, 0.011f, true);
 				ribbon(a[0], y0, a[1], b[0], y0, b[1], argb, 0.9f, 0.7f * K, 0.011f, true);
-				if (fa > 0f) gradQuad(a[0], y0, a[1], b[0], y0, b[1], b[0], y1, b[1], a[0], y1, a[1], argb, fa, fa, fa, fa);
+				if (halo) {
+					float ha = 0.10f + 0.14f * pulse;
+					ribbon(a[0], y1, a[1], b[0], y1, b[1], argb, ha, 2.4f * K, 0.03f, true);
+					ribbon(a[0], y0, a[1], b[0], y0, b[1], argb, ha, 2.4f * K, 0.03f, true);
+				}
+				// preenchimento: forte embaixo, esmaece ate quase nada no topo
+				if (fa > 0f) gradQuad(a[0], y0, a[1], b[0], y0, b[1], b[0], y1, b[1], a[0], y1, a[1], argb, fa, fa, fa * 0.2f, fa * 0.2f);
 			}
 			for (int c = 0; c < 4; c++) { // aresta no meio de cada canto arredondado
 				double[] m2 = p[c * (seg + 1) + seg / 2];
 				ribbon(m2[0], y0, m2[1], m2[0], y1, m2[1], argb, 0.9f, 0.7f * K, 0.011f, true);
+				if (halo) ribbon(m2[0], y0, m2[1], m2[0], y1, m2[1], argb, 0.10f + 0.14f * pulse, 2.4f * K, 0.03f, true);
 			}
 		}
 

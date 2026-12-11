@@ -56,7 +56,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 	private final IntSetting remember = add(new IntSetting("Lembrar chunks vistas na sessao (0/1)", 0, 1, 1, ""));
 	private final IntSetting vrange = add(new IntSetting("Vertical +/- blocos (400 = coluna toda)", 16, 400, 400, ""));
 	private final IntSetting maxAlerts = add(new IntSetting("Max alerts", 1, 10, 3, ""));
-	private final ColorSetting color = add(new ColorSetting("Color", 4));
+	private final ColorSetting color = add(new ColorSetting("Color", 5));
 	private final IntSetting autoWp = add(new IntSetting("Auto waypoint (0/1)", 0, 1, 0, ""));
 	private final IntSetting raidObs = add(new IntSetting("Obsidiana p/ 'possivelmente raidada' (raidada = 3x)", 20, 2000, 150, ""));
 	private final IntSetting showList = add(new IntSetting("Lista de bases na tela (0/1)", 0, 1, 1, ""));
