@@ -49,7 +49,7 @@ public final class CardLoading {
 		g.pose().scale(Math.max(0.02f, ac) * (1f + lift), 1f + lift);
 		int half = Math.round(s / 2f);
 		if (c >= 0f) {
-			WitchLogo.draw(g, -half, -half, Math.round(s), a * in, tint);
+			front(g, Math.round(s * 1.3f), a * in, tint);
 		} else {
 			back(g, s, a * in, sh);
 		}
@@ -62,6 +62,21 @@ public final class CardLoading {
 		if (sub != null && !sub.isEmpty()) {
 			Minimal.spaced(g, sub, cx, ty + 22, 0.65f, 1f, Minimal.dim(), a * in * 0.9f, true);
 		}
+	}
+
+	private static final net.minecraft.resources.Identifier FRONT_256 = net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", "textures/gui/card_front_256.png");
+	private static final net.minecraft.resources.Identifier FRONT_512 = net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", "textures/gui/card_front_512.png");
+
+	/** Frente da carta: a arte vermelha das duas cartas com o espadas, centrada em (0,0). */
+	private static void front(GuiGraphics g, int size, float alpha, int rgb) {
+		int al = Mth.clamp((int) (alpha * 255f), 0, 255);
+		if (al <= 0) return;
+		double scale = 1.0;
+		try { scale = net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale(); } catch (Throwable ignored) { }
+		boolean big = size * scale > 300;
+		int t = big ? 512 : 256;
+		g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, big ? FRONT_512 : FRONT_256,
+				-size / 2, -size / 2, 0f, 0f, size, size, t, t, t, t, (al << 24) | (rgb & 0xFFFFFF));
 	}
 
 	private static String dots(long now) {

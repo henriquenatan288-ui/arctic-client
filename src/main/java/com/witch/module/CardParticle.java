@@ -62,6 +62,6 @@ public class CardParticle extends SingleQuadParticle {
 
 	@Override
 	protected Layer getLayer() {
-		return Layer.ITEMS;
+		return Layer.TRANSLUCENT; // o sprite vem do atlas de particulas (ITEMS usaria o atlas de itens e sortearia a textura errada)
 	}
 }
