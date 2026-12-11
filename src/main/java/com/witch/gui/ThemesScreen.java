@@ -26,13 +26,31 @@ public class ThemesScreen extends Screen {
 	}
 
 	@Override
+	protected void init() {
+		if (side() > 0) {
+			int mh = Math.min(ph(), 230);
+			try {
+				var w = new net.minecraft.client.gui.components.PlayerSkinWidget(120, mh,
+						Minecraft.getInstance().getEntityModels(), TitleSkin::skin);
+				w.setX(px() + pw() + 10);
+				w.setY(py() + (ph() - mh) / 2);
+				this.addRenderableWidget(w);
+			} catch (Throwable ignored) {
+				// sem boneco
+			}
+		}
+	}
+
+	@Override
 	public boolean isPauseScreen() {
 		return false;
 	}
 
-	private int pw() { return Math.min(this.width - 16, 400); }
+	/** Largura reservada ao boneco ao lado do painel (0 se a tela for estreita). */
+	private int side() { return this.width >= 560 ? 120 + 10 : 0; }
+	private int pw() { return Math.min(this.width - 16 - side(), 400); }
 	private int ph() { return Math.min(this.height - 16, 310); }
-	private int px() { return (this.width - pw()) / 2; }
+	private int px() { return (this.width - pw() - side()) / 2; }
 	private int py() { return (this.height - ph()) / 2; }
 	private int cols() { return pw() >= 330 ? 4 : 3; }
 	private int cw() { return (pw() - 28 - GAP * (cols() - 1)) / cols(); }
@@ -92,6 +110,9 @@ public class ThemesScreen extends Screen {
 			if (over) { tip = NAMES[i]; tipX = bx + cw() / 2; tipY = by + ch() / 2; }
 		}
 		g.disableScissor();
+		for (var r : this.children()) {
+			if (r instanceof net.minecraft.client.gui.components.PlayerSkinWidget w) w.render(g, mx, my, delta);
+		}
 		if (tip != null) {
 			int tw = FontUtil.width(tip) + 12;
 			RenderUtil.roundRect(g, tipX - tw / 2, tipY - 8, tw, 16, 6, RenderUtil.alpha(0xFF050303, 0.95f * a));
