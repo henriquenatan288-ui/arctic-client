@@ -99,6 +99,16 @@ jobs:
             javap -p -cp "$M" "$c" >> out/entity_sigs.txt 2>&1
           done
           wc -l out/entity_sigs.txt
+      - name: Dump extra4 (sky)
+        shell: bash
+        run: |
+          set +e +o pipefail
+          M=$(cat out/jar.txt)
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.SkyRenderer > out/SkyRenderer_c.txt 2>&1
+          javap -p -c -constants -cp "$M" net.minecraft.client.renderer.DynamicUniforms > out/DynamicUniforms_c.txt 2>&1
+          javap -p -cp "$M" net.minecraft.client.renderer.DynamicUniforms 'net.minecraft.client.renderer.DynamicUniforms$Transform' com.mojang.blaze3d.systems.RenderPass com.mojang.blaze3d.systems.CommandEncoder > out/rp_sigs.txt 2>&1
+          unzip -q -o "$M" 'assets/minecraft/shaders/core/sky.*' 'assets/minecraft/shaders/include/*' -d out/sky_shaders 2>/dev/null
+          wc -l out/SkyRenderer_c.txt
       - name: Publish
         run: |
           cd out
