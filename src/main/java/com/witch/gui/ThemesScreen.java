@@ -111,7 +111,7 @@ public class ThemesScreen extends Screen {
 		}
 		g.disableScissor();
 		for (var r : this.children()) {
-			if (r instanceof net.minecraft.client.gui.components.PlayerSkinWidget w) w.render(g, mx, my, delta);
+			if (r instanceof net.minecraft.client.gui.components.PlayerSkinWidget sk) sk.render(g, mx, my, delta);
 		}
 		if (tip != null) {
 			int tw = FontUtil.width(tip) + 12;
