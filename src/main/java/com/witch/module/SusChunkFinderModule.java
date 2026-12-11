@@ -36,8 +36,9 @@ import java.util.Set;
  */
 public class SusChunkFinderModule extends Module implements EspSource {
 	/** Orcamento de tempo por tick para escanear chunks (varias por tick, em vez de 1 a cada 3 ticks). */
-	private static final long SCAN_BUDGET_NS = 4_000_000L;
-	private static final int MAX_SCANS_PER_TICK = 16;
+	private static final long[] SCAN_BUDGET_NS = {3_000_000L, 6_000_000L, 12_000_000L};
+	private static final int[] MAX_SCANS_PER_TICK = {8, 16, 40};
+	private static final int MEMORY_CAP = 4000;
 	private final java.util.Map<Long, Long> lastScan = new java.util.HashMap<>();
 	private static final long ALERT_DISPLAY_MS = 2800L;
 	private static final int RAID_COLOR = 0xFFFF7A2E;
@@ -50,6 +51,9 @@ public class SusChunkFinderModule extends Module implements EspSource {
 
 	private final IntSetting radius = add(new IntSetting("Chunk radius (so ate onde o servidor manda chunks)", 1, 64, 16, ""));
 	private final IntSetting threshold = add(new IntSetting("Min score", 5, 200, 30, ""));
+	private final IntSetting weak = add(new IntSetting("Sinal fraco a partir de (0=desligado)", 0, 100, 12, ""));
+	private final IntSetting power = add(new IntSetting("Intensidade da varredura (1 leve, 3 pesada)", 1, 3, 3, ""));
+	private final IntSetting remember = add(new IntSetting("Lembrar chunks vistas na sessao (0/1)", 0, 1, 1, ""));
 	private final IntSetting vrange = add(new IntSetting("Vertical +/- blocos (400 = coluna toda)", 16, 400, 400, ""));
 	private final IntSetting maxAlerts = add(new IntSetting("Max alerts", 1, 10, 3, ""));
 	private final ColorSetting color = add(new ColorSetting("Color", 4));
@@ -73,6 +77,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 	private final Set<Long> raidAlerted = new HashSet<>();
 	private int groupCooldown = 0;
 	private boolean lastInteresting;
+	private net.minecraft.client.multiplayer.ClientLevel lastLevel;
 
 	/** Uma base: chunks coladas somadas. */
 	public static final class Group {
@@ -127,6 +132,18 @@ public class SusChunkFinderModule extends Module implements EspSource {
 		if (n.startsWith("waxed_") || n.equals("tnt") || n.equals("respawn_anchor") || n.equals("lodestone")
 				|| n.equals("conduit") || n.equals("crafter") || n.equals("jukebox")) {
 			return 3;
+		}
+		// sinais que quase nao nascem sozinhos: bases pequenas e escondidas
+		if (n.endsWith("_bed") || n.equals("end_rod") || n.equals("lightning_rod") || n.equals("target")
+				|| n.equals("slime_block") || n.equals("honey_block") || n.equals("beehive") || n.equals("bee_nest")
+				|| n.equals("cake") || n.equals("flower_pot") || n.equals("lectern") && false) {
+			return 3;
+		}
+		if (n.endsWith("_banner") || n.endsWith("_hanging_sign") || n.endsWith("_wall_hanging_sign")
+				|| n.equals("sea_lantern") || n.equals("dried_kelp_block") || n.equals("scaffolding")
+				|| n.equals("copper_block") || n.equals("waxed_copper_block") || n.equals("amethyst_block")
+				|| n.endsWith("_candle") || n.equals("candle") || n.equals("soul_lantern") || n.equals("lantern")) {
+			return 2;
 		}
 		if (n.equals("iron_block") || n.equals("gold_block") || n.equals("diamond_block") || n.equals("emerald_block")
 				|| n.equals("netherite_block") || n.equals("redstone_block") || n.equals("lapis_block")) {
@@ -203,6 +220,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 			int x0 = v[0] * 16;
 			int z0 = v[1] * 16;
 			int argb = v[5] == 2 ? RAIDED_COLOR : v[5] == 1 ? RAID_COLOR : normal;
+			if (v[4] < threshold.get()) argb = (argb & 0x00FFFFFF) | 0x66000000; // sinal fraco: caixa apagada, sem alerta
 			esp.roundBox(x0, v[2], z0, x0 + 16, v[3] + 1, z0 + 16, 3.0, argb, 0f);
 		}
 	}
@@ -287,7 +305,12 @@ public class SusChunkFinderModule extends Module implements EspSource {
 		if (player == null || level == null) {
 			found.clear();
 			view = List.of();
+			lastLevel = null;
 			return;
+		}
+		if (level != lastLevel) { // outro mundo ou dimensao: a memoria nao vale mais
+			lastLevel = level;
+			reloadExposed();
 		}
 
 		int r = radius.get();
@@ -299,7 +322,8 @@ public class SusChunkFinderModule extends Module implements EspSource {
 
 		long t0 = System.nanoTime();
 		int scanned = 0;
-		for (int steps = 0; steps < offsets.length && steps < 600; steps++) {
+		int pw = Math.max(0, Math.min(2, power.get() - 1));
+		for (int steps = 0; steps < offsets.length && steps < 600 * (pw + 1); steps++) {
 			int[] off = offsets[cursor];
 			cursor = (cursor + 1) % offsets.length;
 			int cx = pcx + off[0];
@@ -313,12 +337,22 @@ public class SusChunkFinderModule extends Module implements EspSource {
 				scanChunk(level, cx, cz, pp.getY(), player);
 				lastScan.put(ck, gt + (lastInteresting ? RESCAN_ACTIVE : RESCAN_QUIET));
 			scanned++;
-			if (scanned >= MAX_SCANS_PER_TICK || System.nanoTime() - t0 > SCAN_BUDGET_NS) break;
+			if (scanned >= MAX_SCANS_PER_TICK[pw] || System.nanoTime() - t0 > SCAN_BUDGET_NS[pw]) break;
 		}
 
 		if (lastScan.size() > 40000) lastScan.clear();
-		found.values().removeIf(v -> Math.abs(v[0] - pcx) > r + 1 || Math.abs(v[1] - pcz) > r + 1);
-		extras.keySet().removeIf(k -> Math.abs((int) (k >> 32) - pcx) > r + 2 || Math.abs((int) (long) k - pcz) > r + 2);
+		if (remember.get() == 1) {
+			// memoria da sessao: o que ja foi achado continua marcado depois que a chunk sai da distancia de render (limite de 4000)
+			if (found.size() > MEMORY_CAP) {
+				List<int[]> far = new ArrayList<>(found.values());
+				far.sort((a, b) -> Integer.compare(Math.abs(b[0] - pcx) + Math.abs(b[1] - pcz), Math.abs(a[0] - pcx) + Math.abs(a[1] - pcz)));
+				for (int i = 0; i < far.size() - MEMORY_CAP; i++) found.remove(key(far.get(i)[0], far.get(i)[1]));
+			}
+		} else {
+			found.values().removeIf(v -> Math.abs(v[0] - pcx) > r + 1 || Math.abs(v[1] - pcz) > r + 1);
+			extras.keySet().removeIf(k -> Math.abs((int) (k >> 32) - pcx) > r + 2 || Math.abs((int) (long) k - pcz) > r + 2);
+		}
+		if (extras.size() > MEMORY_CAP) extras.keySet().removeIf(k -> Math.abs((int) (k >> 32) - pcx) > r + 8 || Math.abs((int) (long) k - pcz) > r + 8);
 		if (--groupCooldown <= 0) {
 			groupCooldown = 10;
 			buildGroups(level, pcx, pcz);
@@ -459,11 +493,13 @@ public class SusChunkFinderModule extends Module implements EspSource {
 		// aldeia: bau, barril, forno, bigorna etc. dela nao contam como base (so os sinais fortes de jogador)
 		if (acc[6] >= 3) score -= acc[7];
 
-		if (score >= threshold.get()) {
+		boolean strong = score >= threshold.get();
+		boolean faint = !strong && weak.get() > 0 && score >= weak.get();
+		if (strong || faint) {
 			boolean isNew = !found.containsKey(key);
 			int[] old = found.get(key);
 			found.put(key, new int[]{cx, cz, lo, hi, score, old == null ? 0 : old[5]});
-			if (isNew) {
+			if (isNew && strong) {
 				tryAlert(key, player);
 				if (autoWp.get() == 1) Waypoints.addAuto("Chunk", cx * 16 + 8, (lo + hi) / 2, cz * 16 + 8);
 			}
