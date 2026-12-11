@@ -65,9 +65,13 @@ public class SelectScreen extends Screen {
 			boolean over = RenderUtil.inside(mx, my, x, y, t, t);
 			hover[i] = Mth.lerp(Math.min(1f, speed * 0.3f), hover[i], over ? 1f : 0f);
 			float h = hover[i];
-			RenderUtil.roundRect(g, x, y, t, t, R, RenderUtil.alpha(RenderUtil.mix(0xFF0E0A0A, 0xFF1A0E10, h), (0.55f + 0.35f * h) * a));
-			Theme.ring(g, x, y, t, t, R, RenderUtil.alpha(RenderUtil.mix(0x30FFFFFF, main, h), (0.5f + 0.5f * h) * a));
-			int cx = x + t / 2, cy = y + t / 2 - 8;
+			// bloco com o canto interno recortado (o cartao central encaixa ali): uniao de duas faixas arredondadas
+			int fill = RenderUtil.alpha(RenderUtil.mix(0xFF0E0A0A, 0xFF1C1012, h), 0.94f * a);
+			int n = 46;
+			boolean top = i < 2, left = i % 2 == 0;
+			RenderUtil.roundRect(g, x, top ? y : y + n, t, t - n, R, fill);
+			RenderUtil.roundRect(g, left ? x : x + n, y, t - n, t, R, fill);
+			int cx = x + t / 2 + (left ? -6 : 6), cy = y + t / 2 + (top ? -14 : -2);
 			RenderUtil.glow(g, cx, cy, 34, RenderUtil.alpha(main, (0.16f + 0.30f * h) * a));
 			int is = 18;
 			CategoryIcons.drawSized(g, CATS[i], cx - is / 2, cy - is / 2, is, RenderUtil.alpha(0xFFFFFFFF, a));
@@ -78,9 +82,7 @@ public class SelectScreen extends Screen {
 		// cartao central (recorte escuro em volta para "encaixar" nos blocos)
 		int cw = 70, ch = 70;
 		int ccx = this.width / 2, ccy = this.height / 2 + rise;
-		RenderUtil.roundRect(g, ccx - cw / 2 - 5, ccy - ch / 2 - 5, cw + 10, ch + 10, 16, RenderUtil.alpha(0xFF050303, 0.85f * a));
-		RenderUtil.roundRect(g, ccx - cw / 2, ccy - ch / 2, cw, ch, 12, RenderUtil.alpha(0xFF181212, 0.95f * a));
-		Theme.ring(g, ccx - cw / 2, ccy - ch / 2, cw, ch, 12, RenderUtil.alpha(0x40FFFFFF, a));
+		RenderUtil.roundRect(g, ccx - cw / 2, ccy - ch / 2, cw, ch, 12, RenderUtil.alpha(0xFF181212, 0.97f * a));
 		try {
 			PlayerFaceRenderer.draw(g, TitleSkin.skin(), ccx - 16, ccy - 26, 32, RenderUtil.alpha(0xFFFFFFFF, a));
 		} catch (Throwable ignored) {
