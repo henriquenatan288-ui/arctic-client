@@ -1,0 +1,86 @@
+Compiled from "RenderPipeline.java"
+public final class com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription extends java.lang.Record {
+  private final java.lang.String name;
+
+  private final com.mojang.blaze3d.shaders.UniformType type;
+
+  private final com.mojang.blaze3d.textures.TextureFormat textureFormat;
+
+  public com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription(java.lang.String, com.mojang.blaze3d.shaders.UniformType);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aconst_null
+       4: invokespecial #32                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/blaze3d/shaders/UniformType;Lcom/mojang/blaze3d/textures/TextureFormat;)V
+       7: aload_2
+       8: getstatic     #37                 // Field com/mojang/blaze3d/shaders/UniformType.TEXEL_BUFFER:Lcom/mojang/blaze3d/shaders/UniformType;
+      11: if_acmpne     24
+      14: new           #39                 // class java/lang/IllegalArgumentException
+      17: dup
+      18: ldc           #41                 // String Texel buffer needs a texture format
+      20: invokespecial #44                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      23: athrow
+      24: return
+
+  public com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription(java.lang.String, com.mojang.blaze3d.textures.TextureFormat);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: getstatic     #37                 // Field com/mojang/blaze3d/shaders/UniformType.TEXEL_BUFFER:Lcom/mojang/blaze3d/shaders/UniformType;
+       5: aload_2
+       6: invokespecial #32                 // Method "<init>":(Ljava/lang/String;Lcom/mojang/blaze3d/shaders/UniformType;Lcom/mojang/blaze3d/textures/TextureFormat;)V
+       9: return
+
+  public com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription(java.lang.String, com.mojang.blaze3d.shaders.UniformType, com.mojang.blaze3d.textures.TextureFormat);
+    Code:
+       0: aload_0
+       1: invokespecial #50                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #52                 // Field name:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #54                 // Field type:Lcom/mojang/blaze3d/shaders/UniformType;
+      14: aload_0
+      15: aload_3
+      16: putfield      #56                 // Field textureFormat:Lcom/mojang/blaze3d/textures/TextureFormat;
+      19: return
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #73,  0             // InvokeDynamic #0:toString:(Lcom/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #78,  0             // InvokeDynamic #0:hashCode:(Lcom/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #84,  0             // InvokeDynamic #0:equals:(Lcom/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public java.lang.String name();
+    Code:
+       0: aload_0
+       1: getfield      #52                 // Field name:Ljava/lang/String;
+       4: areturn
+
+  public com.mojang.blaze3d.shaders.UniformType type();
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field type:Lcom/mojang/blaze3d/shaders/UniformType;
+       4: areturn
+
+  public com.mojang.blaze3d.textures.TextureFormat textureFormat();
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field textureFormat:Lcom/mojang/blaze3d/textures/TextureFormat;
+       4: areturn
+}

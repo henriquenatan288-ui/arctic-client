@@ -1,0 +1,616 @@
+Compiled from "RenderSystem.java"
+public class com.mojang.blaze3d.systems.RenderSystem {
+  static final org.slf4j.Logger LOGGER;
+
+  public static final int MINIMUM_ATLAS_TEXTURE_SIZE = 1024;
+
+  public static final int PROJECTION_MATRIX_UBO_SIZE;
+
+  private static java.lang.Thread renderThread;
+
+  private static com.mojang.blaze3d.systems.GpuDevice DEVICE;
+
+  private static double lastDrawTime;
+
+  private static final com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer sharedSequential;
+
+  private static final com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer sharedSequentialQuad;
+
+  private static final com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer sharedSequentialLines;
+
+  private static com.mojang.blaze3d.ProjectionType projectionType;
+
+  private static com.mojang.blaze3d.ProjectionType savedProjectionType;
+
+  private static final org.joml.Matrix4fStack modelViewStack;
+
+  private static com.mojang.blaze3d.buffers.GpuBufferSlice shaderFog;
+
+  private static com.mojang.blaze3d.buffers.GpuBufferSlice shaderLightDirections;
+
+  private static com.mojang.blaze3d.buffers.GpuBufferSlice projectionMatrixBuffer;
+
+  private static com.mojang.blaze3d.buffers.GpuBufferSlice savedProjectionMatrixBuffer;
+
+  private static java.lang.String apiDescription;
+
+  private static final java.util.concurrent.atomic.AtomicLong pollEventsWaitStart;
+
+  private static final java.util.concurrent.atomic.AtomicBoolean pollingEvents;
+
+  private static final net.minecraft.util.ArrayListDeque<com.mojang.blaze3d.systems.RenderSystem$GpuAsyncTask> PENDING_FENCES;
+
+  public static com.mojang.blaze3d.textures.GpuTextureView outputColorTextureOverride;
+
+  public static com.mojang.blaze3d.textures.GpuTextureView outputDepthTextureOverride;
+
+  private static com.mojang.blaze3d.buffers.GpuBuffer globalSettingsUniform;
+
+  private static net.minecraft.client.renderer.DynamicUniforms dynamicUniforms;
+
+  private static final com.mojang.blaze3d.systems.ScissorState scissorStateForRenderTypeDraws;
+
+  private static com.mojang.blaze3d.systems.SamplerCache samplerCache;
+
+  public com.mojang.blaze3d.systems.RenderSystem();
+    Code:
+       0: aload_0
+       1: invokespecial #87                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static com.mojang.blaze3d.systems.SamplerCache getSamplerCache();
+    Code:
+       0: getstatic     #93                 // Field samplerCache:Lcom/mojang/blaze3d/systems/SamplerCache;
+       3: areturn
+
+  public static void initRenderThread();
+    Code:
+       0: getstatic     #96                 // Field renderThread:Ljava/lang/Thread;
+       3: ifnull        16
+       6: new           #98                 // class java/lang/IllegalStateException
+       9: dup
+      10: ldc           #100                // String Could not initialize render thread
+      12: invokespecial #103                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      15: athrow
+      16: invokestatic  #109                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+      19: putstatic     #96                 // Field renderThread:Ljava/lang/Thread;
+      22: return
+
+  public static boolean isOnRenderThread();
+    Code:
+       0: invokestatic  #109                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+       3: getstatic     #96                 // Field renderThread:Ljava/lang/Thread;
+       6: if_acmpne     13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  public static void assertOnRenderThread();
+    Code:
+       0: invokestatic  #114                // Method isOnRenderThread:()Z
+       3: ifne          10
+       6: invokestatic  #118                // Method constructThreadException:()Ljava/lang/IllegalStateException;
+       9: athrow
+      10: return
+
+  private static java.lang.IllegalStateException constructThreadException();
+    Code:
+       0: new           #98                 // class java/lang/IllegalStateException
+       3: dup
+       4: ldc           #120                // String Rendersystem called from wrong thread
+       6: invokespecial #103                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       9: areturn
+
+  private static void pollEvents();
+    Code:
+       0: getstatic     #123                // Field pollEventsWaitStart:Ljava/util/concurrent/atomic/AtomicLong;
+       3: invokestatic  #129                // Method net/minecraft/util/Util.getMillis:()J
+       6: invokevirtual #135                // Method java/util/concurrent/atomic/AtomicLong.set:(J)V
+       9: getstatic     #137                // Field pollingEvents:Ljava/util/concurrent/atomic/AtomicBoolean;
+      12: iconst_1
+      13: invokevirtual #142                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+      16: invokestatic  #147                // Method org/lwjgl/glfw/GLFW.glfwPollEvents:()V
+      19: getstatic     #137                // Field pollingEvents:Ljava/util/concurrent/atomic/AtomicBoolean;
+      22: iconst_0
+      23: invokevirtual #142                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+      26: return
+
+  public static boolean isFrozenAtPollEvents();
+    Code:
+       0: getstatic     #137                // Field pollingEvents:Ljava/util/concurrent/atomic/AtomicBoolean;
+       3: invokevirtual #151                // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       6: ifeq          30
+       9: invokestatic  #129                // Method net/minecraft/util/Util.getMillis:()J
+      12: getstatic     #123                // Field pollEventsWaitStart:Ljava/util/concurrent/atomic/AtomicLong;
+      15: invokevirtual #153                // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      18: lsub
+      19: ldc2_w        #154                // long 200l
+      22: lcmp
+      23: ifle          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ireturn
+
+  public static void flipFrame(com.mojang.blaze3d.platform.Window, com.mojang.blaze3d.TracyFrameCapture);
+    Code:
+       0: invokestatic  #161                // Method pollEvents:()V
+       3: invokestatic  #167                // Method com/mojang/blaze3d/vertex/Tesselator.getInstance:()Lcom/mojang/blaze3d/vertex/Tesselator;
+       6: invokevirtual #170                // Method com/mojang/blaze3d/vertex/Tesselator.clear:()V
+       9: aload_0
+      10: invokevirtual #175                // Method com/mojang/blaze3d/platform/Window.handle:()J
+      13: invokestatic  #178                // Method org/lwjgl/glfw/GLFW.glfwSwapBuffers:(J)V
+      16: aload_1
+      17: ifnull        24
+      20: aload_1
+      21: invokevirtual #183                // Method com/mojang/blaze3d/TracyFrameCapture.endFrame:()V
+      24: getstatic     #185                // Field dynamicUniforms:Lnet/minecraft/client/renderer/DynamicUniforms;
+      27: invokevirtual #190                // Method net/minecraft/client/renderer/DynamicUniforms.reset:()V
+      30: invokestatic  #195                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+      33: getfield      #199                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+      36: invokevirtual #202                // Method net/minecraft/client/renderer/LevelRenderer.endFrame:()V
+      39: invokestatic  #161                // Method pollEvents:()V
+      42: return
+
+  public static void limitDisplayFPS(int);
+    Code:
+       0: getstatic     #209                // Field lastDrawTime:D
+       3: dconst_1
+       4: iload_0
+       5: i2d
+       6: ddiv
+       7: dadd
+       8: dstore_1
+       9: invokestatic  #213                // Method org/lwjgl/glfw/GLFW.glfwGetTime:()D
+      12: dstore_3
+      13: dload_3
+      14: dload_1
+      15: dcmpg
+      16: ifge          32
+      19: dload_1
+      20: dload_3
+      21: dsub
+      22: invokestatic  #217                // Method org/lwjgl/glfw/GLFW.glfwWaitEventsTimeout:(D)V
+      25: invokestatic  #213                // Method org/lwjgl/glfw/GLFW.glfwGetTime:()D
+      28: dstore_3
+      29: goto          13
+      32: dload_3
+      33: putstatic     #209                // Field lastDrawTime:D
+      36: return
+
+  public static void setShaderFog(com.mojang.blaze3d.buffers.GpuBufferSlice);
+    Code:
+       0: aload_0
+       1: putstatic     #224                // Field shaderFog:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       4: return
+
+  public static com.mojang.blaze3d.buffers.GpuBufferSlice getShaderFog();
+    Code:
+       0: getstatic     #224                // Field shaderFog:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       3: areturn
+
+  public static void setShaderLights(com.mojang.blaze3d.buffers.GpuBufferSlice);
+    Code:
+       0: aload_0
+       1: putstatic     #229                // Field shaderLightDirections:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       4: return
+
+  public static com.mojang.blaze3d.buffers.GpuBufferSlice getShaderLights();
+    Code:
+       0: getstatic     #229                // Field shaderLightDirections:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       3: areturn
+
+  public static void enableScissorForRenderTypeDraws(int, int, int, int);
+    Code:
+       0: getstatic     #237                // Field scissorStateForRenderTypeDraws:Lcom/mojang/blaze3d/systems/ScissorState;
+       3: iload_0
+       4: iload_1
+       5: iload_2
+       6: iload_3
+       7: invokevirtual #242                // Method com/mojang/blaze3d/systems/ScissorState.enable:(IIII)V
+      10: return
+
+  public static void disableScissorForRenderTypeDraws();
+    Code:
+       0: getstatic     #237                // Field scissorStateForRenderTypeDraws:Lcom/mojang/blaze3d/systems/ScissorState;
+       3: invokevirtual #246                // Method com/mojang/blaze3d/systems/ScissorState.disable:()V
+       6: return
+
+  public static com.mojang.blaze3d.systems.ScissorState getScissorStateForRenderTypeDraws();
+    Code:
+       0: getstatic     #237                // Field scissorStateForRenderTypeDraws:Lcom/mojang/blaze3d/systems/ScissorState;
+       3: areturn
+
+  public static java.lang.String getBackendDescription();
+    Code:
+       0: getstatic     #256                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+       3: ldc_w         #258                // String LWJGL version %s
+       6: iconst_1
+       7: anewarray     #4                  // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: invokestatic  #263                // Method com/mojang/blaze3d/platform/GLX._getLWJGLVersion:()Ljava/lang/String;
+      15: aastore
+      16: invokestatic  #269                // Method java/lang/String.format:(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      19: areturn
+
+  public static java.lang.String getApiDescription();
+    Code:
+       0: getstatic     #272                // Field apiDescription:Ljava/lang/String;
+       3: areturn
+
+  public static net.minecraft.util.TimeSource$NanoTimeSource initBackendSystem();
+    Code:
+       0: invokestatic  #278                // Method com/mojang/blaze3d/platform/GLX._initGlfw:()Ljava/util/function/LongSupplier;
+       3: dup
+       4: invokestatic  #284                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: pop
+       8: invokedynamic #301,  0            // InvokeDynamic #0:getAsLong:(Ljava/util/function/LongSupplier;)Lnet/minecraft/util/TimeSource$NanoTimeSource;
+      13: areturn
+
+  public static void initRenderer(long, int, boolean, com.mojang.blaze3d.shaders.ShaderSource, boolean);
+    Code:
+       0: new           #308                // class com/mojang/blaze3d/opengl/GlDevice
+       3: dup
+       4: lload_0
+       5: iload_2
+       6: iload_3
+       7: aload         4
+       9: iload         5
+      11: invokespecial #310                // Method com/mojang/blaze3d/opengl/GlDevice."<init>":(JIZLcom/mojang/blaze3d/shaders/ShaderSource;Z)V
+      14: putstatic     #312                // Field DEVICE:Lcom/mojang/blaze3d/systems/GpuDevice;
+      17: invokestatic  #316                // Method getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+      20: invokeinterface #321,  1          // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.getImplementationInformation:()Ljava/lang/String;
+      25: putstatic     #272                // Field apiDescription:Ljava/lang/String;
+      28: new           #187                // class net/minecraft/client/renderer/DynamicUniforms
+      31: dup
+      32: invokespecial #322                // Method net/minecraft/client/renderer/DynamicUniforms."<init>":()V
+      35: putstatic     #185                // Field dynamicUniforms:Lnet/minecraft/client/renderer/DynamicUniforms;
+      38: getstatic     #93                 // Field samplerCache:Lcom/mojang/blaze3d/systems/SamplerCache;
+      41: invokevirtual #327                // Method com/mojang/blaze3d/systems/SamplerCache.initialize:()V
+      44: return
+
+  public static void setErrorCallback(org.lwjgl.glfw.GLFWErrorCallbackI);
+    Code:
+       0: aload_0
+       1: invokestatic  #336                // Method com/mojang/blaze3d/platform/GLX._setGlfwErrorCallback:(Lorg/lwjgl/glfw/GLFWErrorCallbackI;)V
+       4: return
+
+  public static void setupDefaultState();
+    Code:
+       0: getstatic     #340                // Field modelViewStack:Lorg/joml/Matrix4fStack;
+       3: invokevirtual #345                // Method org/joml/Matrix4fStack.clear:()Lorg/joml/Matrix4fStack;
+       6: pop
+       7: return
+
+  public static void setProjectionMatrix(com.mojang.blaze3d.buffers.GpuBufferSlice, com.mojang.blaze3d.ProjectionType);
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: aload_0
+       4: putstatic     #351                // Field projectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       7: aload_1
+       8: putstatic     #353                // Field projectionType:Lcom/mojang/blaze3d/ProjectionType;
+      11: return
+
+  public static void backupProjectionMatrix();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #351                // Field projectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       6: putstatic     #356                // Field savedProjectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       9: getstatic     #353                // Field projectionType:Lcom/mojang/blaze3d/ProjectionType;
+      12: putstatic     #358                // Field savedProjectionType:Lcom/mojang/blaze3d/ProjectionType;
+      15: return
+
+  public static void restoreProjectionMatrix();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #356                // Field savedProjectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       6: putstatic     #351                // Field projectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       9: getstatic     #358                // Field savedProjectionType:Lcom/mojang/blaze3d/ProjectionType;
+      12: putstatic     #353                // Field projectionType:Lcom/mojang/blaze3d/ProjectionType;
+      15: return
+
+  public static com.mojang.blaze3d.buffers.GpuBufferSlice getProjectionMatrixBuffer();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #351                // Field projectionMatrixBuffer:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       6: areturn
+
+  public static org.joml.Matrix4f getModelViewMatrix();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #340                // Field modelViewStack:Lorg/joml/Matrix4fStack;
+       6: areturn
+
+  public static org.joml.Matrix4fStack getModelViewStack();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #340                // Field modelViewStack:Lorg/joml/Matrix4fStack;
+       6: areturn
+
+  public static com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer getSequentialBuffer(com.mojang.blaze3d.vertex.VertexFormat$Mode);
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #370                // Field com/mojang/blaze3d/systems/RenderSystem$1.$SwitchMap$com$mojang$blaze3d$vertex$VertexFormat$Mode:[I
+       6: aload_0
+       7: invokevirtual #374                // Method com/mojang/blaze3d/vertex/VertexFormat$Mode.ordinal:()I
+      10: iaload
+      11: lookupswitch  { // 2
+                     1: 36
+                     2: 42
+               default: 48
+          }
+      36: getstatic     #376                // Field sharedSequentialQuad:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      39: goto          51
+      42: getstatic     #378                // Field sharedSequentialLines:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      45: goto          51
+      48: getstatic     #380                // Field sharedSequential:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      51: areturn
+
+  public static void setGlobalSettingsUniform(com.mojang.blaze3d.buffers.GpuBuffer);
+    Code:
+       0: aload_0
+       1: putstatic     #386                // Field globalSettingsUniform:Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       4: return
+
+  public static com.mojang.blaze3d.buffers.GpuBuffer getGlobalSettingsUniform();
+    Code:
+       0: getstatic     #386                // Field globalSettingsUniform:Lcom/mojang/blaze3d/buffers/GpuBuffer;
+       3: areturn
+
+  public static com.mojang.blaze3d.ProjectionType getProjectionType();
+    Code:
+       0: invokestatic  #349                // Method assertOnRenderThread:()V
+       3: getstatic     #353                // Field projectionType:Lcom/mojang/blaze3d/ProjectionType;
+       6: areturn
+
+  public static void queueFencedTask(java.lang.Runnable);
+    Code:
+       0: getstatic     #395                // Field PENDING_FENCES:Lnet/minecraft/util/ArrayListDeque;
+       3: new           #14                 // class com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask
+       6: dup
+       7: aload_0
+       8: invokestatic  #316                // Method getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+      11: invokeinterface #399,  1          // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+      16: invokeinterface #405,  1          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.createFence:()Lcom/mojang/blaze3d/buffers/GpuFence;
+      21: invokespecial #408                // Method com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask."<init>":(Ljava/lang/Runnable;Lcom/mojang/blaze3d/buffers/GpuFence;)V
+      24: invokevirtual #414                // Method net/minecraft/util/ArrayListDeque.addLast:(Ljava/lang/Object;)V
+      27: return
+
+  public static void executePendingTasks();
+    Code:
+       0: getstatic     #395                // Field PENDING_FENCES:Lnet/minecraft/util/ArrayListDeque;
+       3: invokevirtual #420                // Method net/minecraft/util/ArrayListDeque.peekFirst:()Ljava/lang/Object;
+       6: checkcast     #14                 // class com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask
+       9: astore_0
+      10: aload_0
+      11: ifnull        81
+      14: aload_0
+      15: getfield      #424                // Field com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask.fence:Lcom/mojang/blaze3d/buffers/GpuFence;
+      18: lconst_0
+      19: invokeinterface #430,  3          // InterfaceMethod com/mojang/blaze3d/buffers/GpuFence.awaitCompletion:(J)Z
+      24: ifeq          80
+      27: aload_0
+      28: getfield      #433                // Field com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask.callback:Ljava/lang/Runnable;
+      31: invokeinterface #438,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      36: aload_0
+      37: getfield      #424                // Field com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask.fence:Lcom/mojang/blaze3d/buffers/GpuFence;
+      40: invokeinterface #441,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuFence.close:()V
+      45: goto          60
+      48: astore_1
+      49: aload_0
+      50: getfield      #424                // Field com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask.fence:Lcom/mojang/blaze3d/buffers/GpuFence;
+      53: invokeinterface #441,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuFence.close:()V
+      58: aload_1
+      59: athrow
+      60: getstatic     #395                // Field PENDING_FENCES:Lnet/minecraft/util/ArrayListDeque;
+      63: invokevirtual #446                // Method net/minecraft/util/ArrayListDeque.removeFirst:()Ljava/lang/Object;
+      66: pop
+      67: getstatic     #395                // Field PENDING_FENCES:Lnet/minecraft/util/ArrayListDeque;
+      70: invokevirtual #420                // Method net/minecraft/util/ArrayListDeque.peekFirst:()Ljava/lang/Object;
+      73: checkcast     #14                 // class com/mojang/blaze3d/systems/RenderSystem$GpuAsyncTask
+      76: astore_0
+      77: goto          10
+      80: return
+      81: return
+    Exception table:
+       from    to  target type
+          27    36    48   any
+
+  public static com.mojang.blaze3d.systems.GpuDevice getDevice();
+    Code:
+       0: getstatic     #312                // Field DEVICE:Lcom/mojang/blaze3d/systems/GpuDevice;
+       3: ifnonnull     17
+       6: new           #98                 // class java/lang/IllegalStateException
+       9: dup
+      10: ldc_w         #450                // String Can\'t getDevice() before it was initialized
+      13: invokespecial #103                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      16: athrow
+      17: getstatic     #312                // Field DEVICE:Lcom/mojang/blaze3d/systems/GpuDevice;
+      20: areturn
+
+  public static com.mojang.blaze3d.systems.GpuDevice tryGetDevice();
+    Code:
+       0: getstatic     #312                // Field DEVICE:Lcom/mojang/blaze3d/systems/GpuDevice;
+       3: areturn
+
+  public static net.minecraft.client.renderer.DynamicUniforms getDynamicUniforms();
+    Code:
+       0: getstatic     #185                // Field dynamicUniforms:Lnet/minecraft/client/renderer/DynamicUniforms;
+       3: ifnonnull     17
+       6: new           #98                 // class java/lang/IllegalStateException
+       9: dup
+      10: ldc_w         #455                // String Can\'t getDynamicUniforms() before device was initialized
+      13: invokespecial #103                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      16: athrow
+      17: getstatic     #185                // Field dynamicUniforms:Lnet/minecraft/client/renderer/DynamicUniforms;
+      20: areturn
+
+  public static void bindDefaultUniforms(com.mojang.blaze3d.systems.RenderPass);
+    Code:
+       0: invokestatic  #460                // Method getProjectionMatrixBuffer:()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+       3: astore_1
+       4: aload_1
+       5: ifnull        18
+       8: aload_0
+       9: ldc_w         #462                // String Projection
+      12: aload_1
+      13: invokeinterface #468,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+      18: invokestatic  #470                // Method getShaderFog:()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+      21: astore_2
+      22: aload_2
+      23: ifnull        36
+      26: aload_0
+      27: ldc_w         #472                // String Fog
+      30: aload_2
+      31: invokeinterface #468,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+      36: invokestatic  #474                // Method getGlobalSettingsUniform:()Lcom/mojang/blaze3d/buffers/GpuBuffer;
+      39: astore_3
+      40: aload_3
+      41: ifnull        54
+      44: aload_0
+      45: ldc_w         #476                // String Globals
+      48: aload_3
+      49: invokeinterface #479,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V
+      54: invokestatic  #481                // Method getShaderLights:()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+      57: astore        4
+      59: aload         4
+      61: ifnull        75
+      64: aload_0
+      65: ldc_w         #483                // String Lighting
+      68: aload         4
+      70: invokeinterface #468,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+      75: return
+
+  private static void lambda$static$1(it.unimi.dsi.fastutil.ints.IntConsumer, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+       7: aload_0
+       8: iload_1
+       9: iconst_1
+      10: iadd
+      11: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      16: aload_0
+      17: iload_1
+      18: iconst_2
+      19: iadd
+      20: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      25: aload_0
+      26: iload_1
+      27: iconst_3
+      28: iadd
+      29: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      34: aload_0
+      35: iload_1
+      36: iconst_2
+      37: iadd
+      38: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      43: aload_0
+      44: iload_1
+      45: iconst_1
+      46: iadd
+      47: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      52: return
+
+  private static void lambda$static$0(it.unimi.dsi.fastutil.ints.IntConsumer, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+       7: aload_0
+       8: iload_1
+       9: iconst_1
+      10: iadd
+      11: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      16: aload_0
+      17: iload_1
+      18: iconst_2
+      19: iadd
+      20: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      25: aload_0
+      26: iload_1
+      27: iconst_2
+      28: iadd
+      29: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      34: aload_0
+      35: iload_1
+      36: iconst_3
+      37: iadd
+      38: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      43: aload_0
+      44: iload_1
+      45: invokeinterface #494,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntConsumer.accept:(I)V
+      50: return
+
+  static {};
+    Code:
+       0: invokestatic  #503                // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+       3: putstatic     #505                // Field LOGGER:Lorg/slf4j/Logger;
+       6: new           #507                // class com/mojang/blaze3d/buffers/Std140SizeCalculator
+       9: dup
+      10: invokespecial #508                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator."<init>":()V
+      13: invokevirtual #512                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putMat4f:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+      16: invokevirtual #514                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.get:()I
+      19: putstatic     #516                // Field PROJECTION_MATRIX_UBO_SIZE:I
+      22: ldc2_w        #517                // double 4.9E-324d
+      25: putstatic     #209                // Field lastDrawTime:D
+      28: new           #16                 // class com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer
+      31: dup
+      32: iconst_1
+      33: iconst_1
+      34: invokedynamic #526,  0            // InvokeDynamic #1:accept:()Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;
+      39: invokespecial #529                // Method com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer."<init>":(IILcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;)V
+      42: putstatic     #380                // Field sharedSequential:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      45: new           #16                 // class com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer
+      48: dup
+      49: iconst_4
+      50: bipush        6
+      52: invokedynamic #533,  0            // InvokeDynamic #2:accept:()Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;
+      57: invokespecial #529                // Method com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer."<init>":(IILcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;)V
+      60: putstatic     #376                // Field sharedSequentialQuad:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      63: new           #16                 // class com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer
+      66: dup
+      67: iconst_4
+      68: bipush        6
+      70: invokedynamic #537,  0            // InvokeDynamic #3:accept:()Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;
+      75: invokespecial #529                // Method com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer."<init>":(IILcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator;)V
+      78: putstatic     #378                // Field sharedSequentialLines:Lcom/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer;
+      81: getstatic     #542                // Field com/mojang/blaze3d/ProjectionType.PERSPECTIVE:Lcom/mojang/blaze3d/ProjectionType;
+      84: putstatic     #353                // Field projectionType:Lcom/mojang/blaze3d/ProjectionType;
+      87: getstatic     #542                // Field com/mojang/blaze3d/ProjectionType.PERSPECTIVE:Lcom/mojang/blaze3d/ProjectionType;
+      90: putstatic     #358                // Field savedProjectionType:Lcom/mojang/blaze3d/ProjectionType;
+      93: new           #342                // class org/joml/Matrix4fStack
+      96: dup
+      97: bipush        16
+      99: invokespecial #544                // Method org/joml/Matrix4fStack."<init>":(I)V
+     102: putstatic     #340                // Field modelViewStack:Lorg/joml/Matrix4fStack;
+     105: aconst_null
+     106: putstatic     #224                // Field shaderFog:Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+     109: ldc_w         #546                // String Unknown
+     112: putstatic     #272                // Field apiDescription:Ljava/lang/String;
+     115: new           #131                // class java/util/concurrent/atomic/AtomicLong
+     118: dup
+     119: invokespecial #547                // Method java/util/concurrent/atomic/AtomicLong."<init>":()V
+     122: putstatic     #123                // Field pollEventsWaitStart:Ljava/util/concurrent/atomic/AtomicLong;
+     125: new           #139                // class java/util/concurrent/atomic/AtomicBoolean
+     128: dup
+     129: iconst_0
+     130: invokespecial #549                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+     133: putstatic     #137                // Field pollingEvents:Ljava/util/concurrent/atomic/AtomicBoolean;
+     136: new           #410                // class net/minecraft/util/ArrayListDeque
+     139: dup
+     140: invokespecial #550                // Method net/minecraft/util/ArrayListDeque."<init>":()V
+     143: putstatic     #395                // Field PENDING_FENCES:Lnet/minecraft/util/ArrayListDeque;
+     146: new           #239                // class com/mojang/blaze3d/systems/ScissorState
+     149: dup
+     150: invokespecial #551                // Method com/mojang/blaze3d/systems/ScissorState."<init>":()V
+     153: putstatic     #237                // Field scissorStateForRenderTypeDraws:Lcom/mojang/blaze3d/systems/ScissorState;
+     156: new           #324                // class com/mojang/blaze3d/systems/SamplerCache
+     159: dup
+     160: invokespecial #552                // Method com/mojang/blaze3d/systems/SamplerCache."<init>":()V
+     163: putstatic     #93                 // Field samplerCache:Lcom/mojang/blaze3d/systems/SamplerCache;
+     166: return
+}

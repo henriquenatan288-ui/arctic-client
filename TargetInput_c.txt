@@ -1,0 +1,120 @@
+Compiled from "PostChainConfig.java"
+public final class net.minecraft.client.renderer.PostChainConfig$TargetInput extends java.lang.Record implements net.minecraft.client.renderer.PostChainConfig$Input {
+  private final java.lang.String samplerName;
+
+  private final net.minecraft.resources.Identifier targetId;
+
+  private final boolean useDepthBuffer;
+
+  private final boolean bilinear;
+
+  public static final com.mojang.serialization.Codec<net.minecraft.client.renderer.PostChainConfig$TargetInput> CODEC;
+
+  public net.minecraft.client.renderer.PostChainConfig$TargetInput(java.lang.String, net.minecraft.resources.Identifier, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #49                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #51                 // Field samplerName:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #53                 // Field targetId:Lnet/minecraft/resources/Identifier;
+      14: aload_0
+      15: iload_3
+      16: putfield      #55                 // Field useDepthBuffer:Z
+      19: aload_0
+      20: iload         4
+      22: putfield      #57                 // Field bilinear:Z
+      25: return
+
+  public java.util.Set<net.minecraft.resources.Identifier> referencedTargets();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field targetId:Lnet/minecraft/resources/Identifier;
+       4: invokestatic  #68                 // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;)Ljava/util/Set;
+       7: areturn
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #86,  0             // InvokeDynamic #0:toString:(Lnet/minecraft/client/renderer/PostChainConfig$TargetInput;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #91,  0             // InvokeDynamic #0:hashCode:(Lnet/minecraft/client/renderer/PostChainConfig$TargetInput;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #97,  0             // InvokeDynamic #0:equals:(Lnet/minecraft/client/renderer/PostChainConfig$TargetInput;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public java.lang.String samplerName();
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field samplerName:Ljava/lang/String;
+       4: areturn
+
+  public net.minecraft.resources.Identifier targetId();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field targetId:Lnet/minecraft/resources/Identifier;
+       4: areturn
+
+  public boolean useDepthBuffer();
+    Code:
+       0: aload_0
+       1: getfield      #55                 // Field useDepthBuffer:Z
+       4: ireturn
+
+  public boolean bilinear();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field bilinear:Z
+       4: ireturn
+
+  private static com.mojang.datafixers.kinds.App method_62252(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    Code:
+       0: aload_0
+       1: getstatic     #109                // Field com/mojang/serialization/Codec.STRING:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+       4: ldc           #111                // String sampler_name
+       6: invokeinterface #117,  2          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      11: invokedynamic #134,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      16: invokevirtual #140                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      19: getstatic     #144                // Field net/minecraft/resources/Identifier.CODEC:Lcom/mojang/serialization/Codec;
+      22: ldc           #146                // String target
+      24: invokeinterface #147,  2          // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      29: invokedynamic #153,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      34: invokevirtual #140                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      37: getstatic     #156                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      40: ldc           #158                // String use_depth_buffer
+      42: iconst_0
+      43: invokestatic  #164                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      46: invokeinterface #168,  3          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+      51: invokedynamic #174,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      56: invokevirtual #140                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      59: getstatic     #156                // Field com/mojang/serialization/Codec.BOOL:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+      62: ldc           #175                // String bilinear
+      64: iconst_0
+      65: invokestatic  #164                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      68: invokeinterface #168,  3          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+      73: invokedynamic #179,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+      78: invokevirtual #140                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      81: invokevirtual #183                // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/datafixers/Products$P4;
+      84: aload_0
+      85: invokedynamic #193,  0            // InvokeDynamic #5:apply:()Lcom/mojang/datafixers/util/Function4;
+      90: invokevirtual #196                // Method com/mojang/datafixers/Products$P4.apply:(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function4;)Lcom/mojang/datafixers/kinds/App;
+      93: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #203,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+       5: invokestatic  #207                // Method com/mojang/serialization/codecs/RecordCodecBuilder.create:(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+       8: putstatic     #208                // Field CODEC:Lcom/mojang/serialization/Codec;
+      11: return
+}

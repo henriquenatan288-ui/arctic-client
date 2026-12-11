@@ -1,0 +1,576 @@
+Compiled from "PostChain.java"
+public class net.minecraft.client.renderer.PostChain implements java.lang.AutoCloseable {
+  public static final net.minecraft.resources.Identifier MAIN_TARGET_ID;
+
+  private final java.util.List<net.minecraft.client.renderer.PostPass> passes;
+
+  private final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.PostChainConfig$InternalTarget> internalTargets;
+
+  private final java.util.Set<net.minecraft.resources.Identifier> externalTargets;
+
+  private final java.util.Map<net.minecraft.resources.Identifier, com.mojang.blaze3d.pipeline.RenderTarget> persistentTargets;
+
+  private final net.minecraft.client.renderer.CachedOrthoProjectionMatrixBuffer projectionMatrixBuffer;
+
+  private net.minecraft.client.renderer.PostChain(java.util.List<net.minecraft.client.renderer.PostPass>, java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.PostChainConfig$InternalTarget>, java.util.Set<net.minecraft.resources.Identifier>, net.minecraft.client.renderer.CachedOrthoProjectionMatrixBuffer);
+    Code:
+       0: aload_0
+       1: invokespecial #98                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #100                // class java/util/HashMap
+       8: dup
+       9: invokespecial #101                // Method java/util/HashMap."<init>":()V
+      12: putfield      #103                // Field persistentTargets:Ljava/util/Map;
+      15: aload_0
+      16: aload_1
+      17: putfield      #105                // Field passes:Ljava/util/List;
+      20: aload_0
+      21: aload_2
+      22: putfield      #107                // Field internalTargets:Ljava/util/Map;
+      25: aload_0
+      26: aload_3
+      27: putfield      #109                // Field externalTargets:Ljava/util/Set;
+      30: aload_0
+      31: aload         4
+      33: putfield      #111                // Field projectionMatrixBuffer:Lnet/minecraft/client/renderer/CachedOrthoProjectionMatrixBuffer;
+      36: return
+
+  public static net.minecraft.client.renderer.PostChain load(net.minecraft.client.renderer.PostChainConfig, net.minecraft.client.renderer.texture.TextureManager, java.util.Set<net.minecraft.resources.Identifier>, net.minecraft.resources.Identifier, net.minecraft.client.renderer.CachedOrthoProjectionMatrixBuffer) throws net.minecraft.client.renderer.ShaderManager$CompilationException;
+    Code:
+       0: aload_0
+       1: invokevirtual #122                // Method net/minecraft/client/renderer/PostChainConfig.passes:()Ljava/util/List;
+       4: invokeinterface #128,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       9: invokedynamic #147,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      14: invokeinterface #153,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      19: astore        5
+      21: aload         5
+      23: aload_0
+      24: invokedynamic #166,  0            // InvokeDynamic #1:test:(Lnet/minecraft/client/renderer/PostChainConfig;)Ljava/util/function/Predicate;
+      29: invokeinterface #170,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      34: invokestatic  #176                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+      37: invokeinterface #180,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      42: checkcast     #182                // class java/util/Set
+      45: astore        6
+      47: aload         6
+      49: aload_2
+      50: invokestatic  #186                // Method com/google/common/collect/Sets.difference:(Ljava/util/Set;Ljava/util/Set;)Lcom/google/common/collect/Sets$SetView;
+      53: astore        7
+      55: aload         7
+      57: invokeinterface #190,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+      62: ifne          83
+      65: new           #22                 // class net/minecraft/client/renderer/ShaderManager$CompilationException
+      68: dup
+      69: aload         7
+      71: invokestatic  #196                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      74: invokedynamic #208,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      79: invokespecial #211                // Method net/minecraft/client/renderer/ShaderManager$CompilationException."<init>":(Ljava/lang/String;)V
+      82: athrow
+      83: invokestatic  #221                // Method com/google/common/collect/ImmutableList.builder:()Lcom/google/common/collect/ImmutableList$Builder;
+      86: astore        8
+      88: iconst_0
+      89: istore        9
+      91: iload         9
+      93: aload_0
+      94: invokevirtual #122                // Method net/minecraft/client/renderer/PostChainConfig.passes:()Ljava/util/List;
+      97: invokeinterface #225,  1          // InterfaceMethod java/util/List.size:()I
+     102: if_icmpge     150
+     105: aload_0
+     106: invokevirtual #122                // Method net/minecraft/client/renderer/PostChainConfig.passes:()Ljava/util/List;
+     109: iload         9
+     111: invokeinterface #229,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     116: checkcast     #32                 // class net/minecraft/client/renderer/PostChainConfig$Pass
+     119: astore        10
+     121: aload         8
+     123: aload_1
+     124: aload         10
+     126: aload_3
+     127: iload         9
+     129: invokedynamic #234,  0            // InvokeDynamic #3:makeConcatWithConstants:(I)Ljava/lang/String;
+     134: invokevirtual #238                // Method net/minecraft/resources/Identifier.withSuffix:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+     137: invokestatic  #242                // Method createPass:(Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/client/renderer/PostChainConfig$Pass;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/PostPass;
+     140: invokevirtual #246                // Method com/google/common/collect/ImmutableList$Builder.add:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+     143: pop
+     144: iinc          9, 1
+     147: goto          91
+     150: new           #2                  // class net/minecraft/client/renderer/PostChain
+     153: dup
+     154: aload         8
+     156: invokevirtual #250                // Method com/google/common/collect/ImmutableList$Builder.build:()Lcom/google/common/collect/ImmutableList;
+     159: aload_0
+     160: invokevirtual #253                // Method net/minecraft/client/renderer/PostChainConfig.internalTargets:()Ljava/util/Map;
+     163: aload         6
+     165: aload         4
+     167: invokespecial #255                // Method "<init>":(Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Lnet/minecraft/client/renderer/CachedOrthoProjectionMatrixBuffer;)V
+     170: areturn
+
+  private static net.minecraft.client.renderer.PostPass createPass(net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.PostChainConfig$Pass, net.minecraft.resources.Identifier) throws net.minecraft.client.renderer.ShaderManager$CompilationException;
+    Code:
+       0: iconst_1
+       1: anewarray     #37                 // class com/mojang/blaze3d/pipeline/RenderPipeline$Snippet
+       4: dup
+       5: iconst_0
+       6: getstatic     #275                // Field net/minecraft/client/renderer/RenderPipelines.POST_PROCESSING_SNIPPET:Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;
+       9: aastore
+      10: invokestatic  #278                // Method com/mojang/blaze3d/pipeline/RenderPipeline.builder:([Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      13: aload_1
+      14: invokevirtual #282                // Method net/minecraft/client/renderer/PostChainConfig$Pass.fragmentShaderId:()Lnet/minecraft/resources/Identifier;
+      17: invokevirtual #286                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withFragmentShader:(Lnet/minecraft/resources/Identifier;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      20: aload_1
+      21: invokevirtual #289                // Method net/minecraft/client/renderer/PostChainConfig$Pass.vertexShaderId:()Lnet/minecraft/resources/Identifier;
+      24: invokevirtual #292                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withVertexShader:(Lnet/minecraft/resources/Identifier;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      27: aload_2
+      28: invokevirtual #295                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withLocation:(Lnet/minecraft/resources/Identifier;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      31: astore_3
+      32: aload_1
+      33: invokevirtual #298                // Method net/minecraft/client/renderer/PostChainConfig$Pass.inputs:()Ljava/util/List;
+      36: invokeinterface #302,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      41: astore        4
+      43: aload         4
+      45: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      50: ifeq          85
+      53: aload         4
+      55: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      60: checkcast     #44                 // class net/minecraft/client/renderer/PostChainConfig$Input
+      63: astore        5
+      65: aload_3
+      66: aload         5
+      68: invokeinterface #315,  1          // InterfaceMethod net/minecraft/client/renderer/PostChainConfig$Input.samplerName:()Ljava/lang/String;
+      73: invokedynamic #318,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      78: invokevirtual #322                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withSampler:(Ljava/lang/String;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      81: pop
+      82: goto          43
+      85: aload_3
+      86: ldc_w         #324                // String SamplerInfo
+      89: getstatic     #330                // Field com/mojang/blaze3d/shaders/UniformType.UNIFORM_BUFFER:Lcom/mojang/blaze3d/shaders/UniformType;
+      92: invokevirtual #334                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/shaders/UniformType;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+      95: pop
+      96: aload_1
+      97: invokevirtual #337                // Method net/minecraft/client/renderer/PostChainConfig$Pass.uniforms:()Ljava/util/Map;
+     100: invokeinterface #341,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+     105: invokeinterface #342,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     110: astore        4
+     112: aload         4
+     114: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     119: ifeq          147
+     122: aload         4
+     124: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     129: checkcast     #192                // class java/lang/String
+     132: astore        5
+     134: aload_3
+     135: aload         5
+     137: getstatic     #330                // Field com/mojang/blaze3d/shaders/UniformType.UNIFORM_BUFFER:Lcom/mojang/blaze3d/shaders/UniformType;
+     140: invokevirtual #334                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.withUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/shaders/UniformType;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
+     143: pop
+     144: goto          112
+     147: aload_3
+     148: invokevirtual #345                // Method com/mojang/blaze3d/pipeline/RenderPipeline$Builder.build:()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+     151: astore        4
+     153: new           #347                // class java/util/ArrayList
+     156: dup
+     157: invokespecial #348                // Method java/util/ArrayList."<init>":()V
+     160: astore        5
+     162: aload_1
+     163: invokevirtual #298                // Method net/minecraft/client/renderer/PostChainConfig$Pass.inputs:()Ljava/util/List;
+     166: invokeinterface #302,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     171: astore        6
+     173: aload         6
+     175: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     180: ifeq          437
+     183: aload         6
+     185: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     190: checkcast     #44                 // class net/minecraft/client/renderer/PostChainConfig$Input
+     193: astore        7
+     195: aload         7
+     197: dup
+     198: invokestatic  #353                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     201: pop
+     202: astore        8
+     204: iconst_0
+     205: istore        9
+     207: aload         8
+     209: iload         9
+     211: invokedynamic #363,  0            // InvokeDynamic #5:typeSwitch:(Ljava/lang/Object;I)I
+     216: lookupswitch  { // 2
+                     0: 254
+                     1: 360
+               default: 244
+          }
+     244: new           #365                // class java/lang/MatchException
+     247: dup
+     248: aconst_null
+     249: aconst_null
+     250: invokespecial #368                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     253: athrow
+     254: aload         8
+     256: checkcast     #47                 // class net/minecraft/client/renderer/PostChainConfig$TextureInput
+     259: astore        10
+     261: aload         10
+     263: invokevirtual #369                // Method net/minecraft/client/renderer/PostChainConfig$TextureInput.samplerName:()Ljava/lang/String;
+     266: astore        16
+     268: aload         16
+     270: astore        11
+     272: aload         10
+     274: invokevirtual #372                // Method net/minecraft/client/renderer/PostChainConfig$TextureInput.location:()Lnet/minecraft/resources/Identifier;
+     277: astore        16
+     279: aload         16
+     281: astore        12
+     283: aload         10
+     285: invokevirtual #375                // Method net/minecraft/client/renderer/PostChainConfig$TextureInput.width:()I
+     288: istore        16
+     290: iload         16
+     292: istore        13
+     294: aload         10
+     296: invokevirtual #378                // Method net/minecraft/client/renderer/PostChainConfig$TextureInput.height:()I
+     299: istore        16
+     301: iload         16
+     303: istore        14
+     305: aload         10
+     307: invokevirtual #381                // Method net/minecraft/client/renderer/PostChainConfig$TextureInput.bilinear:()Z
+     310: istore        16
+     312: iload         16
+     314: istore        15
+     316: aload_0
+     317: aload         12
+     319: invokedynamic #389,  0            // InvokeDynamic #6:apply:()Ljava/util/function/UnaryOperator;
+     324: invokevirtual #393                // Method net/minecraft/resources/Identifier.withPath:(Ljava/util/function/UnaryOperator;)Lnet/minecraft/resources/Identifier;
+     327: invokevirtual #397                // Method net/minecraft/client/renderer/texture/TextureManager.getTexture:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;
+     330: astore        16
+     332: aload         5
+     334: new           #50                 // class net/minecraft/client/renderer/PostPass$TextureInput
+     337: dup
+     338: aload         11
+     340: aload         16
+     342: iload         13
+     344: iload         14
+     346: iload         15
+     348: invokespecial #400                // Method net/minecraft/client/renderer/PostPass$TextureInput."<init>":(Ljava/lang/String;Lnet/minecraft/client/renderer/texture/AbstractTexture;IIZ)V
+     351: invokeinterface #402,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     356: pop
+     357: goto          434
+     360: aload         8
+     362: checkcast     #54                 // class net/minecraft/client/renderer/PostChainConfig$TargetInput
+     365: astore        16
+     367: aload         16
+     369: invokevirtual #403                // Method net/minecraft/client/renderer/PostChainConfig$TargetInput.samplerName:()Ljava/lang/String;
+     372: astore        21
+     374: aload         21
+     376: astore        17
+     378: aload         16
+     380: invokevirtual #406                // Method net/minecraft/client/renderer/PostChainConfig$TargetInput.targetId:()Lnet/minecraft/resources/Identifier;
+     383: astore        21
+     385: aload         21
+     387: astore        18
+     389: aload         16
+     391: invokevirtual #409                // Method net/minecraft/client/renderer/PostChainConfig$TargetInput.useDepthBuffer:()Z
+     394: istore        21
+     396: iload         21
+     398: istore        19
+     400: aload         16
+     402: invokevirtual #410                // Method net/minecraft/client/renderer/PostChainConfig$TargetInput.bilinear:()Z
+     405: istore        21
+     407: iload         21
+     409: istore        20
+     411: aload         5
+     413: new           #57                 // class net/minecraft/client/renderer/PostPass$TargetInput
+     416: dup
+     417: aload         17
+     419: aload         18
+     421: iload         19
+     423: iload         20
+     425: invokespecial #413                // Method net/minecraft/client/renderer/PostPass$TargetInput."<init>":(Ljava/lang/String;Lnet/minecraft/resources/Identifier;ZZ)V
+     428: invokeinterface #402,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     433: pop
+     434: goto          173
+     437: new           #52                 // class net/minecraft/client/renderer/PostPass
+     440: dup
+     441: aload         4
+     443: aload_1
+     444: invokevirtual #416                // Method net/minecraft/client/renderer/PostChainConfig$Pass.outputTarget:()Lnet/minecraft/resources/Identifier;
+     447: aload_1
+     448: invokevirtual #337                // Method net/minecraft/client/renderer/PostChainConfig$Pass.uniforms:()Ljava/util/Map;
+     451: aload         5
+     453: invokespecial #419                // Method net/minecraft/client/renderer/PostPass."<init>":(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;Ljava/util/Map;Ljava/util/List;)V
+     456: areturn
+     457: astore        6
+     459: new           #365                // class java/lang/MatchException
+     462: dup
+     463: aload         6
+     465: invokevirtual #422                // Method java/lang/Throwable.toString:()Ljava/lang/String;
+     468: aload         6
+     470: invokespecial #368                // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     473: athrow
+    Exception table:
+       from    to  target type
+         263   266   457   Class java/lang/Throwable
+         274   277   457   Class java/lang/Throwable
+         285   288   457   Class java/lang/Throwable
+         296   299   457   Class java/lang/Throwable
+         307   310   457   Class java/lang/Throwable
+         369   372   457   Class java/lang/Throwable
+         380   383   457   Class java/lang/Throwable
+         391   394   457   Class java/lang/Throwable
+         402   405   457   Class java/lang/Throwable
+
+  public void addToFrame(com.mojang.blaze3d.framegraph.FrameGraphBuilder, int, int, net.minecraft.client.renderer.PostChain$TargetBundle);
+    Code:
+       0: aload_0
+       1: getfield      #111                // Field projectionMatrixBuffer:Lnet/minecraft/client/renderer/CachedOrthoProjectionMatrixBuffer;
+       4: iload_2
+       5: i2f
+       6: iload_3
+       7: i2f
+       8: invokevirtual #450                // Method net/minecraft/client/renderer/CachedOrthoProjectionMatrixBuffer.getBuffer:(FF)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+      11: astore        5
+      13: new           #100                // class java/util/HashMap
+      16: dup
+      17: aload_0
+      18: getfield      #107                // Field internalTargets:Ljava/util/Map;
+      21: invokeinterface #451,  1          // InterfaceMethod java/util/Map.size:()I
+      26: aload_0
+      27: getfield      #109                // Field externalTargets:Ljava/util/Set;
+      30: invokeinterface #452,  1          // InterfaceMethod java/util/Set.size:()I
+      35: iadd
+      36: invokespecial #455                // Method java/util/HashMap."<init>":(I)V
+      39: astore        6
+      41: aload_0
+      42: getfield      #109                // Field externalTargets:Ljava/util/Set;
+      45: invokeinterface #342,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      50: astore        7
+      52: aload         7
+      54: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      59: ifeq          96
+      62: aload         7
+      64: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      69: checkcast     #215                // class net/minecraft/resources/Identifier
+      72: astore        8
+      74: aload         6
+      76: aload         8
+      78: aload         4
+      80: aload         8
+      82: invokeinterface #461,  2          // InterfaceMethod net/minecraft/client/renderer/PostChain$TargetBundle.getOrThrow:(Lnet/minecraft/resources/Identifier;)Lcom/mojang/blaze3d/resource/ResourceHandle;
+      87: invokeinterface #465,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      92: pop
+      93: goto          52
+      96: aload_0
+      97: getfield      #107                // Field internalTargets:Ljava/util/Map;
+     100: invokeinterface #468,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     105: invokeinterface #342,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     110: astore        7
+     112: aload         7
+     114: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     119: ifeq          275
+     122: aload         7
+     124: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     129: checkcast     #60                 // class java/util/Map$Entry
+     132: astore        8
+     134: aload         8
+     136: invokeinterface #471,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     141: checkcast     #215                // class net/minecraft/resources/Identifier
+     144: astore        9
+     146: aload         8
+     148: invokeinterface #474,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     153: checkcast     #65                 // class net/minecraft/client/renderer/PostChainConfig$InternalTarget
+     156: astore        10
+     158: new           #476                // class com/mojang/blaze3d/resource/RenderTargetDescriptor
+     161: dup
+     162: aload         10
+     164: invokevirtual #479                // Method net/minecraft/client/renderer/PostChainConfig$InternalTarget.width:()Ljava/util/Optional;
+     167: iload_2
+     168: invokestatic  #484                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     171: invokevirtual #489                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     174: checkcast     #481                // class java/lang/Integer
+     177: invokevirtual #492                // Method java/lang/Integer.intValue:()I
+     180: aload         10
+     182: invokevirtual #494                // Method net/minecraft/client/renderer/PostChainConfig$InternalTarget.height:()Ljava/util/Optional;
+     185: iload_3
+     186: invokestatic  #484                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     189: invokevirtual #489                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     192: checkcast     #481                // class java/lang/Integer
+     195: invokevirtual #492                // Method java/lang/Integer.intValue:()I
+     198: iconst_1
+     199: aload         10
+     201: invokevirtual #497                // Method net/minecraft/client/renderer/PostChainConfig$InternalTarget.clearColor:()I
+     204: invokespecial #500                // Method com/mojang/blaze3d/resource/RenderTargetDescriptor."<init>":(IIZI)V
+     207: astore        11
+     209: aload         10
+     211: invokevirtual #503                // Method net/minecraft/client/renderer/PostChainConfig$InternalTarget.persistent:()Z
+     214: ifeq          251
+     217: aload_0
+     218: aload         9
+     220: aload         11
+     222: invokevirtual #507                // Method getOrCreatePersistentTarget:(Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/resource/RenderTargetDescriptor;)Lcom/mojang/blaze3d/pipeline/RenderTarget;
+     225: astore        12
+     227: aload         6
+     229: aload         9
+     231: aload_1
+     232: aload         9
+     234: invokevirtual #508                // Method net/minecraft/resources/Identifier.toString:()Ljava/lang/String;
+     237: aload         12
+     239: invokevirtual #514                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder.importExternal:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/blaze3d/resource/ResourceHandle;
+     242: invokeinterface #465,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     247: pop
+     248: goto          272
+     251: aload         6
+     253: aload         9
+     255: aload_1
+     256: aload         9
+     258: invokevirtual #508                // Method net/minecraft/resources/Identifier.toString:()Ljava/lang/String;
+     261: aload         11
+     263: invokevirtual #518                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder.createInternal:(Ljava/lang/String;Lcom/mojang/blaze3d/resource/ResourceDescriptor;)Lcom/mojang/blaze3d/resource/ResourceHandle;
+     266: invokeinterface #465,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     271: pop
+     272: goto          112
+     275: aload_0
+     276: getfield      #105                // Field passes:Ljava/util/List;
+     279: invokeinterface #302,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     284: astore        7
+     286: aload         7
+     288: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     293: ifeq          321
+     296: aload         7
+     298: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     303: checkcast     #52                 // class net/minecraft/client/renderer/PostPass
+     306: astore        8
+     308: aload         8
+     310: aload_1
+     311: aload         6
+     313: aload         5
+     315: invokevirtual #521                // Method net/minecraft/client/renderer/PostPass.addToFrame:(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Ljava/util/Map;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V
+     318: goto          286
+     321: aload_0
+     322: getfield      #109                // Field externalTargets:Ljava/util/Set;
+     325: invokeinterface #342,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     330: astore        7
+     332: aload         7
+     334: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     339: ifeq          378
+     342: aload         7
+     344: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     349: checkcast     #215                // class net/minecraft/resources/Identifier
+     352: astore        8
+     354: aload         4
+     356: aload         8
+     358: aload         6
+     360: aload         8
+     362: invokeinterface #523,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     367: checkcast     #525                // class com/mojang/blaze3d/resource/ResourceHandle
+     370: invokeinterface #529,  3          // InterfaceMethod net/minecraft/client/renderer/PostChain$TargetBundle.replace:(Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/resource/ResourceHandle;)V
+     375: goto          332
+     378: return
+
+  public void process(com.mojang.blaze3d.pipeline.RenderTarget, com.mojang.blaze3d.resource.GraphicsResourceAllocator);
+    Code:
+       0: new           #510                // class com/mojang/blaze3d/framegraph/FrameGraphBuilder
+       3: dup
+       4: invokespecial #550                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder."<init>":()V
+       7: astore_3
+       8: getstatic     #552                // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+      11: aload_3
+      12: ldc_w         #554                // String main
+      15: aload_1
+      16: invokevirtual #514                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder.importExternal:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/blaze3d/resource/ResourceHandle;
+      19: invokestatic  #558                // InterfaceMethod net/minecraft/client/renderer/PostChain$TargetBundle.of:(Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/resource/ResourceHandle;)Lnet/minecraft/client/renderer/PostChain$TargetBundle;
+      22: astore        4
+      24: aload_0
+      25: aload_3
+      26: aload_1
+      27: getfield      #562                // Field com/mojang/blaze3d/pipeline/RenderTarget.width:I
+      30: aload_1
+      31: getfield      #564                // Field com/mojang/blaze3d/pipeline/RenderTarget.height:I
+      34: aload         4
+      36: invokevirtual #566                // Method addToFrame:(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;IILnet/minecraft/client/renderer/PostChain$TargetBundle;)V
+      39: aload_3
+      40: aload_2
+      41: invokevirtual #570                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder.execute:(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;)V
+      44: return
+
+  private com.mojang.blaze3d.pipeline.RenderTarget getOrCreatePersistentTarget(net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.RenderTargetDescriptor);
+    Code:
+       0: aload_0
+       1: getfield      #103                // Field persistentTargets:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #523,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #560                // class com/mojang/blaze3d/pipeline/RenderTarget
+      13: astore_3
+      14: aload_3
+      15: ifnull        40
+      18: aload_3
+      19: getfield      #562                // Field com/mojang/blaze3d/pipeline/RenderTarget.width:I
+      22: aload_2
+      23: invokevirtual #572                // Method com/mojang/blaze3d/resource/RenderTargetDescriptor.width:()I
+      26: if_icmpne     40
+      29: aload_3
+      30: getfield      #564                // Field com/mojang/blaze3d/pipeline/RenderTarget.height:I
+      33: aload_2
+      34: invokevirtual #573                // Method com/mojang/blaze3d/resource/RenderTargetDescriptor.height:()I
+      37: if_icmpeq     70
+      40: aload_3
+      41: ifnull        48
+      44: aload_3
+      45: invokevirtual #576                // Method com/mojang/blaze3d/pipeline/RenderTarget.destroyBuffers:()V
+      48: aload_2
+      49: invokevirtual #580                // Method com/mojang/blaze3d/resource/RenderTargetDescriptor.allocate:()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      52: astore_3
+      53: aload_2
+      54: aload_3
+      55: invokevirtual #584                // Method com/mojang/blaze3d/resource/RenderTargetDescriptor.prepare:(Lcom/mojang/blaze3d/pipeline/RenderTarget;)V
+      58: aload_0
+      59: getfield      #103                // Field persistentTargets:Ljava/util/Map;
+      62: aload_1
+      63: aload_3
+      64: invokeinterface #465,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      69: pop
+      70: aload_3
+      71: areturn
+
+  public void close();
+    Code:
+       0: aload_0
+       1: getfield      #103                // Field persistentTargets:Ljava/util/Map;
+       4: invokeinterface #589,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokedynamic #597,  0            // InvokeDynamic #7:accept:()Ljava/util/function/Consumer;
+      14: invokeinterface #603,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+      19: aload_0
+      20: getfield      #103                // Field persistentTargets:Ljava/util/Map;
+      23: invokeinterface #606,  1          // InterfaceMethod java/util/Map.clear:()V
+      28: aload_0
+      29: getfield      #105                // Field passes:Ljava/util/List;
+      32: invokeinterface #302,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      37: astore_1
+      38: aload_1
+      39: invokeinterface #307,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      44: ifeq          64
+      47: aload_1
+      48: invokeinterface #311,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      53: checkcast     #52                 // class net/minecraft/client/renderer/PostPass
+      56: astore_2
+      57: aload_2
+      58: invokevirtual #608                // Method net/minecraft/client/renderer/PostPass.close:()V
+      61: goto          38
+      64: return
+
+  private static java.lang.String method_62239(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokedynamic #611,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  private static boolean method_62238(net.minecraft.client.renderer.PostChainConfig, net.minecraft.resources.Identifier);
+    Code:
+       0: aload_0
+       1: invokevirtual #253                // Method net/minecraft/client/renderer/PostChainConfig.internalTargets:()Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #614,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      10: ifne          17
+      13: iconst_1
+      14: goto          18
+      17: iconst_0
+      18: ireturn
+
+  static {};
+    Code:
+       0: ldc_w         #554                // String main
+       3: invokestatic  #618                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       6: putstatic     #552                // Field MAIN_TARGET_ID:Lnet/minecraft/resources/Identifier;
+       9: return
+}

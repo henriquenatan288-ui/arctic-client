@@ -1,0 +1,71 @@
+Compiled from "DynamicUniforms.java"
+public class net.minecraft.client.renderer.DynamicUniforms implements java.lang.AutoCloseable {
+  public static final int TRANSFORM_UBO_SIZE;
+  public static final int CHUNK_SECTION_UBO_SIZE;
+  private static final int INITIAL_CAPACITY;
+  private final net.minecraft.client.renderer.DynamicUniformStorage<net.minecraft.client.renderer.DynamicUniforms$Transform> transforms;
+  private final net.minecraft.client.renderer.DynamicUniformStorage<net.minecraft.client.renderer.DynamicUniforms$ChunkSectionInfo> chunkSections;
+  public net.minecraft.client.renderer.DynamicUniforms();
+  public void reset();
+  public void close();
+  public com.mojang.blaze3d.buffers.GpuBufferSlice writeTransform(org.joml.Matrix4fc, org.joml.Vector4fc, org.joml.Vector3fc, org.joml.Matrix4fc);
+  public com.mojang.blaze3d.buffers.GpuBufferSlice[] writeTransforms(net.minecraft.client.renderer.DynamicUniforms$Transform...);
+  public com.mojang.blaze3d.buffers.GpuBufferSlice[] writeChunkSections(net.minecraft.client.renderer.DynamicUniforms$ChunkSectionInfo...);
+  static {};
+}
+Compiled from "DynamicUniforms.java"
+public final class net.minecraft.client.renderer.DynamicUniforms$Transform extends java.lang.Record implements net.minecraft.client.renderer.DynamicUniformStorage$DynamicUniform {
+  private final org.joml.Matrix4fc modelView;
+  private final org.joml.Vector4fc colorModulator;
+  private final org.joml.Vector3fc modelOffset;
+  private final org.joml.Matrix4fc textureMatrix;
+  public net.minecraft.client.renderer.DynamicUniforms$Transform(org.joml.Matrix4fc, org.joml.Vector4fc, org.joml.Vector3fc, org.joml.Matrix4fc);
+  public void write(java.nio.ByteBuffer);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public org.joml.Matrix4fc modelView();
+  public org.joml.Vector4fc colorModulator();
+  public org.joml.Vector3fc modelOffset();
+  public org.joml.Matrix4fc textureMatrix();
+}
+Compiled from "RenderPass.java"
+public interface com.mojang.blaze3d.systems.RenderPass extends java.lang.AutoCloseable {
+  public abstract void pushDebugGroup(java.util.function.Supplier<java.lang.String>);
+  public abstract void popDebugGroup();
+  public abstract void setPipeline(com.mojang.blaze3d.pipeline.RenderPipeline);
+  public abstract void bindTexture(java.lang.String, com.mojang.blaze3d.textures.GpuTextureView, com.mojang.blaze3d.textures.GpuSampler);
+  public abstract void setUniform(java.lang.String, com.mojang.blaze3d.buffers.GpuBuffer);
+  public abstract void setUniform(java.lang.String, com.mojang.blaze3d.buffers.GpuBufferSlice);
+  public abstract void enableScissor(int, int, int, int);
+  public abstract void disableScissor();
+  public abstract void setVertexBuffer(int, com.mojang.blaze3d.buffers.GpuBuffer);
+  public abstract void setIndexBuffer(com.mojang.blaze3d.buffers.GpuBuffer, com.mojang.blaze3d.vertex.VertexFormat$IndexType);
+  public abstract void drawIndexed(int, int, int, int);
+  public abstract <T> void drawMultipleIndexed(java.util.Collection<com.mojang.blaze3d.systems.RenderPass$Draw<T>>, com.mojang.blaze3d.buffers.GpuBuffer, com.mojang.blaze3d.vertex.VertexFormat$IndexType, java.util.Collection<java.lang.String>, T);
+  public abstract void draw(int, int);
+  public abstract void close();
+}
+Compiled from "CommandEncoder.java"
+public interface com.mojang.blaze3d.systems.CommandEncoder {
+  public abstract com.mojang.blaze3d.systems.RenderPass createRenderPass(java.util.function.Supplier<java.lang.String>, com.mojang.blaze3d.textures.GpuTextureView, java.util.OptionalInt);
+  public abstract com.mojang.blaze3d.systems.RenderPass createRenderPass(java.util.function.Supplier<java.lang.String>, com.mojang.blaze3d.textures.GpuTextureView, java.util.OptionalInt, com.mojang.blaze3d.textures.GpuTextureView, java.util.OptionalDouble);
+  public abstract void clearColorTexture(com.mojang.blaze3d.textures.GpuTexture, int);
+  public abstract void clearColorAndDepthTextures(com.mojang.blaze3d.textures.GpuTexture, int, com.mojang.blaze3d.textures.GpuTexture, double);
+  public abstract void clearColorAndDepthTextures(com.mojang.blaze3d.textures.GpuTexture, int, com.mojang.blaze3d.textures.GpuTexture, double, int, int, int, int);
+  public abstract void clearDepthTexture(com.mojang.blaze3d.textures.GpuTexture, double);
+  public abstract void writeToBuffer(com.mojang.blaze3d.buffers.GpuBufferSlice, java.nio.ByteBuffer);
+  public abstract com.mojang.blaze3d.buffers.GpuBuffer$MappedView mapBuffer(com.mojang.blaze3d.buffers.GpuBuffer, boolean, boolean);
+  public abstract com.mojang.blaze3d.buffers.GpuBuffer$MappedView mapBuffer(com.mojang.blaze3d.buffers.GpuBufferSlice, boolean, boolean);
+  public abstract void copyToBuffer(com.mojang.blaze3d.buffers.GpuBufferSlice, com.mojang.blaze3d.buffers.GpuBufferSlice);
+  public abstract void writeToTexture(com.mojang.blaze3d.textures.GpuTexture, com.mojang.blaze3d.platform.NativeImage);
+  public abstract void writeToTexture(com.mojang.blaze3d.textures.GpuTexture, com.mojang.blaze3d.platform.NativeImage, int, int, int, int, int, int, int, int);
+  public abstract void writeToTexture(com.mojang.blaze3d.textures.GpuTexture, java.nio.ByteBuffer, com.mojang.blaze3d.platform.NativeImage$Format, int, int, int, int, int, int);
+  public abstract void copyTextureToBuffer(com.mojang.blaze3d.textures.GpuTexture, com.mojang.blaze3d.buffers.GpuBuffer, long, java.lang.Runnable, int);
+  public abstract void copyTextureToBuffer(com.mojang.blaze3d.textures.GpuTexture, com.mojang.blaze3d.buffers.GpuBuffer, long, java.lang.Runnable, int, int, int, int, int);
+  public abstract void copyTextureToTexture(com.mojang.blaze3d.textures.GpuTexture, com.mojang.blaze3d.textures.GpuTexture, int, int, int, int, int, int, int);
+  public abstract void presentTexture(com.mojang.blaze3d.textures.GpuTextureView);
+  public abstract com.mojang.blaze3d.buffers.GpuFence createFence();
+  public abstract com.mojang.blaze3d.systems.GpuQuery timerQueryBegin();
+  public abstract void timerQueryEnd(com.mojang.blaze3d.systems.GpuQuery);
+}

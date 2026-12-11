@@ -1,0 +1,488 @@
+Compiled from "PostPass.java"
+public class net.minecraft.client.renderer.PostPass implements java.lang.AutoCloseable {
+  private static final int UBO_SIZE_PER_SAMPLER;
+
+  private final java.lang.String name;
+
+  private final com.mojang.blaze3d.pipeline.RenderPipeline pipeline;
+
+  private final net.minecraft.resources.Identifier outputTargetId;
+
+  private final java.util.Map<java.lang.String, com.mojang.blaze3d.buffers.GpuBuffer> customUniforms;
+
+  private final net.minecraft.client.renderer.MappableRingBuffer infoUbo;
+
+  private final java.util.List<net.minecraft.client.renderer.PostPass$Input> inputs;
+
+  public net.minecraft.client.renderer.PostPass(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, java.util.Map<java.lang.String, java.util.List<net.minecraft.client.renderer.UniformValue>>, java.util.List<net.minecraft.client.renderer.PostPass$Input>);
+    Code:
+       0: aload_0
+       1: invokespecial #66                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #68                 // class java/util/HashMap
+       8: dup
+       9: invokespecial #69                 // Method java/util/HashMap."<init>":()V
+      12: putfield      #71                 // Field customUniforms:Ljava/util/Map;
+      15: aload_0
+      16: aload_1
+      17: putfield      #73                 // Field pipeline:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      20: aload_0
+      21: aload_1
+      22: invokevirtual #79                 // Method com/mojang/blaze3d/pipeline/RenderPipeline.getLocation:()Lnet/minecraft/resources/Identifier;
+      25: invokevirtual #85                 // Method net/minecraft/resources/Identifier.toString:()Ljava/lang/String;
+      28: putfield      #87                 // Field name:Ljava/lang/String;
+      31: aload_0
+      32: aload_2
+      33: putfield      #89                 // Field outputTargetId:Lnet/minecraft/resources/Identifier;
+      36: aload_0
+      37: aload         4
+      39: putfield      #91                 // Field inputs:Ljava/util/List;
+      42: aload_3
+      43: invokeinterface #95,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      48: invokeinterface #101,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      53: astore        5
+      55: aload         5
+      57: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      62: ifeq          305
+      65: aload         5
+      67: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      72: checkcast     #21                 // class java/util/Map$Entry
+      75: astore        6
+      77: aload         6
+      79: invokeinterface #116,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      84: checkcast     #103                // class java/util/List
+      87: astore        7
+      89: aload         7
+      91: invokeinterface #119,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      96: ifeq          102
+      99: goto          55
+     102: new           #121                // class com/mojang/blaze3d/buffers/Std140SizeCalculator
+     105: dup
+     106: invokespecial #122                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator."<init>":()V
+     109: astore        8
+     111: aload         7
+     113: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     118: astore        9
+     120: aload         9
+     122: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     127: ifeq          154
+     130: aload         9
+     132: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     137: checkcast     #125                // class net/minecraft/client/renderer/UniformValue
+     140: astore        10
+     142: aload         10
+     144: aload         8
+     146: invokeinterface #129,  2          // InterfaceMethod net/minecraft/client/renderer/UniformValue.addSize:(Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;)V
+     151: goto          120
+     154: aload         8
+     156: invokevirtual #133                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.get:()I
+     159: istore        9
+     161: invokestatic  #139                // Method org/lwjgl/system/MemoryStack.stackPush:()Lorg/lwjgl/system/MemoryStack;
+     164: astore        10
+     166: aload         10
+     168: iload         9
+     170: invokestatic  #145                // Method com/mojang/blaze3d/buffers/Std140Builder.onStack:(Lorg/lwjgl/system/MemoryStack;I)Lcom/mojang/blaze3d/buffers/Std140Builder;
+     173: astore        11
+     175: aload         7
+     177: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     182: astore        12
+     184: aload         12
+     186: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     191: ifeq          218
+     194: aload         12
+     196: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     201: checkcast     #125                // class net/minecraft/client/renderer/UniformValue
+     204: astore        13
+     206: aload         13
+     208: aload         11
+     210: invokeinterface #149,  2          // InterfaceMethod net/minecraft/client/renderer/UniformValue.writeTo:(Lcom/mojang/blaze3d/buffers/Std140Builder;)V
+     215: goto          184
+     218: aload_0
+     219: getfield      #71                 // Field customUniforms:Ljava/util/Map;
+     222: aload         6
+     224: invokeinterface #152,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     229: checkcast     #154                // class java/lang/String
+     232: invokestatic  #160                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+     235: aload_0
+     236: aload         6
+     238: invokedynamic #177,  0            // InvokeDynamic #0:get:(Lnet/minecraft/client/renderer/PostPass;Ljava/util/Map$Entry;)Ljava/util/function/Supplier;
+     243: sipush        128
+     246: aload         11
+     248: invokevirtual #180                // Method com/mojang/blaze3d/buffers/Std140Builder.get:()Ljava/nio/ByteBuffer;
+     251: invokeinterface #186,  4          // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createBuffer:(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;
+     256: invokeinterface #190,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     261: pop
+     262: aload         10
+     264: ifnull        302
+     267: aload         10
+     269: invokevirtual #193                // Method org/lwjgl/system/MemoryStack.close:()V
+     272: goto          302
+     275: astore        11
+     277: aload         10
+     279: ifnull        299
+     282: aload         10
+     284: invokevirtual #193                // Method org/lwjgl/system/MemoryStack.close:()V
+     287: goto          299
+     290: astore        12
+     292: aload         11
+     294: aload         12
+     296: invokevirtual #197                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     299: aload         11
+     301: athrow
+     302: goto          55
+     305: aload_0
+     306: new           #199                // class net/minecraft/client/renderer/MappableRingBuffer
+     309: dup
+     310: aload_0
+     311: invokedynamic #206,  0            // InvokeDynamic #1:get:(Lnet/minecraft/client/renderer/PostPass;)Ljava/util/function/Supplier;
+     316: sipush        130
+     319: aload         4
+     321: invokeinterface #209,  1          // InterfaceMethod java/util/List.size:()I
+     326: iconst_1
+     327: iadd
+     328: getstatic     #211                // Field UBO_SIZE_PER_SAMPLER:I
+     331: imul
+     332: invokespecial #214                // Method net/minecraft/client/renderer/MappableRingBuffer."<init>":(Ljava/util/function/Supplier;II)V
+     335: putfield      #216                // Field infoUbo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+     338: return
+    Exception table:
+       from    to  target type
+         166   262   275   Class java/lang/Throwable
+         282   287   290   Class java/lang/Throwable
+
+  public void addToFrame(com.mojang.blaze3d.framegraph.FrameGraphBuilder, java.util.Map<net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.ResourceHandle<com.mojang.blaze3d.pipeline.RenderTarget>>, com.mojang.blaze3d.buffers.GpuBufferSlice);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #87                 // Field name:Ljava/lang/String;
+       5: invokevirtual #245                // Method com/mojang/blaze3d/framegraph/FrameGraphBuilder.addPass:(Ljava/lang/String;)Lcom/mojang/blaze3d/framegraph/FramePass;
+       8: astore        4
+      10: aload_0
+      11: getfield      #91                 // Field inputs:Ljava/util/List;
+      14: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      19: astore        5
+      21: aload         5
+      23: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      28: ifeq          56
+      31: aload         5
+      33: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      38: checkcast     #19                 // class net/minecraft/client/renderer/PostPass$Input
+      41: astore        6
+      43: aload         6
+      45: aload         4
+      47: aload_2
+      48: invokeinterface #253,  3          // InterfaceMethod net/minecraft/client/renderer/PostPass$Input.addToPass:(Lcom/mojang/blaze3d/framegraph/FramePass;Ljava/util/Map;)V
+      53: goto          21
+      56: aload_2
+      57: aload_0
+      58: getfield      #89                 // Field outputTargetId:Lnet/minecraft/resources/Identifier;
+      61: aload         4
+      63: invokedynamic #265,  0            // InvokeDynamic #2:apply:(Lcom/mojang/blaze3d/framegraph/FramePass;)Ljava/util/function/BiFunction;
+      68: invokeinterface #269,  3          // InterfaceMethod java/util/Map.computeIfPresent:(Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+      73: checkcast     #271                // class com/mojang/blaze3d/resource/ResourceHandle
+      76: astore        5
+      78: aload         5
+      80: ifnonnull     103
+      83: new           #273                // class java/lang/IllegalStateException
+      86: dup
+      87: aload_0
+      88: getfield      #89                 // Field outputTargetId:Lnet/minecraft/resources/Identifier;
+      91: invokestatic  #277                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      94: invokedynamic #289,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      99: invokespecial #292                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     102: athrow
+     103: aload         4
+     105: aload_0
+     106: aload         5
+     108: aload_3
+     109: aload_2
+     110: invokedynamic #302,  0            // InvokeDynamic #4:run:(Lnet/minecraft/client/renderer/PostPass;Lcom/mojang/blaze3d/resource/ResourceHandle;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Ljava/util/Map;)Ljava/lang/Runnable;
+     115: invokeinterface #306,  2          // InterfaceMethod com/mojang/blaze3d/framegraph/FramePass.executes:(Ljava/lang/Runnable;)V
+     120: return
+
+  public void close();
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field customUniforms:Ljava/util/Map;
+       4: invokeinterface #320,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokeinterface #323,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      14: astore_1
+      15: aload_1
+      16: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          41
+      24: aload_1
+      25: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #29                 // class com/mojang/blaze3d/buffers/GpuBuffer
+      33: astore_2
+      34: aload_2
+      35: invokevirtual #324                // Method com/mojang/blaze3d/buffers/GpuBuffer.close:()V
+      38: goto          15
+      41: aload_0
+      42: getfield      #216                // Field infoUbo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+      45: invokevirtual #325                // Method net/minecraft/client/renderer/MappableRingBuffer.close:()V
+      48: return
+
+  private void method_67884(com.mojang.blaze3d.resource.ResourceHandle, com.mojang.blaze3d.buffers.GpuBufferSlice, java.util.Map);
+    Code:
+       0: aload_1
+       1: invokeinterface #329,  1          // InterfaceMethod com/mojang/blaze3d/resource/ResourceHandle.get:()Ljava/lang/Object;
+       6: checkcast     #331                // class com/mojang/blaze3d/pipeline/RenderTarget
+       9: astore        4
+      11: invokestatic  #334                // Method com/mojang/blaze3d/systems/RenderSystem.backupProjectionMatrix:()V
+      14: aload_2
+      15: getstatic     #340                // Field com/mojang/blaze3d/ProjectionType.ORTHOGRAPHIC:Lcom/mojang/blaze3d/ProjectionType;
+      18: invokestatic  #344                // Method com/mojang/blaze3d/systems/RenderSystem.setProjectionMatrix:(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/ProjectionType;)V
+      21: invokestatic  #160                // Method com/mojang/blaze3d/systems/RenderSystem.getDevice:()Lcom/mojang/blaze3d/systems/GpuDevice;
+      24: invokeinterface #348,  1          // InterfaceMethod com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder:()Lcom/mojang/blaze3d/systems/CommandEncoder;
+      29: astore        5
+      31: invokestatic  #352                // Method com/mojang/blaze3d/systems/RenderSystem.getSamplerCache:()Lcom/mojang/blaze3d/systems/SamplerCache;
+      34: astore        6
+      36: aload_0
+      37: getfield      #91                 // Field inputs:Ljava/util/List;
+      40: invokeinterface #356,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      45: aload_3
+      46: aload         6
+      48: invokedynamic #368,  0            // InvokeDynamic #5:apply:(Ljava/util/Map;Lcom/mojang/blaze3d/systems/SamplerCache;)Ljava/util/function/Function;
+      53: invokeinterface #373,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      58: invokeinterface #377,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      63: astore        7
+      65: aload         5
+      67: aload_0
+      68: getfield      #216                // Field infoUbo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+      71: invokevirtual #381                // Method net/minecraft/client/renderer/MappableRingBuffer.currentBuffer:()Lcom/mojang/blaze3d/buffers/GpuBuffer;
+      74: iconst_0
+      75: iconst_1
+      76: invokeinterface #387,  4          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.mapBuffer:(Lcom/mojang/blaze3d/buffers/GpuBuffer;ZZ)Lcom/mojang/blaze3d/buffers/GpuBuffer$MappedView;
+      81: astore        8
+      83: aload         8
+      85: invokeinterface #390,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.data:()Ljava/nio/ByteBuffer;
+      90: invokestatic  #394                // Method com/mojang/blaze3d/buffers/Std140Builder.intoBuffer:(Ljava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/Std140Builder;
+      93: astore        9
+      95: aload         9
+      97: aload         4
+      99: getfield      #397                // Field com/mojang/blaze3d/pipeline/RenderTarget.width:I
+     102: i2f
+     103: aload         4
+     105: getfield      #400                // Field com/mojang/blaze3d/pipeline/RenderTarget.height:I
+     108: i2f
+     109: invokevirtual #404                // Method com/mojang/blaze3d/buffers/Std140Builder.putVec2:(FF)Lcom/mojang/blaze3d/buffers/Std140Builder;
+     112: pop
+     113: aload         7
+     115: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     120: astore        10
+     122: aload         10
+     124: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     129: ifeq          173
+     132: aload         10
+     134: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     139: checkcast     #13                 // class net/minecraft/client/renderer/PostPass$InputTexture
+     142: astore        11
+     144: aload         9
+     146: aload         11
+     148: getfield      #408                // Field net/minecraft/client/renderer/PostPass$InputTexture.view:Lcom/mojang/blaze3d/textures/GpuTextureView;
+     151: iconst_0
+     152: invokevirtual #414                // Method com/mojang/blaze3d/textures/GpuTextureView.getWidth:(I)I
+     155: i2f
+     156: aload         11
+     158: getfield      #408                // Field net/minecraft/client/renderer/PostPass$InputTexture.view:Lcom/mojang/blaze3d/textures/GpuTextureView;
+     161: iconst_0
+     162: invokevirtual #417                // Method com/mojang/blaze3d/textures/GpuTextureView.getHeight:(I)I
+     165: i2f
+     166: invokevirtual #404                // Method com/mojang/blaze3d/buffers/Std140Builder.putVec2:(FF)Lcom/mojang/blaze3d/buffers/Std140Builder;
+     169: pop
+     170: goto          122
+     173: aload         8
+     175: ifnull        217
+     178: aload         8
+     180: invokeinterface #418,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.close:()V
+     185: goto          217
+     188: astore        9
+     190: aload         8
+     192: ifnull        214
+     195: aload         8
+     197: invokeinterface #418,  1          // InterfaceMethod com/mojang/blaze3d/buffers/GpuBuffer$MappedView.close:()V
+     202: goto          214
+     205: astore        10
+     207: aload         9
+     209: aload         10
+     211: invokevirtual #197                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     214: aload         9
+     216: athrow
+     217: aload         5
+     219: aload_0
+     220: invokedynamic #423,  0            // InvokeDynamic #6:get:(Lnet/minecraft/client/renderer/PostPass;)Ljava/util/function/Supplier;
+     225: aload         4
+     227: invokevirtual #427                // Method com/mojang/blaze3d/pipeline/RenderTarget.getColorTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+     230: invokestatic  #433                // Method java/util/OptionalInt.empty:()Ljava/util/OptionalInt;
+     233: aload         4
+     235: getfield      #437                // Field com/mojang/blaze3d/pipeline/RenderTarget.useDepth:Z
+     238: ifeq          249
+     241: aload         4
+     243: invokevirtual #440                // Method com/mojang/blaze3d/pipeline/RenderTarget.getDepthTextureView:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+     246: goto          250
+     249: aconst_null
+     250: invokestatic  #447                // Method java/util/OptionalDouble.empty:()Ljava/util/OptionalDouble;
+     253: invokeinterface #451,  6          // InterfaceMethod com/mojang/blaze3d/systems/CommandEncoder.createRenderPass:(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalInt;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;
+     258: astore        8
+     260: aload         8
+     262: aload_0
+     263: getfield      #73                 // Field pipeline:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+     266: invokeinterface #457,  2          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setPipeline:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V
+     271: aload         8
+     273: invokestatic  #461                // Method com/mojang/blaze3d/systems/RenderSystem.bindDefaultUniforms:(Lcom/mojang/blaze3d/systems/RenderPass;)V
+     276: aload         8
+     278: ldc_w         #463                // String SamplerInfo
+     281: aload_0
+     282: getfield      #216                // Field infoUbo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+     285: invokevirtual #381                // Method net/minecraft/client/renderer/MappableRingBuffer.currentBuffer:()Lcom/mojang/blaze3d/buffers/GpuBuffer;
+     288: invokeinterface #467,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V
+     293: aload_0
+     294: getfield      #71                 // Field customUniforms:Ljava/util/Map;
+     297: invokeinterface #95,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     302: invokeinterface #101,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     307: astore        9
+     309: aload         9
+     311: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     316: ifeq          361
+     319: aload         9
+     321: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     326: checkcast     #21                 // class java/util/Map$Entry
+     329: astore        10
+     331: aload         8
+     333: aload         10
+     335: invokeinterface #152,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     340: checkcast     #154                // class java/lang/String
+     343: aload         10
+     345: invokeinterface #116,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     350: checkcast     #29                 // class com/mojang/blaze3d/buffers/GpuBuffer
+     353: invokeinterface #467,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.setUniform:(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V
+     358: goto          309
+     361: aload         7
+     363: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     368: astore        9
+     370: aload         9
+     372: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     377: ifeq          422
+     380: aload         9
+     382: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     387: checkcast     #13                 // class net/minecraft/client/renderer/PostPass$InputTexture
+     390: astore        10
+     392: aload         8
+     394: aload         10
+     396: invokevirtual #470                // Method net/minecraft/client/renderer/PostPass$InputTexture.samplerName:()Ljava/lang/String;
+     399: invokedynamic #473,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     404: aload         10
+     406: invokevirtual #475                // Method net/minecraft/client/renderer/PostPass$InputTexture.view:()Lcom/mojang/blaze3d/textures/GpuTextureView;
+     409: aload         10
+     411: invokevirtual #479                // Method net/minecraft/client/renderer/PostPass$InputTexture.sampler:()Lcom/mojang/blaze3d/textures/GpuSampler;
+     414: invokeinterface #483,  4          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.bindTexture:(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V
+     419: goto          370
+     422: aload         8
+     424: iconst_0
+     425: iconst_3
+     426: invokeinterface #487,  3          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.draw:(II)V
+     431: aload         8
+     433: ifnull        475
+     436: aload         8
+     438: invokeinterface #488,  1          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.close:()V
+     443: goto          475
+     446: astore        9
+     448: aload         8
+     450: ifnull        472
+     453: aload         8
+     455: invokeinterface #488,  1          // InterfaceMethod com/mojang/blaze3d/systems/RenderPass.close:()V
+     460: goto          472
+     463: astore        10
+     465: aload         9
+     467: aload         10
+     469: invokevirtual #197                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     472: aload         9
+     474: athrow
+     475: aload_0
+     476: getfield      #216                // Field infoUbo:Lnet/minecraft/client/renderer/MappableRingBuffer;
+     479: invokevirtual #491                // Method net/minecraft/client/renderer/MappableRingBuffer.rotate:()V
+     482: invokestatic  #494                // Method com/mojang/blaze3d/systems/RenderSystem.restoreProjectionMatrix:()V
+     485: aload_0
+     486: getfield      #91                 // Field inputs:Ljava/util/List;
+     489: invokeinterface #123,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     494: astore        8
+     496: aload         8
+     498: invokeinterface #109,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     503: ifeq          529
+     506: aload         8
+     508: invokeinterface #113,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     513: checkcast     #19                 // class net/minecraft/client/renderer/PostPass$Input
+     516: astore        9
+     518: aload         9
+     520: aload_3
+     521: invokeinterface #498,  2          // InterfaceMethod net/minecraft/client/renderer/PostPass$Input.cleanup:(Ljava/util/Map;)V
+     526: goto          496
+     529: return
+    Exception table:
+       from    to  target type
+          83   173   188   Class java/lang/Throwable
+         195   202   205   Class java/lang/Throwable
+         260   431   446   Class java/lang/Throwable
+         453   460   463   Class java/lang/Throwable
+
+  private java.lang.String method_71313();
+    Code:
+       0: aload_0
+       1: getfield      #87                 // Field name:Ljava/lang/String;
+       4: invokedynamic #516,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       9: areturn
+
+  private static net.minecraft.client.renderer.PostPass$InputTexture method_75415(java.util.Map, com.mojang.blaze3d.systems.SamplerCache, net.minecraft.client.renderer.PostPass$Input);
+    Code:
+       0: new           #13                 // class net/minecraft/client/renderer/PostPass$InputTexture
+       3: dup
+       4: aload_2
+       5: invokeinterface #517,  1          // InterfaceMethod net/minecraft/client/renderer/PostPass$Input.samplerName:()Ljava/lang/String;
+      10: aload_2
+      11: aload_0
+      12: invokeinterface #521,  2          // InterfaceMethod net/minecraft/client/renderer/PostPass$Input.texture:(Ljava/util/Map;)Lcom/mojang/blaze3d/textures/GpuTextureView;
+      17: aload_1
+      18: aload_2
+      19: invokeinterface #524,  1          // InterfaceMethod net/minecraft/client/renderer/PostPass$Input.bilinear:()Z
+      24: ifeq          33
+      27: getstatic     #530                // Field com/mojang/blaze3d/textures/FilterMode.LINEAR:Lcom/mojang/blaze3d/textures/FilterMode;
+      30: goto          36
+      33: getstatic     #535                // Field com/mojang/blaze3d/textures/FilterMode.NEAREST:Lcom/mojang/blaze3d/textures/FilterMode;
+      36: invokevirtual #539                // Method com/mojang/blaze3d/systems/SamplerCache.getClampToEdge:(Lcom/mojang/blaze3d/textures/FilterMode;)Lcom/mojang/blaze3d/textures/GpuSampler;
+      39: invokespecial #541                // Method net/minecraft/client/renderer/PostPass$InputTexture."<init>":(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V
+      42: areturn
+
+  private static com.mojang.blaze3d.resource.ResourceHandle method_62256(com.mojang.blaze3d.framegraph.FramePass, net.minecraft.resources.Identifier, com.mojang.blaze3d.resource.ResourceHandle);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokeinterface #545,  2          // InterfaceMethod com/mojang/blaze3d/framegraph/FramePass.readsAndWrites:(Lcom/mojang/blaze3d/resource/ResourceHandle;)Lcom/mojang/blaze3d/resource/ResourceHandle;
+       7: areturn
+
+  private java.lang.String method_71314();
+    Code:
+       0: aload_0
+       1: getfield      #87                 // Field name:Ljava/lang/String;
+       4: invokedynamic #548,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       9: areturn
+
+  private java.lang.String method_71126(java.util.Map$Entry);
+    Code:
+       0: aload_0
+       1: getfield      #87                 // Field name:Ljava/lang/String;
+       4: aload_1
+       5: invokeinterface #152,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      10: checkcast     #154                // class java/lang/String
+      13: invokedynamic #553,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      18: areturn
+
+  static {};
+    Code:
+       0: new           #121                // class com/mojang/blaze3d/buffers/Std140SizeCalculator
+       3: dup
+       4: invokespecial #122                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator."<init>":()V
+       7: invokevirtual #557                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.putVec2:()Lcom/mojang/blaze3d/buffers/Std140SizeCalculator;
+      10: invokevirtual #133                // Method com/mojang/blaze3d/buffers/Std140SizeCalculator.get:()I
+      13: putstatic     #211                // Field UBO_SIZE_PER_SAMPLER:I
+      16: return
+}
