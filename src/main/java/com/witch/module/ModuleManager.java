@@ -195,6 +195,7 @@ public final class ModuleManager {
 		MODULES.add(new MiscModules.MouseSens());
 		MODULES.add(new FootstepsModule());
 		MODULES.add(new GlockModule());
+		MODULES.add(new KnifeModule());
 		MODULES.add(new WatermarkModule());
 		MODULES.add(new ModuleListModule());
 
@@ -218,7 +219,7 @@ public final class ModuleManager {
 						"FOV Changer", "Render Distance"},
 				// efeitos
 				{"EFFECTS", "Particles 3D", "Cosmic FX", "Particles 2D", "Block Outline"},
-				{"AVATAR", "Players Galaxy", "China Hat", "Wings", "Potato Totem", "Straight Swing", "Katana 3D", "Glock 3D", "No Legs", "Fire Head"},
+				{"AVATAR", "Players Galaxy", "China Hat", "Wings", "Potato Totem", "Straight Swing", "Katana 3D", "Glock 3D", "Knife 3D", "No Legs", "Fire Head"},
 				{"SHADERS", "Galaxy", "Elytra Shader", "Glow Items", "Filter", "Mirror Floor", "Better Rain"},
 				// HUD: o que so mostra informacao na tela
 				{"HUD", "Mob Counter", "Nearby Players", "Weather HUD", "Armor HUD", "Coords HUD", "Inventory Counter", "Item Count",
