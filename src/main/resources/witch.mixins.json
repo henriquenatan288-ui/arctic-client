@@ -5,6 +5,7 @@
   "client": [
     "CameraMixin",
     "PacketSendMixin",
+    "SkyColorMixin",
     "LoadingOverlayMixin",
     "LevelLoadingScreenMixin",
     "ConnectScreenMixin",
