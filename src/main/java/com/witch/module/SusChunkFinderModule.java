@@ -141,7 +141,7 @@ public class SusChunkFinderModule extends Module implements EspSource {
 		}
 		if (n.endsWith("_banner") || n.endsWith("_hanging_sign") || n.endsWith("_wall_hanging_sign")
 				|| n.equals("sea_lantern") || n.equals("dried_kelp_block") || n.equals("scaffolding")
-				|| n.equals("copper_block") || n.equals("waxed_copper_block") || n.equals("amethyst_block")
+				|| n.equals("copper_block") || n.equals("waxed_copper_block")
 				|| n.endsWith("_candle") || n.equals("candle") || n.equals("soul_lantern") || n.equals("lantern")) {
 			return 2;
 		}
