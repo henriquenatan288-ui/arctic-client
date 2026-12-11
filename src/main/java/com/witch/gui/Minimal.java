@@ -76,7 +76,7 @@ public final class Minimal {
 
 
 	// ---- rede de constelacoes vermelhas: pontos que derivam devagar e se ligam por linhas finas quando ficam perto ----
-	private static final int NET_N = 46;
+	private static final int NET_N = 34;
 	private static final float[] NBX = new float[NET_N], NBY = new float[NET_N], NVX = new float[NET_N], NVY = new float[NET_N],
 			NPH = new float[NET_N], NSZ = new float[NET_N];
 
@@ -115,14 +115,20 @@ public final class Minimal {
 				float d2 = dx * dx + dy * dy;
 				if (d2 > maxD * maxD) continue;
 				float k = 1f - (float) Math.sqrt(d2) / maxD;
-				devLine(g, Math.round(px[i]), Math.round(py[i]), Math.round(px[j]), Math.round(py[j]), RenderUtil.alpha(RED, 0.34f * k * k * alpha));
+				// uma linha = um unico quad rotacionado (2 px reais de espessura, alfa baixo): barato mesmo em aparelho fraco
+				float len = (float) Math.sqrt(d2);
+				g.pose().pushMatrix();
+				g.pose().translate(px[j], py[j]);
+				g.pose().rotate((float) Math.atan2(dy, dx));
+				g.fill(0, 0, Math.round(len), 2, RenderUtil.alpha(RED, 0.30f * k * k * alpha));
+				g.pose().popMatrix();
 			}
 		}
 		for (int i = 0; i < NET_N; i++) {
 			float tw = 0.65f + 0.35f * (float) Math.sin(sec * (0.8 + NSZ[i]) + NPH[i]);
 			int x = Math.round(px[i]), y = Math.round(py[i]);
 			int r = NSZ[i] > 0.7f ? 2 : 1;
-			RenderUtil.glow(g, x, y, Math.round(gs * (5 + 3 * NSZ[i])), RenderUtil.alpha(RED, 0.07f * tw * alpha));
+			if (NSZ[i] > 0.6f) RenderUtil.glow(g, x, y, Math.round(gs * 6), RenderUtil.alpha(RED, 0.07f * tw * alpha));
 			g.fill(x - r, y - r, x + r + 1, y + r + 1, RenderUtil.alpha(0xFFFF5A5E, 0.85f * tw * alpha));
 		}
 		g.pose().popMatrix();
