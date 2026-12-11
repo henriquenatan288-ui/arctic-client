@@ -28,6 +28,6 @@ public final class ClickGui {
 	}
 
 	public static boolean isClickGui(Screen s) {
-		return s instanceof SelectScreen || s instanceof ClickGuiScreen || s instanceof MeteorGuiScreen || s instanceof CardGuiScreen;
+		return s instanceof SelectScreen || s instanceof ThemesScreen || s instanceof ClickGuiScreen || s instanceof MeteorGuiScreen || s instanceof CardGuiScreen;
 	}
 }

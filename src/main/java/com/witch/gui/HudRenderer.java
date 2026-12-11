@@ -22,12 +22,14 @@ public final class HudRenderer {
 		com.witch.module.SpotifyModule.drawHud(g);
 		com.witch.module.ArmorHudModule.drawHud(g);
 		com.witch.module.WaypointsModule.drawHud(g);
+		com.witch.module.ModuleListModule.drawHud(g);
 		com.witch.module.InfoModules.drawAll(g);
 		com.witch.module.InfoModules.Keystrokes.drawHud(g);
 		com.witch.module.InfoModules.HitMarker.drawHud(g);
 		com.witch.module.InfoModules.LowHealthAlert.drawHud(g);
 		Toasts.draw(g);
 
+		if (com.witch.module.WatermarkModule.drawHud(g)) return;
 		int x = 5 + HudLayout.dx("modules");
 		int y = 5 + HudLayout.dy("modules");
 		int top = y;

@@ -107,8 +107,11 @@ public class SelectScreen extends Screen {
 
 	private void open(int i) {
 		Minecraft mc = Minecraft.getInstance();
-		if (i == 2 || i == 3) {
-			// Settings e Themes: ajustes do GUI (cor, opacidade, estilo); uma tela propria de temas fica para depois
+		if (i == 3) {
+			mc.setScreen(new ThemesScreen());
+			return;
+		}
+		if (i == 2) {
 			var m = ModuleManager.byName("GUI Settings");
 			mc.setScreen(m != null ? ClickGui.list(m) : ClickGui.listDirect());
 			return;

@@ -57,6 +57,15 @@ public class GuiSettingsModule extends Module {
 		return instance != null && instance.menuTheme.get() == 2;
 	}
 
+	/** Aplica um tema (cor principal do GUI + destaque) a partir de um RGB; salvo na config. */
+	public static void setTheme(int rgb) {
+		if (instance == null) return;
+		double v = (double) ((rgb | 0xFF000000) & 0xFFFFFFFFL);
+		instance.accent.fromNumber(v);
+		instance.guiColor.fromNumber(v);
+		com.witch.config.Config.save();
+	}
+
 	public static boolean selectScreen() {
 		return instance == null || instance.selectScreen.get() == 1;
 	}

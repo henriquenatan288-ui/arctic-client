@@ -193,6 +193,9 @@ public final class ModuleManager {
 		MODULES.add(new MiscModules.NoBob());
 		MODULES.add(new MiscModules.EntityDistance());
 		MODULES.add(new MiscModules.MouseSens());
+		MODULES.add(new FootstepsModule());
+		MODULES.add(new WatermarkModule());
+		MODULES.add(new ModuleListModule());
 
 		MODULES.removeIf(m -> !com.witch.Edition.allows(m.name));
 		regroup();
