@@ -21,28 +21,28 @@ public final class ServerSidePanel {
 		int ty = y + pad;
 		ServerData d = l.getSelected() instanceof ServerSelectionList.OnlineServerEntry oe ? oe.getServerData() : null;
 		if (d == null) {
-			FontUtil.draw(g, "Selecione um servidor", tx, ty, 0xFF8C93A6);
+			FontUtil.draw(g, "Selecione um servidor", tx, ty, 0xFF8A8386);
 			return;
 		}
-		FontUtil.draw(g, ModuleRow.fit(d.name, tw), tx, ty, 0xFFF2F5FF);
+		FontUtil.draw(g, ModuleRow.fit(d.name, tw), tx, ty, 0xFFF3EFF0);
 		ty += fh + 3;
-		FontUtil.draw(g, ModuleRow.fit(d.ip, tw), tx, ty, 0xFF8C93A6);
+		FontUtil.draw(g, ModuleRow.fit(d.ip, tw), tx, ty, 0xFF8A8386);
 		ty += fh + 8;
-		g.fill(tx, ty, tx + tw, ty + 1, 0x22FFFFFF);
+		g.fill(tx, ty, tx + tw, ty + 1, 0x33E0262B);
 		ty += 7;
 		if (d.motd != null) {
 			for (String line : d.motd.getString().split("\n", 3)) {
 				if (ty > y + h - fh * 3) break;
-				FontUtil.draw(g, ModuleRow.fit(line, tw), tx, ty, 0xFFD2D8EA);
+				FontUtil.draw(g, ModuleRow.fit(line, tw), tx, ty, 0xFFD8D0D2);
 				ty += fh + 2;
 			}
 		}
 		ty = y + h - pad - fh * 2 - 3;
 		String st = d.status != null ? d.status.getString() : "";
-		if (!st.isEmpty()) FontUtil.draw(g, ModuleRow.fit(st, tw), tx, ty, 0xFF63D8FF);
+		if (!st.isEmpty()) FontUtil.draw(g, ModuleRow.fit(st, tw), tx, ty, 0xFFFF5A5E);
 		ty += fh + 3;
 		String info = (d.ping > 0 ? d.ping + " ms" : "...") + (d.version != null && !d.version.getString().isEmpty()
 				? "  |  " + d.version.getString() : "");
-		FontUtil.draw(g, ModuleRow.fit(info, tw), tx, ty, 0xFF8C93A6);
+		FontUtil.draw(g, ModuleRow.fit(info, tw), tx, ty, 0xFF8A8386);
 	}
 }

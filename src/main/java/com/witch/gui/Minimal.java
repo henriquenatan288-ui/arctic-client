@@ -39,8 +39,8 @@ public final class Minimal {
 		RenderUtil.glow(g, gx, gy, Math.round(h * 0.95f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF7A1216, lt ? 0.55f : 0.10f));
 		int hx = Math.round(w * (0.80f + 0.05f * (float) Math.cos(sec * 0.08)));
 		int hy = Math.round(h * (0.78f + 0.04f * (float) Math.sin(sec * 0.10)));
-		RenderUtil.glow(g, hx, hy, Math.round(h * 0.8f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF22283A, lt ? 0.45f : 0.16f));
-		if (petals) constellations(g, w, h, sec, 0.5f);
+		RenderUtil.glow(g, hx, hy, Math.round(h * 0.8f), RenderUtil.alpha(lt ? 0xFFFFFFFF : 0xFF3A0A0E, lt ? 0.45f : 0.20f));
+		if (petals) network(g, w, h, sec, 1f);
 	}
 
 	// ---- constelacoes: pontos de estrela ligados por linhas finas, flutuando devagar e cintilando ----
@@ -72,6 +72,60 @@ public final class Minimal {
 			CSC[c] = 0.55f + r.nextFloat() * 0.5f;
 			CPH[c] = r.nextFloat() * 6.28f;
 		}
+	}
+
+
+	// ---- rede de constelacoes vermelhas: pontos que derivam devagar e se ligam por linhas finas quando ficam perto ----
+	private static final int NET_N = 46;
+	private static final float[] NBX = new float[NET_N], NBY = new float[NET_N], NVX = new float[NET_N], NVY = new float[NET_N],
+			NPH = new float[NET_N], NSZ = new float[NET_N];
+
+	static {
+		java.util.Random r = new java.util.Random(404);
+		for (int i = 0; i < NET_N; i++) {
+			NBX[i] = r.nextFloat();
+			NBY[i] = r.nextFloat();
+			float ang = r.nextFloat() * 6.2832f, sp = 0.004f + r.nextFloat() * 0.008f; // fracao da tela por segundo
+			NVX[i] = (float) Math.cos(ang) * sp;
+			NVY[i] = (float) Math.sin(ang) * sp;
+			NPH[i] = r.nextFloat() * 6.28f;
+			NSZ[i] = r.nextFloat();
+		}
+	}
+
+	/** Constelacoes vermelhas se conectando (desenhadas em pixels de tela: linhas de 1 px, sem serrilhado de escala). */
+	public static void network(GuiGraphics g, int w, int h, double sec, float alpha) {
+		if (light()) { constellations(g, w, h, sec, 0.5f); return; }
+		float gs = (float) Math.max(1.0, net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale());
+		float W = w * gs, H = h * gs;
+		float maxD = Math.min(W, H) * 0.26f;
+		float[] px = new float[NET_N], py = new float[NET_N];
+		for (int i = 0; i < NET_N; i++) {
+			float x = (float) (((NBX[i] + NVX[i] * sec) % 1.0 + 1.0) % 1.0);
+			float y = (float) (((NBY[i] + NVY[i] * sec) % 1.0 + 1.0) % 1.0);
+			px[i] = x * W + (float) Math.sin(sec * 0.3 + NPH[i]) * 6f * gs;
+			py[i] = y * H + (float) Math.cos(sec * 0.27 + NPH[i]) * 6f * gs;
+		}
+		final int RED = 0xFFE0262B;
+		g.pose().pushMatrix();
+		g.pose().scale(1f / gs, 1f / gs);
+		for (int i = 0; i < NET_N; i++) {
+			for (int j = i + 1; j < NET_N; j++) {
+				float dx = px[i] - px[j], dy = py[i] - py[j];
+				float d2 = dx * dx + dy * dy;
+				if (d2 > maxD * maxD) continue;
+				float k = 1f - (float) Math.sqrt(d2) / maxD;
+				devLine(g, Math.round(px[i]), Math.round(py[i]), Math.round(px[j]), Math.round(py[j]), RenderUtil.alpha(RED, 0.34f * k * k * alpha));
+			}
+		}
+		for (int i = 0; i < NET_N; i++) {
+			float tw = 0.65f + 0.35f * (float) Math.sin(sec * (0.8 + NSZ[i]) + NPH[i]);
+			int x = Math.round(px[i]), y = Math.round(py[i]);
+			int r = NSZ[i] > 0.7f ? 2 : 1;
+			RenderUtil.glow(g, x, y, Math.round(gs * (5 + 3 * NSZ[i])), RenderUtil.alpha(RED, 0.07f * tw * alpha));
+			g.fill(x - r, y - r, x + r + 1, y + r + 1, RenderUtil.alpha(0xFFFF5A5E, 0.85f * tw * alpha));
+		}
+		g.pose().popMatrix();
 	}
 
 	/** Linha de 1 pixel de TELA (pose ja em escala 1/guiScale) por trechos horizontais/verticais: nitida e barata. */

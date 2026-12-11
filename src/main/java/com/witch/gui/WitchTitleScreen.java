@@ -56,7 +56,6 @@ public class WitchTitleScreen extends Screen {
 			int px = menuX - 30 - Math.round((1f - pa) * 40f), py = menuY - 74;
 			int pw = itemW + 96, ph = itemH * LABELS.length + 92;
 			float hot = 0.25f + 0.15f * (float) Math.sin(sec * 0.8);
-			ListStyle.panel(g, this, px, py, pw, ph, pa, hot, false);
 		}
 		Minimal.spaced(g, "WELCOME BACK", menuX, menuY - 58 + (1f - ia) * 6f, 0.7f, 3f, Minimal.dim(), ia, false);
 		g.pose().pushMatrix();
@@ -209,7 +208,6 @@ public class WitchTitleScreen extends Screen {
 			{
 				float va = (float) Math.min(1.0, Math.max(0.0, (k - 0.15) / 0.5));
 				int vw = (int) (mw * 1.7f), vx = cx - vw / 2, vy = y - 34;
-				ListStyle.panel(g, skinWidget, vx, vy, vw, groundY + 14 - vy, va * 0.9f, 0.2f + 0.2f * fx, false);
 			}
 			MenuEffects.orbit(g, cx, y + mh / 2, mw, mh, sec, false, fx);
 			Minimal.hairline(g, cx, groundY, mw * 2, 0.9f);
