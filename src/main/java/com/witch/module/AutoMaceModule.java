@@ -22,6 +22,7 @@ public class AutoMaceModule extends Module {
 	private final IntSetting mobs = add(new IntSetting("Mobs (0/1)", 0, 1, 0, ""));
 	private final IntSetting aura = add(new IntSetting("Aura (0/1)", 0, 1, 1, ""));
 	private final IntSetting aimOnly = add(new IntSetting("Aim only (0/1)", 0, 1, 0, ""));
+	private final IntSetting assist = add(new IntSetting("Assist aim: vira a camera pro alvo (0/1)", 0, 1, 0, ""));
 
 	private static final int LOSE_TICKS = 8;   // ticks sem alvo antes de devolver o slot (histerese)
 
@@ -31,6 +32,7 @@ public class AutoMaceModule extends Module {
 	private int noTarget = 0;
 	private boolean smashed = false; // ja atacou nesta queda
 	private int swings = 0, gap = 0;
+	private int busy = 0;         // ticks de folga depois de o jogador usar item (vento, perola...)
 
 	public AutoMaceModule() {
 		super("Auto Mace", Category.UTILITY);
@@ -38,7 +40,7 @@ public class AutoMaceModule extends Module {
 
 	@Override
 	protected void onEnable() {
-		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0; smashed = false; swings = 0; gap = 0;
+		back = -1; swapMenu = -1; swapHotbar = -1; noTarget = 0; smashed = false; swings = 0; gap = 0; busy = 0;
 	}
 
 	@Override
@@ -47,17 +49,32 @@ public class AutoMaceModule extends Module {
 		if (p != null) restore(Minecraft.getInstance(), p);
 	}
 
+	/** O raio da mira DESTE tick (nao o do quadro anterior) atravessa o alvo? Margem pequena pra nao errar por pixel. */
+	private static boolean looksAt(net.minecraft.client.player.LocalPlayer p, LivingEntity le) {
+		var eye = p.getEyePosition();
+		double reach = p.entityInteractionRange() + 0.5;
+		var end = eye.add(p.getLookAngle().scale(reach));
+		var box = le.getBoundingBox().inflate(0.25);
+		return box.contains(eye) || box.clip(eye, end).isPresent();
+	}
+
 	private LivingEntity pick(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
-		if (mc.hitResult instanceof EntityHitResult ehr && ehr.getEntity() instanceof LivingEntity le && valid(p, le)) return le;
-		if (aimOnly.get() == 1) return null;
+		boolean needAim = aimOnly.get() == 1 || assist.get() == 0;
 		LivingEntity best = null;
 		double bd = 1e9;
 		for (LivingEntity le : mc.level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(p.entityInteractionRange() + 1.5))) {
 			if (!valid(p, le)) continue;
+			if (needAim && !looksAt(p, le)) continue;
 			double d = le.getBoundingBox().distanceToSqr(p.getEyePosition());
 			if (d < bd) { bd = d; best = le; }
 		}
 		return best;
+	}
+
+	/** O jogador esta com item de utilidade na mao (vento, perola, foguete): o modulo nao mexe. */
+	private static boolean utilityInHand(net.minecraft.client.player.LocalPlayer p) {
+		var it = p.getMainHandItem();
+		return it.is(Items.WIND_CHARGE) || it.is(Items.ENDER_PEARL) || it.is(Items.FIREWORK_ROCKET);
 	}
 
 	private boolean valid(net.minecraft.client.player.LocalPlayer p, LivingEntity le) {
@@ -124,6 +141,13 @@ public class AutoMaceModule extends Module {
 		Minecraft mc = Minecraft.getInstance();
 		var p = mc.player;
 		if (p == null || mc.level == null || mc.gameMode == null || mc.screen != null) return;
+		// o jogador esta usando item (clique direito, carga de vento, perola...): devolve o slot e nao interfere
+		if (mc.options.keyUse.isDown() || p.isUsingItem()) busy = 8;
+		if (busy > 0) {
+			busy--;
+			restore(mc, p);
+			return;
+		}
 		boolean grounded = !p.isAlive() || p.isSpectator() || p.onGround() || p.isFallFlying() || p.getAbilities().flying;
 		if (grounded) {
 			smashed = false; swings = 0; gap = 0;
@@ -132,8 +156,9 @@ public class AutoMaceModule extends Module {
 				LivingEntity t = pick(mc, p);
 				if (t != null) {
 					noTarget = 0;
+					if (utilityInHand(p) && !p.getMainHandItem().is(Items.MACE)) return;
 					if (!equip(mc, p)) return;
-					if (!aimedAt(p, t)) { faceTarget(p, t); return; }
+					if (assist.get() == 1 && !looksAt(p, t)) { faceTarget(p, t); return; }
 					if (p.getAttackStrengthScale(0f) >= 0.95f) {
 						mc.gameMode.attack(p, t);
 						p.swing(InteractionHand.MAIN_HAND);
@@ -150,17 +175,21 @@ public class AutoMaceModule extends Module {
 			if (noTarget > LOSE_TICKS) restore(mc, p);
 			return;
 		}
-		// passou da altura minima: ja pega a mace, mesmo sem alvo (o slot so volta ao pousar)
-		if (!equip(mc, p)) return;
+		// passou da altura minima: so pega a mace quando ha alvo na mira (ou ao alcance, com assist aim)
 		LivingEntity le = pick(mc, p);
-		if (le == null) return;
+		if (le == null) {
+			if (++noTarget > LOSE_TICKS) restore(mc, p);
+			return;
+		}
+		if (utilityInHand(p) && !p.getMainHandItem().is(Items.MACE)) return;
+		if (!equip(mc, p)) return;
 		noTarget = 0;
 		// NAO espera o cooldown: trocar de item zera o cooldown de ataque (a mace leva ~1.6 s pra carregar),
 		// entao esperar carga fazia o modulo nunca bater durante a queda. O bonus do smash vem da queda.
 		// Anticheats (Grim, Vulcan...) descartam o hit se a mira que o SERVIDOR conhece nao passa pelo alvo.
 		// Alvo escolhido por proximidade nao esta na mira, entao: vira pra ele neste tick e ataca no proximo,
 		// depois do pacote de rotacao ter sido enviado.
-		if (!aimedAt(p, le)) { faceTarget(p, le); gap = 0; return; }
+		if (assist.get() == 1 && !looksAt(p, le)) { faceTarget(p, le); gap = 0; return; }
 		if (swings > 0 && ++gap < 3) return;
 		mc.gameMode.attack(p, le);
 		p.swing(InteractionHand.MAIN_HAND);
