@@ -13,6 +13,7 @@ public class GuiSettingsModule extends Module {
 	private final IntSetting menuOpacity = add(new IntSetting("Menu opacity", 5, 100, 100, "%"));
 	private final IntSetting menuTheme = add(new IntSetting("Tema do menu (1 escuro, 2 claro)", 1, 2, 1, ""));
 	private final IntSetting style = add(new IntSetting("Estilo do ClickGUI (1 abas e barras, 2 janelas, 3 Card)", 1, 3, 3, ""));
+	private final IntSetting selectScreen = add(new IntSetting("Tela de selecao ao abrir (0/1)", 0, 1, 1, ""));
 	private final IntSetting tooltips = add(new IntSetting("Tooltips (0/1)", 0, 1, 1, ""));
 	private final IntSetting glass = add(new IntSetting("Liquid glass (0/1)", 0, 1, 0, ""));
 	private final IntSetting sounds = add(new IntSetting("Module sounds (0/1)", 0, 1, 1, ""));
@@ -54,6 +55,10 @@ public class GuiSettingsModule extends Module {
 	/** true = telas de inicio/carregamento no tema claro. */
 	public static boolean menuLight() {
 		return instance != null && instance.menuTheme.get() == 2;
+	}
+
+	public static boolean selectScreen() {
+		return instance == null || instance.selectScreen.get() == 1;
 	}
 
 	public static int style() {

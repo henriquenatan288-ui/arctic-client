@@ -42,6 +42,11 @@ public class CardGuiScreen extends Screen {
 	private static final Set<Module> EXPANDED = new HashSet<>();
 	private static final Map<Module, Float> EXP = new HashMap<>();
 
+	/** Abre a proxima instancia ja nesta categoria (usado pela tela de selecao). */
+	public static void focus(Category c) {
+		current = c;
+	}
+
 	private String search = "";
 	private boolean searchFocused;
 	private float scroll, openAnim;
