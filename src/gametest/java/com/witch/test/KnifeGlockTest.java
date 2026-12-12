@@ -76,20 +76,17 @@ public class KnifeGlockTest implements FabricClientGameTest {
 			c.takeScreenshot("o3-outline-3p");
 			c.runOnClient(mc -> log("OUTLINE final hits=" + com.witch.render.GlowItems.hits + " err=" + com.witch.render.GlowItems.lastError));
 			mod(c, "Item Outline", false);
-			// ---- variantes de pegada (modelos so do teste): primeira pessoa ----
-			c.runOnClient(mc -> mc.player.setXRot(15f));
-			for (String base : new String[] {"karambit", "glock"}) {
-				for (int v = 1; v <= 4; v++) {
-					final String nm = base + "_v" + v;
-					cam(c, CameraType.FIRST_PERSON);
-					c.runOnClient(mc -> {
-						var st = new ItemStack(Items.NETHERITE_SWORD);
-						st.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", nm));
-						mc.player.getInventory().setItem(0, st); mc.player.getInventory().setSelectedSlot(0);
-					});
-					c.waitTicks(12);
-					c.takeScreenshot("v-" + nm);
-				}
+			// ---- variantes do glock em 3a pessoa (de frente) ----
+			for (int v = 1; v <= 4; v++) {
+				final String nm = "glock_t" + v;
+				cam(c, CameraType.THIRD_PERSON_FRONT);
+				c.runOnClient(mc -> {
+					var st = new ItemStack(Items.NETHERITE_SWORD);
+					st.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", nm));
+					mc.player.getInventory().setItem(0, st); mc.player.getInventory().setSelectedSlot(0);
+				});
+				c.waitTicks(12);
+				c.takeScreenshot("v-" + nm);
 			}
 			log("FIM");
 		}
