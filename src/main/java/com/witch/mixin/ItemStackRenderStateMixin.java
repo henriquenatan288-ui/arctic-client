@@ -15,5 +15,6 @@ public class ItemStackRenderStateMixin {
 		if (!((Object) cir.getReturnValue() instanceof GalaxyTools.Flag f)) return;
 		f.witch$setGalaxy(GalaxyTools.pendingKind);
 		f.witch$setGlow(GalaxyTools.pendingGlow);
+		f.witch$setCtx(GalaxyTools.pendingCtx);
 	}
 }

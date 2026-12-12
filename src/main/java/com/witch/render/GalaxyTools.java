@@ -26,6 +26,7 @@ public final class GalaxyTools {
 	}
 	/** Glow Items: mesmo esquema (pendente ao montar o item, ativo ao desenhar a camada). */
 	public static boolean pendingGlow;
+	public static net.minecraft.world.item.ItemDisplayContext pendingCtx;
 	public static boolean activeGlow;
 
 	/** Ultimo estado do efeito, mostrado em toast pelo modulo (o usuario nao consegue ler log no celular). */
@@ -207,5 +208,6 @@ public final class GalaxyTools {
 		void witch$setGalaxy(int kind);
 		boolean witch$glow();
 		void witch$setGlow(boolean v);
+		void witch$setCtx(net.minecraft.world.item.ItemDisplayContext c);
 	}
 }
