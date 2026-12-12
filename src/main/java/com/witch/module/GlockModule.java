@@ -44,7 +44,7 @@ public class GlockModule extends Module {
 		lastTicks = drawing ? ticks : 0;
 	}
 
-	private static void shoot(Minecraft mc) {
+	public static void shoot(Minecraft mc) {
 		var p = mc.player;
 		Sfx.play("glock_shot", 0.96f + p.getRandom().nextFloat() * 0.08f, 0.9f);
 		Vec3 look = p.getViewVector(1f).normalize();
