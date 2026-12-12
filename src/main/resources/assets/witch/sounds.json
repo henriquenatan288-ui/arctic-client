@@ -48,5 +48,10 @@
     "sounds": [
       "witch:elytra_alarm"
     ]
+  },
+  "glock_shot": {
+    "sounds": [
+      "witch:glock_shot"
+    ]
   }
 }

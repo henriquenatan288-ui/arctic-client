@@ -1,13 +1,9 @@
 package com.witch.module;
 
-import com.witch.setting.IntSetting;
-
-/** Troca todas as espadas (madeira ate netherite) por uma faca 3D: Karambit ou Kunai. Vale na mao, no chao e no inventario. */
+/** Troca todas as espadas (madeira ate netherite) por uma karambit 3D (modelo de blocos). Vale na mao, no chao e no inventario. */
 public class KnifeModule extends Module {
 	public static volatile boolean on;
 	public static KnifeModule instance;
-
-	public final IntSetting model = add(new IntSetting("Modelo (1 karambit, 2 kunai)", 1, 2, 1, ""));
 
 	public KnifeModule() {
 		super("Knife 3D", Category.AVATAR);
@@ -34,9 +30,8 @@ public class KnifeModule extends Module {
 				default -> { return null; }
 			}
 			var c = stack.copy();
-			String name = instance != null && instance.model.get() == 2 ? "kunai" : "karambit";
 			c.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,
-					net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", name));
+					net.minecraft.resources.Identifier.fromNamespaceAndPath("witch", "karambit"));
 			return c;
 		} catch (Throwable t) {
 			return null;
