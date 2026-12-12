@@ -47,7 +47,6 @@ public class WitchGametest implements FabricClientGameTest {
 			context.takeScreenshot("04-hud");
 			context.runOnClient(mc -> mc.player.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD)));
 			context.waitTicks(10);
-			context.takeScreenshot("13-karambit");
 			context.runOnClient(mc -> { var gm = com.witch.module.ModuleManager.byName("Glow Items"); if (gm != null && !gm.isEnabled()) gm.toggle(); });
 			context.waitTicks(10);
 			context.takeScreenshot("14-glowitem");

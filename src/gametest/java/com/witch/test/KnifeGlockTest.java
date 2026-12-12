@@ -7,7 +7,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Karambit 3D, Glock 3D (+ disparo) e Item Outline: screenshots em primeira/terceira pessoa e no chao. */
+/** Glock 3D (+ disparo) e Item Outline: screenshots em primeira/terceira pessoa e no chao. */
 public class KnifeGlockTest implements FabricClientGameTest {
 	static void log(String s) { System.out.println("WTEST " + s); }
 	static void mod(ClientGameTestContext c, String n, boolean on) {
@@ -31,21 +31,6 @@ public class KnifeGlockTest implements FabricClientGameTest {
 			srv.runCommand("weather clear");
 			c.runOnClient(mc -> { mc.options.hideGui = false; mc.player.setXRot(15f); });
 			c.waitTicks(20);
-
-			// ---- Karambit ----
-			mod(c, "Knife 3D", true);
-			hold(c, Items.NETHERITE_SWORD);
-			c.waitTicks(15);
-			c.takeScreenshot("k1-karambit-1p");
-			cam(c, CameraType.THIRD_PERSON_FRONT); c.waitTicks(8);
-			c.takeScreenshot("k2-karambit-3p");
-			cam(c, CameraType.FIRST_PERSON);
-			srv.runCommand("kill @e[type=item]");
-			srv.runCommand("summon minecraft:item ^ ^ ^1.6 {Item:{id:\"minecraft:netherite_sword\",count:1},PickupDelay:32767,Motion:[0.0,0.0,0.0]}");
-			c.runOnClient(mc -> mc.player.setXRot(60f));
-			c.waitTicks(25);
-			c.takeScreenshot("k3-karambit-ground");
-			mod(c, "Knife 3D", false);
 
 			// ---- Glock ----
 			c.runOnClient(mc -> mc.player.setXRot(15f));

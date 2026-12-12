@@ -18,8 +18,6 @@ public class ItemModelResolverMixin {
 	/** Modo "textura animada" do modulo Galaxy: troca o modelo do item (vale na mao, hotbar, inventario e no chao). */
 	@ModifyVariable(method = "appendItemLayers", at = @At("HEAD"), argsOnly = true, require = 0)
 	private ItemStack witch$swap(ItemStack stack) {
-		ItemStack kn = com.witch.module.KnifeModule.swap(stack);
-		if (kn != null) return kn;
 		ItemStack gl = com.witch.module.GlockModule.swap(stack);
 		if (gl != null) return gl;
 		ItemStack k = com.witch.module.KatanaModule.swap(stack);
