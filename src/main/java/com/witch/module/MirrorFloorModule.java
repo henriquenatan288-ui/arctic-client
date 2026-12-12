@@ -38,7 +38,7 @@ public class MirrorFloorModule extends Module implements EspSource, com.witch.re
 	private long tick;
 
 	public MirrorFloorModule() {
-		super("Mirror Floor", Category.SHADERS);
+		super("Floor Reflections", Category.SHADERS);
 		com.witch.render.MirrorSsr.source = this;
 		com.witch.render.MirrorSsr.init();
 	}

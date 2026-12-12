@@ -14,7 +14,7 @@ public class GlowPlayersModule extends Module {
 	private final IntSetting range = add(new IntSetting("Range", 8, 128, 64, ""));
 
 	public GlowPlayersModule() {
-		super("Glow Players", Category.VISUALS);
+		super("Player Outline", Category.VISUALS);
 		instance = this;
 	}
 

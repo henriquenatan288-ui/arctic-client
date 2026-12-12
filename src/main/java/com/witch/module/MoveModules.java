@@ -134,7 +134,7 @@ public final class MoveModules {
 	}
 
 	public static final class Hover extends Mv {
-		public Hover() { super("Hover"); }
+		public Hover() { super("Air Hover"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || p.onGround() || p.isFallFlying()) return;
 			if (sneakHeld() && jumpHeld()) { var v = p.getDeltaMovement(); vel(p, v.x, 0, v.z); p.fallDistance = 0; }
@@ -171,7 +171,7 @@ public final class MoveModules {
 
 	public static final class Dolphin extends Mv {
 		private final IntSetting s = add(new IntSetting("Speed", 1, 10, 3, ""));
-		public Dolphin() { super("Dolphin"); }
+		public Dolphin() { super("Swim Speed"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || !p.isInWater() || !moving()) return;
 			Vec3 d = dir(p), v = p.getDeltaMovement();
@@ -271,7 +271,7 @@ public final class MoveModules {
 	}
 
 	public static final class Bounce extends Mv {
-		public Bounce() { super("Bounce"); }
+		public Bounce() { super("Landing Bounce"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null) return;
 			if (p.onGround() && !lastGround && lastVy < -0.4 && !sneakHeld()) {
@@ -305,7 +305,7 @@ public final class MoveModules {
 
 	public static final class Slide extends Mv {
 		private final IntSetting s = add(new IntSetting("Slipperiness", 1, 10, 4, ""));
-		public Slide() { super("Slide"); }
+		public Slide() { super("Ice Slide"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || !p.onGround() || moving()) return;
 			var v = p.getDeltaMovement();
@@ -327,7 +327,7 @@ public final class MoveModules {
 
 	public static final class Sink extends Mv {
 		private final IntSetting s = add(new IntSetting("Speed", 1, 10, 3, ""));
-		public Sink() { super("Sink"); }
+		public Sink() { super("Fast Sink"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || !(p.isInWater() || p.isInLava()) || !sneakHeld()) return;
 			var v = p.getDeltaMovement(); vel(p, v.x, -0.05 * s.get(), v.z);
@@ -361,7 +361,7 @@ public final class MoveModules {
 	public static final class Launch extends Mv {
 		private final IntSetting s = add(new IntSetting("Power", 1, 10, 4, ""));
 		private boolean fire;
-		public Launch() { super("Launch"); }
+		public Launch() { super("Launch Up"); }
 		@Override protected void onEnable() { fire = true; }
 		@Override public void onTick() {
 			if (!fire) return;
@@ -409,7 +409,7 @@ public final class MoveModules {
 	}
 
 	public static final class Strafe extends Mv {
-		public Strafe() { super("Strafe"); }
+		public Strafe() { super("Air Strafe"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || p.onGround() || p.isFallFlying() || !moving()) return;
 			Vec3 d = dir(p), v = p.getDeltaMovement();
@@ -420,7 +420,7 @@ public final class MoveModules {
 
 	public static final class Pogo extends Mv {
 		private final IntSetting h = add(new IntSetting("Height", 1, 10, 2, "x"));
-		public Pogo() { super("Pogo"); }
+		public Pogo() { super("Pogo Jump"); }
 		@Override public void onTick() {
 			var p = me(); if (p == null || !p.onGround() || p.isInWater()) return;
 			if (jumpHeld()) { var v = p.getDeltaMovement(); vel(p, v.x, 0.42 * h.get(), v.z); }

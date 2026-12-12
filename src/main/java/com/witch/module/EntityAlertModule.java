@@ -42,7 +42,7 @@ public class EntityAlertModule extends Module implements EspSource {
 	private int cooldown;
 
 	public EntityAlertModule() {
-		super("Entity Alert", Category.VISUALS);
+		super("Villager Finder", Category.VISUALS);
 		instance = this;
 	}
 

@@ -25,7 +25,7 @@ public class GalaxyModule extends Module {
 	private int lastMode = -1;
 
 	public GalaxyModule() {
-		super("Galaxy", Category.VISUALS);
+		super("Galaxy Items", Category.VISUALS);
 		instance = this;
 	}
 

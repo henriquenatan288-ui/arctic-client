@@ -29,7 +29,7 @@ public class OptimizationModule extends Module {
 	private final Properties orig = new Properties();
 
 	public OptimizationModule() {
-		super("Optimization", Category.UTILITY);
+		super("Performance Mode", Category.UTILITY);
 	}
 
 	private static Path backupFile() {

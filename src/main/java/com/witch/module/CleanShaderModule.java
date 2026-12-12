@@ -19,7 +19,7 @@ public class CleanShaderModule extends Module {
 	private boolean warned;
 
 	public CleanShaderModule() {
-		super("Shaders: Clean", Category.SHADERS);
+		super("Clean Shader", Category.SHADERS);
 	}
 
 	private static boolean ours(Identifier id) {

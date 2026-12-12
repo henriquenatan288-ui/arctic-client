@@ -27,7 +27,7 @@ public class BreakWaveModule extends Module implements EspSource {
 	private int lastFeetY = 0;
 
 	public BreakWaveModule() {
-		super("Break Wave", Category.EFFECTS);
+		super("Break Effect", Category.EFFECTS);
 	}
 
 	@Override

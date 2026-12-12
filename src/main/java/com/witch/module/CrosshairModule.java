@@ -21,7 +21,7 @@ public class CrosshairModule extends Module {
 	private final IntSetting thick = add(new IntSetting("Thickness", 1, 3, 1, ""));
 
 	public CrosshairModule() {
-		super("Crosshair", Category.VISUALS);
+		super("Custom Crosshair", Category.VISUALS);
 		instance = this;
 		hook();
 	}

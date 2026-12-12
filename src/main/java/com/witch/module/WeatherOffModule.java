@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 /** Tira chuva e trovoada da sua tela (so visual, o servidor segue com o clima dele). */
 public class WeatherOffModule extends Module {
 	public WeatherOffModule() {
-		super("Weather Off", Category.VISUALS);
+		super("No Weather", Category.VISUALS);
 	}
 
 	@Override

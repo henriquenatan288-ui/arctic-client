@@ -23,7 +23,7 @@ public final class HeldLight {
 	}
 
 	private static boolean enabled() {
-		Module clean = ModuleManager.byName("Shaders: Clean");
+		Module clean = ModuleManager.byName("Clean Shader");
 		if (clean == null || !clean.isEnabled()) return false;
 		for (var s : clean.settings()) {
 			if (s instanceof IntSetting i && i.name.startsWith("Luz na mao")) return i.get() == 1;

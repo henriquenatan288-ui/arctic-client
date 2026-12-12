@@ -22,7 +22,7 @@ public class FrameFixModule extends Module {
 	private int tick;
 
 	public FrameFixModule() {
-		super("Frame Fix", Category.UTILITY);
+		super("FPS Stabilizer", Category.UTILITY);
 	}
 
 	@Override

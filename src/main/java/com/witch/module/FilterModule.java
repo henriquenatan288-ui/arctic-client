@@ -20,7 +20,7 @@ public class FilterModule extends Module {
 	private boolean warned;
 
 	public FilterModule() {
-		super("Filter", Category.VISUALS);
+		super("Color Filter", Category.VISUALS);
 		instance = this;
 	}
 

@@ -11,7 +11,7 @@ public class SpeedModule extends Module {
 	private final IntSetting boost = add(new IntSetting("Boost", 0, 100, 15, "%"));
 
 	public SpeedModule() {
-		super("Speed", Category.MOVEMENT);
+		super("Walk Speed", Category.MOVEMENT);
 	}
 
 	@Override

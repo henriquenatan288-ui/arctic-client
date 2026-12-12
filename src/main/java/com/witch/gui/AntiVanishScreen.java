@@ -47,7 +47,7 @@ public class AntiVanishScreen extends Screen {
 	private int marked = 0;
 
 	public AntiVanishScreen(Screen parent) {
-		super(Component.literal("Anti Vanish"));
+		super(Component.literal("Vanish Revealer"));
 		this.parent = parent;
 	}
 

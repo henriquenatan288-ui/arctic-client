@@ -2,10 +2,10 @@ package com.witch.module;
 
 /** Preset: liga o filtro (preset sombrio) e a poeira ambiente de uma vez (e desliga ao desativar). */
 public class WitchThemeModule extends Module {
-	private static final String[] PARTS = {"Filter", "Ambient Dust"};
+	private static final String[] PARTS = {"Color Filter", "Floating Dust"};
 
 	public WitchThemeModule() {
-		super("Night Theme", Category.VISUALS);
+		super("Night Mood", Category.VISUALS);
 	}
 
 	private static void set(boolean on) {

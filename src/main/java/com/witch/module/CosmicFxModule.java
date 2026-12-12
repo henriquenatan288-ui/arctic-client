@@ -37,7 +37,7 @@ public class CosmicFxModule extends Module implements EspSource {
 	private net.minecraft.resources.Identifier applied;
 
 	public CosmicFxModule() {
-		super("Cosmic FX", Category.EFFECTS);
+		super("Space Effects", Category.EFFECTS);
 		instance = this;
 	}
 

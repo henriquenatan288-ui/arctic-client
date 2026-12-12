@@ -28,7 +28,7 @@ public class SusHoleFinderModule extends Module implements EspSource {
 	private int cooldown = 0;
 
 	public SusHoleFinderModule() {
-		super("Sus Hole Finder", Category.VISUALS);
+		super("Hole Finder", Category.VISUALS);
 	}
 
 	@Override

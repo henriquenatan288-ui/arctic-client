@@ -104,7 +104,7 @@ public final class Config {
 			}
 			for (Map.Entry<String, JsonElement> e : parsed.getAsJsonObject().entrySet()) {
 				if (e.getKey().startsWith("_")) continue;
-				Module m = ModuleManager.byName(e.getKey());
+				Module m = ModuleManager.byName(ModuleRenames.migrate(e.getKey()));
 				if (m == null) continue;
 				try {
 					JsonElement el = e.getValue();

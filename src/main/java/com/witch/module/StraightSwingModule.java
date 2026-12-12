@@ -10,7 +10,7 @@ public class StraightSwingModule extends Module {
 	public final IntSetting angle = add(new IntSetting("Forca do tapa (graus, 80 = normal)", 30, 110, 80, ""));
 
 	public StraightSwingModule() {
-		super("Straight Swing", Category.AVATAR);
+		super("Classic Swing", Category.AVATAR);
 		instance = this;
 	}
 

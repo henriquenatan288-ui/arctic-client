@@ -14,7 +14,7 @@ public class GlowItemsModule extends Module {
 	private String shown;
 
 	public GlowItemsModule() {
-		super("Glow Items", Category.VISUALS);
+		super("Item Outline", Category.VISUALS);
 		instance = this;
 	}
 

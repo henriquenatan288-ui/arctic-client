@@ -9,7 +9,7 @@ public class NametagsModule extends Module {
 	private static NametagsModule instance;
 
 	public NametagsModule() {
-		super("Nametags", Category.VISUALS);
+		super("Health Nametags", Category.VISUALS);
 		instance = this;
 	}
 

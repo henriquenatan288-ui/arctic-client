@@ -19,7 +19,7 @@ public class ElytraShaderModule extends Module {
 	private String shown;
 
 	public ElytraShaderModule() {
-		super("Elytra Shader", Category.VISUALS);
+		super("Galaxy Elytra", Category.VISUALS);
 		instance = this;
 	}
 

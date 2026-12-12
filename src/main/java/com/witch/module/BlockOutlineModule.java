@@ -17,7 +17,7 @@ public class BlockOutlineModule extends Module {
 	private final IntSetting speed = add(new IntSetting("Velocidade (modos 3/4)", 1, 10, 4, ""));
 
 	public BlockOutlineModule() {
-		super("Block Outline", Category.EFFECTS);
+		super("Block Highlight", Category.EFFECTS);
 		instance = this;
 	}
 

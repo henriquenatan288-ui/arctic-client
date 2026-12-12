@@ -15,7 +15,7 @@ public class SkyModule extends Module {
 	private final IntSetting stars = add(new IntSetting("Stars", 0, 100, 70, "%"));
 
 	public SkyModule() {
-		super("Sky", Category.VISUALS);
+		super("Custom Sky", Category.VISUALS);
 		instance = this;
 		color.setHsv(0.57f, 0.55f, 1f); // azul gelo (padrao do plasma)
 	}

@@ -50,7 +50,7 @@ public class AntiVanishModule extends Module {
 	private long alertStarted = 0L;
 
 	public AntiVanishModule() {
-		super("Anti Vanish", Category.UTILITY);
+		super("Vanish Revealer", Category.UTILITY);
 		instance = this;
 	}
 

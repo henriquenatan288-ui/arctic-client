@@ -68,7 +68,7 @@ public class AutoMineModule extends Module {
 	private long tickNo;
 
 	public AutoMineModule() {
-		super("Auto Miner", Category.UTILITY);
+		super("Ore Miner Bot", Category.UTILITY);
 	}
 
 	@Override

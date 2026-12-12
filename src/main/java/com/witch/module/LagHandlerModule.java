@@ -24,7 +24,7 @@ public class LagHandlerModule extends Module {
 	private long since;
 
 	public LagHandlerModule() {
-		super("Lag Handler", Category.MOVEMENT);
+		super("Lag Switch", Category.MOVEMENT);
 		instance = this;
 	}
 

@@ -52,7 +52,7 @@ public class AutoBaseModule extends Module {
 	private final java.util.Set<Long> skipped = new java.util.HashSet<>();
 
 	public AutoBaseModule() {
-		super("Auto Base", Category.UTILITY);
+		super("Area Breaker", Category.UTILITY);
 	}
 
 	@Override

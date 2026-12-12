@@ -213,20 +213,20 @@ public final class ModuleManager {
 	private static void regroup() {
 		String[][] map = {
 				// mundo: ESP, buscadores e camera
-				{"WORLD", "X-Ray Hologram", "Player ESP", "Elytra ESP", "Storage ESP", "Farm ESP", "Tracers", "Ancient Finder", "Sus Finder",
-						"Sus Hole Finder", "Entity Alert", "Chunk Borders", "Waypoints", "Light Level", "Freecam", "FreeLook", "Zoom",
+				{"WORLD", "X-Ray Hologram", "Player ESP", "Elytra ESP", "Storage ESP", "Farm ESP", "Tracers", "Debris Finder", "Sus Finder",
+						"Hole Finder", "Villager Finder", "Chunk Borders", "Waypoints", "Light Level", "Freecam", "FreeLook", "Zoom",
 						"FOV Changer", "Render Distance"},
 				// efeitos
-				{"EFFECTS", "Particles 3D", "Cosmic FX", "Particles 2D", "Block Outline"},
-				{"AVATAR", "Players Galaxy", "China Hat", "Wings", "Potato Totem", "Straight Swing", "Katana 3D", "Glock 3D", "Knife 3D", "No Legs", "Fire Head"},
-				{"SHADERS", "Galaxy", "Elytra Shader", "Glow Items", "Filter", "Mirror Floor", "Better Rain"},
+				{"EFFECTS", "Particles 3D", "Space Effects", "Particles 2D", "Block Highlight"},
+				{"AVATAR", "Galaxy Players", "China Hat", "Wings", "Potato Totem", "Classic Swing", "Katana 3D", "Glock 3D", "Knife 3D", "No Legs", "Flaming Head"},
+				{"SHADERS", "Galaxy Items", "Galaxy Elytra", "Item Outline", "Color Filter", "Floor Reflections", "Rain Ripples"},
 				// HUD: o que so mostra informacao na tela
 				{"HUD", "Mob Counter", "Nearby Players", "Weather HUD", "Armor HUD", "Coords HUD", "Inventory Counter", "Item Count",
 						"Combo Counter", "Hit Marker", "Low Health Alert", "Reach Display", "Target HUD", "Entity Distance"},
 				// combate
 				{"COMBAT", "Auto Anchor", "Auto Crystal", "Auto Mace", "Auto Totem", "Auto Armor", "Surround", "Trigger Bot", "Velocity"},
 				// utilidade
-				{"UTILITY", "Optimization", "Frame Fix", "Auto Mine", "Auto Miner", "Auto Torch"},
+				{"UTILITY", "Performance Mode", "FPS Stabilizer", "Hold Break", "Ore Miner Bot", "Auto Torch"},
 		};
 		for (String[] row : map) {
 			Category c = Category.valueOf(row[0]);

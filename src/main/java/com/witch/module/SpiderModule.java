@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3;
 /** Sobe paredes enquanto voce anda de encontro a elas. Anticheats detectam isso. */
 public class SpiderModule extends Module {
 	public SpiderModule() {
-		super("Spider", Category.MOVEMENT);
+		super("Wall Climb", Category.MOVEMENT);
 	}
 
 	@Override

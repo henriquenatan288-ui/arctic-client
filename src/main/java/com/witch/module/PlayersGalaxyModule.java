@@ -16,7 +16,7 @@ public class PlayersGalaxyModule extends Module {
 	private String shown;
 
 	public PlayersGalaxyModule() {
-		super("Players Galaxy", Category.VISUALS);
+		super("Galaxy Players", Category.VISUALS);
 		instance = this;
 	}
 

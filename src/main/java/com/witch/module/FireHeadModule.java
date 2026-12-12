@@ -17,7 +17,7 @@ public class FireHeadModule extends Module {
 	private int dbg;
 
 	public FireHeadModule() {
-		super("Fire Head", Category.AVATAR);
+		super("Flaming Head", Category.AVATAR);
 	}
 
 	/** overrideLimiter: ignora a opcao "Particulas: reduzidas/minimas" do jogo (no celular ela costuma estar assim e sumia com o fogo). */

@@ -34,7 +34,7 @@ public class BetterRainModule extends Module implements EspSource {
 	private final java.util.Random rnd = new java.util.Random();
 
 	public BetterRainModule() {
-		super("Better Rain", Category.SHADERS);
+		super("Rain Ripples", Category.SHADERS);
 	}
 
 	@Override

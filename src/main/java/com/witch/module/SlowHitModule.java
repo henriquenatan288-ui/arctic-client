@@ -13,7 +13,7 @@ public class SlowHitModule extends Module {
 	private final IntSetting speed = add(new IntSetting("Swing speed", 20, 100, 50, "%"));
 
 	public SlowHitModule() {
-		super("Slow Hit Visual", Category.VISUALS);
+		super("Slow Swing", Category.VISUALS);
 		instance = this;
 	}
 

@@ -41,7 +41,7 @@ public class AncientFinderModule extends Module implements EspSource {
 	private volatile List<int[]> blocks = List.of();
 
 	public AncientFinderModule() {
-		super("Ancient Finder", Category.VISUALS);
+		super("Debris Finder", Category.VISUALS);
 	}
 
 	@Override

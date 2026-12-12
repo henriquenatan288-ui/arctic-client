@@ -135,7 +135,7 @@ public final class MiscModules {
 
 	public static final class CooldownGuard extends Md {
 		private final IntSetting min = add(new IntSetting("Min charge", 50, 100, 90, "%"));
-		public CooldownGuard() { super("Cooldown Guard", Category.COMBAT); }
+		public CooldownGuard() { super("Swing Guard", Category.COMBAT); }
 		@Override public void onTick() {
 			var p = me(); if (p == null) return;
 			if (mc().hitResult instanceof EntityHitResult && p.getAttackStrengthScale(0f) * 100 < min.get()) mc().missTime = 2;
@@ -252,7 +252,7 @@ public final class MiscModules {
 
 	public static final class AutoMine extends Md {
 		private boolean held;
-		public AutoMine() { super("Auto Mine", Category.WORLD); }
+		public AutoMine() { super("Hold Break", Category.WORLD); }
 		@Override public void onTick() { if (me() != null) { mc().options.keyAttack.setDown(true); held = true; } }
 		@Override protected void onDisable() { if (held) mc().options.keyAttack.setDown(false); held = false; }
 	}
@@ -325,7 +325,7 @@ public final class MiscModules {
 
 	public static final class Spinner extends Md {
 		private final IntSetting spd = add(new IntSetting("Speed", 1, 30, 10, ""));
-		public Spinner() { super("Spinner", Category.VISUALS); }
+		public Spinner() { super("Spin Player", Category.VISUALS); }
 		@Override public void onTick() { var p = me(); if (p != null) p.setYRot(p.getYRot() + spd.get()); }
 	}
 

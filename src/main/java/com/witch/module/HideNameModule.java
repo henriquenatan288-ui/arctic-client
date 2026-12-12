@@ -13,7 +13,7 @@ public class HideNameModule extends Module {
 	private static boolean hooked;
 
 	public HideNameModule() {
-		super("Hide Name", Category.VISUALS);
+		super("Hide Scoreboard", Category.VISUALS);
 		instance = this;
 		hook();
 	}

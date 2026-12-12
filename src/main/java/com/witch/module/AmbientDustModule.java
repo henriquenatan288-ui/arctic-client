@@ -15,7 +15,7 @@ public class AmbientDustModule extends Module implements EspSource {
 	private final IntSetting drift = add(new IntSetting("Drift", 1, 10, 3, ""));
 
 	public AmbientDustModule() {
-		super("Ambient Dust", Category.EFFECTS);
+		super("Floating Dust", Category.EFFECTS);
 	}
 
 	@Override
