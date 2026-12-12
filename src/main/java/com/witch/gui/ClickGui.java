@@ -7,9 +7,9 @@ import net.minecraft.client.gui.screens.Screen;
 public final class ClickGui {
 	private ClickGui() {}
 
-	/** Abertura normal (tecla do ClickGUI): tela de selecao se estiver ligada, senao a lista direto. */
+	/** Abertura normal (tecla do ClickGUI): a lista direto. */
 	public static Screen create() {
-		return com.witch.module.GuiSettingsModule.selectScreen() ? new SelectScreen() : listDirect();
+		return listDirect();
 	}
 
 	/** O ClickGUI em si (lista de modulos), no estilo escolhido. */
@@ -28,6 +28,6 @@ public final class ClickGui {
 	}
 
 	public static boolean isClickGui(Screen s) {
-		return s instanceof SelectScreen || s instanceof ThemesScreen || s instanceof ClickGuiScreen || s instanceof MeteorGuiScreen || s instanceof CardGuiScreen;
+		return s instanceof ClickGuiScreen || s instanceof MeteorGuiScreen || s instanceof CardGuiScreen;
 	}
 }

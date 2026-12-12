@@ -61,6 +61,7 @@ public class WitchClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			com.witch.render.HeldLight.update();
+			com.witch.gui.GuiCamera.tick(client);
 			boolean f9 = com.mojang.blaze3d.platform.InputConstants.isKeyDown(client.getWindow(), org.lwjgl.glfw.GLFW.GLFW_KEY_F9);
 			if (f9 && !f9Down) {
 				com.witch.gui.FontUtil.setCustom(!com.witch.gui.FontUtil.isCustom());
