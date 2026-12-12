@@ -55,7 +55,7 @@ public class ItemFeatureRendererMixin {
 			}
 		}
 		if (GalaxyTools.activeGlow) {
-			RenderType t = com.witch.render.GlowItems.type();
+			RenderType t = com.witch.render.GlowItems.type(info.sprite().atlasLocation());
 			if (t != null) return t;
 		}
 		return info.itemRenderType();

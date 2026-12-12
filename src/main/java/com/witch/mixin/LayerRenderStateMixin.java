@@ -47,11 +47,13 @@ public class LayerRenderStateMixin implements GalaxyTools.Flag {
 					RenderType gt = GlowItems.type(q.get(0).sprite().atlasLocation());
 					if (gt != null) {
 						float r = GlowItems.radius();
+						// lista marcadora: o ItemFeatureRenderer escolhe o RenderType POR QUAD (itemRenderType), entao so a lista marcada troca para o shader do contorno
+						List<BakedQuad> marked = new GalaxyTools.GlowQuads(q);
 						for (int i = 0; i < COPIES; i++) {
 							double a = i * (Math.PI * 2.0 / COPIES);
 							pose.pushPose();
 							pose.translate((float) Math.cos(a) * r, (float) Math.sin(a) * r, 0f);
-							collector.submitItem(pose, ctx, light, overlay, outline, tint, q, gt, ItemStackRenderState.FoilType.NONE);
+							collector.submitItem(pose, ctx, light, overlay, outline, tint, marked, gt, ItemStackRenderState.FoilType.NONE);
 							pose.popPose();
 						}
 						GlowItems.hits++;
