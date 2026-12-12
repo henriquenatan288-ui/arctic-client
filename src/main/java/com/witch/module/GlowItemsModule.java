@@ -10,7 +10,7 @@ public class GlowItemsModule extends Module {
 	public static volatile boolean on;
 
 	public final ColorSetting color = add(new ColorSetting("Color", 7));
-	public final com.witch.setting.IntSetting thickness = add(new com.witch.setting.IntSetting("Espessura (1 fina ... 6)", 1, 6, 2, ""));
+	public final com.witch.setting.IntSetting thickness = add(new com.witch.setting.IntSetting("Espessura (1 fina ... 8)", 1, 8, 3, ""));
 	private String shown;
 
 	public GlowItemsModule() {
@@ -43,18 +43,18 @@ public class GlowItemsModule extends Module {
 		String err = GlowItems.lastError;
 		if (err != null && !err.equals(errShown)) {
 			errShown = err;
-			Toasts.push("Glow Items: erro no contorno: " + err, false);
+			Toasts.push("Item Outline: erro no contorno: " + err, false);
 		} else if (GlowItems.hits > 0 && !okShown) {
 			okShown = true;
-			Toasts.push("Glow Items: contorno desenhando", true);
+			Toasts.push("Item Outline: contorno desenhando", true);
 		} else if (GlowItems.hits == 0 && !hintShown && now - since > 6000L && GlowItems.statusOk) {
 			hintShown = true;
-			Toasts.push("Glow Items: shader ok, mas nenhum contorno desenhado (segure uma espada; se nada aparecer o mixin nao entrou)", false);
+			Toasts.push("Item Outline: shader ok, mas nenhum contorno desenhado (segure uma espada; se nada aparecer o mixin nao entrou)", false);
 		}
 		String st = GlowItems.status;
 		if (st != null && !st.equals(shown)) {
 			shown = st;
-			Toasts.push("Glow Items: " + st, GlowItems.statusOk);
+			Toasts.push("Item Outline: " + st, GlowItems.statusOk);
 		}
 	}
 }

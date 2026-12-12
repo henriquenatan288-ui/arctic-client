@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  */
 @Mixin(ItemStackRenderState.LayerRenderState.class)
 public class LayerRenderStateMixin implements GalaxyTools.Flag {
-	private static final int COPIES = 8;
+	private static final int COPIES = 12;
 
 	@Shadow private List<BakedQuad> quads;
 
