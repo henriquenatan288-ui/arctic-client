@@ -50,17 +50,17 @@ public class GlockModule extends Module {
 		Vec3 look = p.getViewVector(1f).normalize();
 		Vec3 right = look.cross(new Vec3(0, 1, 0));
 		right = right.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : right.normalize();
-		Vec3 m = p.getEyePosition(1f).add(look.scale(0.95)).add(right.scale(0.22)).add(0, -0.16, 0);
+		Vec3 m = p.getEyePosition(1f).add(look.scale(0.95)).add(right.scale(0.30)).add(0, -0.24, 0);
 		var lv = mc.level;
 		var r = p.getRandom();
-		for (int i = 0; i < 3; i++) {
-			lv.addParticle(ParticleTypes.FLAME, m.x, m.y, m.z, look.x * 0.12 + (r.nextDouble() - 0.5) * 0.03, look.y * 0.12 + (r.nextDouble() - 0.5) * 0.03, look.z * 0.12 + (r.nextDouble() - 0.5) * 0.03);
+		for (int i = 0; i < 2; i++) {
+			lv.addParticle(ParticleTypes.FLAME, m.x, m.y, m.z, look.x * 0.10 + (r.nextDouble() - 0.5) * 0.02, look.y * 0.10 + (r.nextDouble() - 0.5) * 0.02, look.z * 0.10 + (r.nextDouble() - 0.5) * 0.02);
 		}
-		for (int i = 0; i < 6; i++) {
-			lv.addParticle(ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, look.x * 0.35 + (r.nextDouble() - 0.5) * 0.25, look.y * 0.35 + (r.nextDouble() - 0.5) * 0.25, look.z * 0.35 + (r.nextDouble() - 0.5) * 0.25);
+		for (int i = 0; i < 8; i++) {
+			lv.addParticle(ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, look.x * 0.40 + (r.nextDouble() - 0.5) * 0.22, look.y * 0.40 + (r.nextDouble() - 0.5) * 0.22, look.z * 0.40 + (r.nextDouble() - 0.5) * 0.22);
 		}
-		for (int i = 0; i < 4; i++) {
-			lv.addParticle(ParticleTypes.SMOKE, m.x, m.y, m.z, look.x * 0.05 + (r.nextDouble() - 0.5) * 0.04, 0.02 + r.nextDouble() * 0.03, look.z * 0.05 + (r.nextDouble() - 0.5) * 0.04);
+		for (int i = 0; i < 2; i++) {
+			lv.addParticle(ParticleTypes.POOF, m.x, m.y, m.z, look.x * 0.04, 0.01 + r.nextDouble() * 0.015, look.z * 0.04);
 		}
 	}
 

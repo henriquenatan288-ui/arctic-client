@@ -30,7 +30,7 @@ void main() {
     }
     float t = GameTime * 1200.0 * 8.0;
     float pulse = 0.93 + 0.07 * sin(t * 2.5);
-    vec3 col = mix(vec3(GLOW_R, GLOW_G, GLOW_B), vec3(1.0), 0.8) * 1.45 * pulse;
+    vec3 col = mix(vec3(GLOW_R, GLOW_G, GLOW_B), vec3(1.0), 0.22) * 1.3 * pulse;
     vec4 color = vec4(col, 1.0) * ColorModulator;
     fragColor = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 }

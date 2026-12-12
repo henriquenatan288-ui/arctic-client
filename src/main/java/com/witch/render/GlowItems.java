@@ -18,7 +18,7 @@ public final class GlowItems {
 	/** Raio do contorno no espaco do item (1 unidade = o item inteiro; 1 texel de 16 = 0.0625). */
 	public static float radius() {
 		var m = com.witch.module.GlowItemsModule.instance;
-		return 0.032f * (m == null ? 3 : m.thickness.get());
+		return 0.022f * (m == null ? 2 : m.thickness.get());
 	}
 
 	/** Diagnostico (mostrado em toast pelo modulo): copias desenhadas e ultimo erro do contorno. */

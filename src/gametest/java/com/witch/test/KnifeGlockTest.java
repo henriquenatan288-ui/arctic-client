@@ -37,11 +37,12 @@ public class KnifeGlockTest implements FabricClientGameTest {
 			hold(c, Items.NETHERITE_SWORD);
 			c.waitTicks(15);
 			c.takeScreenshot("k1-karambit-1p");
-			cam(c, CameraType.THIRD_PERSON_BACK); c.waitTicks(8);
+			cam(c, CameraType.THIRD_PERSON_FRONT); c.waitTicks(8);
 			c.takeScreenshot("k2-karambit-3p");
 			cam(c, CameraType.FIRST_PERSON);
-			srv.runCommand("summon minecraft:item ~ ~1 ~2 {Item:{id:\"minecraft:netherite_sword\",count:1},PickupDelay:32767}");
-			c.runOnClient(mc -> mc.player.setXRot(45f));
+			srv.runCommand("kill @e[type=item]");
+			srv.runCommand("summon minecraft:item ^ ^ ^1.6 {Item:{id:\"minecraft:netherite_sword\",count:1},PickupDelay:32767,Motion:[0.0,0.0,0.0]}");
+			c.runOnClient(mc -> mc.player.setXRot(60f));
 			c.waitTicks(25);
 			c.takeScreenshot("k3-karambit-ground");
 			mod(c, "Knife 3D", false);
@@ -52,7 +53,7 @@ public class KnifeGlockTest implements FabricClientGameTest {
 			hold(c, Items.BOW);
 			c.waitTicks(15);
 			c.takeScreenshot("g1-glock-1p");
-			cam(c, CameraType.THIRD_PERSON_BACK); c.waitTicks(8);
+			cam(c, CameraType.THIRD_PERSON_FRONT); c.waitTicks(8);
 			c.takeScreenshot("g2-glock-3p");
 			cam(c, CameraType.FIRST_PERSON);
 			c.runOnClient(mc -> com.witch.module.GlockModule.shoot(mc));
@@ -71,7 +72,7 @@ public class KnifeGlockTest implements FabricClientGameTest {
 			c.runOnClient(mc -> mc.player.setXRot(45f));
 			c.waitTicks(10);
 			c.takeScreenshot("o2-outline-ground");
-			cam(c, CameraType.THIRD_PERSON_BACK); c.waitTicks(8);
+			cam(c, CameraType.THIRD_PERSON_FRONT); c.waitTicks(8);
 			c.takeScreenshot("o3-outline-3p");
 			c.runOnClient(mc -> log("OUTLINE final hits=" + com.witch.render.GlowItems.hits + " err=" + com.witch.render.GlowItems.lastError));
 			log("FIM");
