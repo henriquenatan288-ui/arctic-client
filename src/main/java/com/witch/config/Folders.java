@@ -42,7 +42,7 @@ public final class Folders {
 	public static void init() {
 		readme(get("musicas"), "Coloque aqui suas musicas (.mp3, .ogg, .wav). Elas aparecem na tela de musicas do Card Client e no widget Spotify.\n"
 				+ "Pode trocar o mod a vontade: esta pasta e seus arquivos nao sao apagados.\n");
-		readme(get("placas"), "Coloque aqui um .png ou .jpg. O Sus Solo Finder transforma a imagem em textura e desenha sobre a placa de solo\n"
+		readme(get("placas"), "Coloque aqui um .png ou .jpg. O Sus Finder transforma a imagem em textura e desenha sobre a placa de solo\n"
 				+ "(ligue 'Imagem na placa' no modulo). Se houver varios, usa o primeiro em ordem alfabetica.\n"
 				+ "Pode trocar o mod a vontade: esta pasta e seus arquivos nao sao apagados.\n");
 		System.out.println("[WDBG] pastas: musicas=" + get("musicas").toAbsolutePath() + " placas=" + get("placas").toAbsolutePath());

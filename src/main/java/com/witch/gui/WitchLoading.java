@@ -13,7 +13,7 @@ public final class WitchLoading {
 			"Clique direito no titulo de uma janela reseta so aquela janela.",
 			"Em GUI Settings voce ajusta a transparencia do ClickGUI.",
 			"Tracers: a cor da linha acompanha a cor do ESP.",
-			"Sus Chunk Finder: ajuste o raio de 1 a 30 chunks.",
+			"Sus Finder: ajuste o raio de 1 a 64 chunks.",
 			"Em GUI Settings voce escolhe a cor do ClickGUI.",
 	};
 

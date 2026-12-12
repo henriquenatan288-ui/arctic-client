@@ -22,8 +22,7 @@ public final class ModuleManager {
 		MODULES.add(new FarmEspModule());
 		MODULES.add(new TracersModule());
 		MODULES.add(new SusHoleFinderModule());
-		MODULES.add(new SusChunkFinderModule());
-		MODULES.add(new SusSoloFinderModule());
+		MODULES.add(new SusFinderModule());
 		MODULES.add(new WitchThemeModule());
 		MODULES.add(new SlowHitModule());
 		MODULES.add(new NoGhostBlocksModule());
@@ -214,8 +213,8 @@ public final class ModuleManager {
 	private static void regroup() {
 		String[][] map = {
 				// mundo: ESP, buscadores e camera
-				{"WORLD", "X-Ray Hologram", "Player ESP", "Elytra ESP", "Storage ESP", "Farm ESP", "Tracers", "Ancient Finder", "Sus Chunk Finder",
-						"Sus Hole Finder", "Sus Solo Finder", "Entity Alert", "Chunk Borders", "Waypoints", "Light Level", "Freecam", "FreeLook", "Zoom",
+				{"WORLD", "X-Ray Hologram", "Player ESP", "Elytra ESP", "Storage ESP", "Farm ESP", "Tracers", "Ancient Finder", "Sus Finder",
+						"Sus Hole Finder", "Entity Alert", "Chunk Borders", "Waypoints", "Light Level", "Freecam", "FreeLook", "Zoom",
 						"FOV Changer", "Render Distance"},
 				// efeitos
 				{"EFFECTS", "Particles 3D", "Cosmic FX", "Particles 2D", "Block Outline"},
